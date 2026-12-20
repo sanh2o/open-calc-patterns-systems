@@ -1,0 +1,6 @@
+disease,r0,eff,hit_pct,cov_pct,reachable
+flu,1.3,0.5,23.1,46.2,true
+polio,6,0.99,83.3,84.2,true
+mumps,10,0.88,90.0,102.3,false
+pertussis,15,0.85,93.3,109.8,false
+measles,15,0.97,93.3,96.2,true

@@ -1,0 +1,8 @@
+country,p1_m,p2_m,primacy_ratio,label
+ar,15.4,1.6,9.63,Primate
+fr,11.2,1.7,6.59,Primate
+ng,15.9,4.3,3.70,Primate
+jp,37.2,19.1,1.95,Near-Zipf
+br,22.6,13.7,1.65,Polycentric
+in,32.9,21.3,1.54,Polycentric
+us,19.5,13,1.50,Polycentric

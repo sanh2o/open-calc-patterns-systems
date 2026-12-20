@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Network Cascade: Hub vs. Random</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #300 · Network Patterns · Original (GLOBAL)</div><h1>Why can knocking out 5% of hubs break a network that survives 40% random failures?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Scale-free giant component remaining (%): Random failure vs. Targeted hub removal</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Robust-yet-fragile comparison</h3><a class="small" href="calculator.html">Slide removal fraction →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Scale-Free Fragility Math', brandSub: 'Random Failure vs. Hub Removal', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { giantComponent } from './js/model.js';
+const data = await (await fetch('./data/network.json')).json();
+const randRows = data.fractions_pct.map(f => giantComponent(f, { mode: 'random' }));
+const hubRows = data.fractions_pct.map(f => giantComponent(f, { mode: 'hub' }));
+document.getElementById('thesis').innerHTML = `Heavy-tailed hubs are <strong>robust yet fragile</strong>: a scale-free graph keeps <strong>${randRows[5].sfPct.toFixed(1)}%</strong> alive at 40% random failures, yet collapses to <strong>${hubRows[1].sfPct.toFixed(1)}%</strong> if just <strong>5% of hubs</strong> drop.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${randRows[5].sfPct.toFixed(1)}%</b><span>SF @ 40% random</span></div><div class="kpi warn"><b>${randRows[5].erPct.toFixed(1)}%</b><span>ER @ 40% random</span></div><div class="kpi warn"><b>${hubRows[1].sfPct.toFixed(1)}%</b><span>SF @ 5% hub cut</span></div><div class="kpi warn"><b>${hubRows[2].sfPct.toFixed(1)}%</b><span>SF @ 10% hub cut</span></div>`;
+const W=680,H=230,sx=scale(0,100,115,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+data.fractions_pct.forEach((f,i)=>{const y=14+i*30;text(g,106,y+15,`${f}% cut`,{'text-anchor':'end','font-size':11});
+svg('rect',{x:115,y:y+1,width:Math.max(2,sx(randRows[i].sfPct)-115),height:10,rx:2,fill:COL.teal},g);
+svg('rect',{x:115,y:y+13,width:Math.max(2,sx(hubRows[i].sfPct)-115),height:10,rx:2,fill:COL.terra},g);
+text(g,sx(Math.max(randRows[i].sfPct,hubRows[i].sfPct))+6,y+14,`${randRows[i].sfPct.toFixed(0)}% / ${hubRows[i].sfPct.toFixed(0)}%`,{'font-size':10});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th class="num">% Removed</th><th class="num">SF Random</th><th class="num">SF Hub Cut</th><th class="num">ER Random</th></tr></thead><tbody>`+data.fractions_pct.map((f,i)=>`<tr><td class="num">${f}%</td><td class="num">${randRows[i].sfPct.toFixed(1)}%</td><td class="num">${hubRows[i].sfPct.toFixed(1)}%</td><td class="num">${randRows[i].erPct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

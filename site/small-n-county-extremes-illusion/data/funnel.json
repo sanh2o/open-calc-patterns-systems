@@ -1,0 +1,1 @@
+{"schema":"funnel-smalln-v1","sources":{"basis":"Exact binomial 95% control band p \u00b1 1.96\u00b7sqrt(p(1-p)/N)"},"base_rate":0.005,"sizes":[1000,5000,20000,100000,1000000,10000000]}

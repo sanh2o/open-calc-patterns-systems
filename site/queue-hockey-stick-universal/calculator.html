@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Universal Queue Hockey Stick</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Kingman Wait Multiplier</div><h1>Adjust utilization ρ &amp; variability (cₐ² + cₛ²)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Utilization ρ (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="40" max="98" step="1" value="90"></div>
+<div class="ctl"><label>Service CV² (cₛ²) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="2" step="0.2" value="1"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Wait multiplier vs. utilization</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Kingman Congestion Law', brandSub: 'Tolls, ERs, Airports &amp; MRI', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { kingmanMult } from './js/model.js';
+const rr=document.getElementById('r-r'),rc=document.getElementById('r-c');
+function render(){const rho=+rr.value/100,cs2=+rc.value,w=kingmanMult(rho,{ca2:1,cs2});document.getElementById('l-r').textContent=`${(rho*100).toFixed(0)}%`;document.getElementById('l-c').textContent=cs2.toFixed(1);
+document.getElementById('ck').innerHTML=`<div class="kpi ${w>10?'warn':'good'}"><b>${w.toFixed(1)}× τ</b><span>Queue wait</span></div><div class="kpi"><b>${((1-rho)*100).toFixed(0)}%</b><span>Spare capacity</span></div><div class="kpi"><b>${((1+cs2)/2).toFixed(2)}×</b><span>Variability factor</span></div><div class="kpi"><b>${(rho/(1-rho)).toFixed(1)}×</b><span>ρ/(1−ρ) factor</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,Math.max(25,w*1.1),115,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,107,48,'Wait (× τ)',{'text-anchor':'end','font-size':12});svg('rect',{x:115,y:32,width:Math.max(3,sx(w)-115),height:24,rx:3,fill:w>10?COL.terra:COL.teal},g);text(g,sx(w)+6,49,`${w.toFixed(1)}× τ`,{class:'lbl'});}
+[rr,rc].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

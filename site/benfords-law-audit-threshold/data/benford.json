@@ -1,0 +1,1 @@
+{"schema":"benford-audit-v1","sources":{"basis":"Exact Newcomb-Benford distribution P(d)=log10(1+1/d) vs uniform retail-price distribution"},"digits":[1,2,3,4,5,6,7,8,9],"uniform_pct":[11.11,11.11,11.11,11.11,11.11,11.11,11.11,11.11,11.11]}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Simpson’s Paradox in Real Data</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Aggregation Reversal Lab</div><h1>Adjust subgroup mix weight (confounder balance)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Treatment A % small stones <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="10" max="90" step="1" value="25"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Combined success rate as A’s case mix changes</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Confounding Reversal Audit', brandSub: 'UCB &amp; Kidney-Stone Benchmarks', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { kidneySummary } from './js/model.js';
+const data = await (await fetch('./data/simpson.json')).json();
+const rw=document.getElementById('r-w');
+function render(){const w=+rw.value/100,r=kidneySummary(data.treatment_a,data.treatment_b,{smallWeightA:w});document.getElementById('l-w').textContent=`${(w*100).toFixed(0)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.aAgg>=r.bAgg?'good':'warn'}"><b>${r.aAgg.toFixed(1)}%</b><span>A combined</span></div><div class="kpi"><b>${r.bAgg.toFixed(1)}%</b><span>B combined (raw)</span></div><div class="kpi ${r.paradox?'warn':'good'}"><b>${r.paradox?'PARADOX':'Aligned'}</b><span>Sign vs strata</span></div><div class="kpi"><b>77%</b><span>B’s % small</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=110,sx=scale(60,96,115,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Treat A',r.aAgg,COL.teal],['Treat B',r.bAgg,COL.terra]].forEach(([lbl,v,c],i)=>{const y=20+i*42;text(g,107,y+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:115,y:y+2,width:Math.max(3,sx(v)-115),height:24,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}%`,{class:'lbl'});});}
+rw.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

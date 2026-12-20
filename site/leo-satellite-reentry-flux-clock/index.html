@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEO Satellite Reentry Flux Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #297 · Orbital Infrastructure · Original (GLOBAL)</div><h1>How much aluminum burns up in Earth’s upper atmosphere when megaconstellations replace?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Daily atmospheric burn-up mass (t/day) vs. ~30 t/day natural meteoroid flux</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Replacement flux by constellation scale</h3><a class="small" href="calculator.html">Slide fleet size &amp; mass →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Megaconstellation Metal Flux', brandSub: 'Alumina vs. Natural Meteoroids', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { reentryFlux } from './js/model.js';
+const data = await (await fetch('./data/leo.json')).json();
+const rows = data.fleets.map(f => ({ ...f, ...reentryFlux({ count: f.count, massKg: f.mass_kg, lifeYr: f.life_yr, naturalTDay: data.natural_t_day }) }));
+document.getElementById('thesis').innerHTML = `At <strong>42,000 sats (800 kg, 5-yr life)</strong>, steady-state burn-up hits <strong>${rows[2].totalTDay.toFixed(1)} t/day</strong>—<strong>${rows[2].pctOfNatural.toFixed(0)}% of nature’s ~30 t/day micrometeoroid influx</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].totalTDay.toFixed(1)} t/d</b><span>Current ~6k sats</span></div><div class="kpi"><b>${rows[1].totalTDay.toFixed(1)} t/d</b><span>Planned ~12k sats</span></div><div class="kpi warn"><b>${rows[2].totalTDay.toFixed(1)} t/d</b><span>Full ~42k sats</span></div><div class="kpi"><b>~30 t/d</b><span>Natural meteoroids</span></div>`;
+const W=680,H=165,sx=scale(0,35,215,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(30),x2:sx(30),y1:10,y2:H-15,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=18+i*44;text(g,206,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:215,y:y+4,width:Math.max(3,sx(r.totalTDay)-215),height:22,rx:3,fill:r.pctOfNatural>40?COL.terra:COL.teal},g);text(g,sx(r.totalTDay)+6,y+19,`${r.totalTDay.toFixed(1)} t/d (${r.pctOfNatural.toFixed(0)}%)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Fleet</th><th class="num">Total t/day</th><th class="num">Al (~30%) t/d</th><th class="num">% of natural</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.totalTDay.toFixed(2)}</td><td class="num">${r.alTDay.toFixed(2)}</td><td class="num">${r.pctOfNatural.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

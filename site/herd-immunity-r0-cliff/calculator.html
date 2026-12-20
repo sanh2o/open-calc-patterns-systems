@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Herd-Immunity R₀ Cliff</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">SIR Threshold Calculator</div><h1>Adjust basic reproduction number R₀ &amp; efficacy e</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>R₀ <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1.2" max="18" step="0.2" value="6"></div>
+<div class="ctl"><label>Efficacy e (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="40" max="100" step="1" value="90"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Required coverage vs. 100% ceiling</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Textbook R₀ Thresholds', brandSub: 'p꜀ = (1 − 1/R₀) / e', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { sirThreshold } from './js/model.js';
+const rr=document.getElementById('r-r'),re=document.getElementById('r-e');
+function render(){const r0=+rr.value,eff=+re.value/100,r=sirThreshold(r0,{eff});document.getElementById('l-r').textContent=r0.toFixed(1);document.getElementById('l-e').textContent=`${(eff*100).toFixed(0)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.hitPct.toFixed(1)}%</b><span>Raw HIT (1−1/R₀)</span></div><div class="kpi ${r.reachable?'good':'warn'}"><b>${r.covPct.toFixed(1)}%</b><span>Required p꜀</span></div><div class="kpi ${r.reachable?'good':'warn'}"><b>${r.reachable?'≤100%':'Exceeds 100%'}</b><span>Mathematical bound</span></div><div class="kpi"><b>${(eff*100).toFixed(0)}%</b><span>Efficacy e</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,120,115,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(100),x2:sx(100),y1:10,y2:75,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,107,48,'Req. p꜀',{'text-anchor':'end','font-size':12});svg('rect',{x:115,y:32,width:Math.max(3,sx(Math.min(120,r.covPct))-115),height:24,rx:3,fill:r.reachable?COL.teal:COL.terra},g);text(g,sx(Math.min(120,r.covPct))+6,49,`${r.covPct.toFixed(1)}%`,{class:'lbl'});}
+[rr,re].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

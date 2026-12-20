@@ -1,0 +1,5 @@
+route,km,rtt_ms,share_pct
+redsea,11500,127,90
+cape,21500,227,10
+sin_lon_red,15200,164,85
+sin_lon_cape,25800,270,15

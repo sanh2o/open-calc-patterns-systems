@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Subsea Cable Chokepoint Latency</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Optical RTT Detour Lab</div><h1>Adjust detour distance &amp; fibre refractive speed</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Extra detour (km) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="15000" step="500" value="10000"></div>
+<div class="ctl"><label>Switch overhead (ms) <span class="v" id="l-o"></span></label><input id="r-o" type="range" min="5" max="40" step="1" value="12"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Base vs. detoured round-trip latency</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Red Sea Fibre Detour', brandSub: 'Bab el-Mandeb vs. Cape Route', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { fibreRttMs } from './js/model.js';
+const rd=document.getElementById('r-d'),ro=document.getElementById('r-o');
+function render(){const d=+rd.value,o=+ro.value,b=fibreRttMs(11500,{overheadMs:o}),x=fibreRttMs(11500+d,{overheadMs:o});document.getElementById('l-d').textContent=`+${d.toLocaleString()} km`;document.getElementById('l-o').textContent=`${o} ms`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${b.rttMs.toFixed(0)} ms</b><span>Direct Red Sea</span></div><div class="kpi warn"><b>${x.rttMs.toFixed(0)} ms</b><span>Detoured RTT</span></div><div class="kpi warn"><b>+${(x.rttMs-b.rttMs).toFixed(0)} ms</b><span>Added latency</span></div><div class="kpi"><b>${(d/1000).toFixed(1)}k km</b><span>Extra glass</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=110,sx=scale(0,320,120,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Direct',b.rttMs,COL.teal],['Detoured',x.rttMs,COL.terra]].forEach(([lbl,v,c],i)=>{const y=20+i*42;text(g,112,y+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:120,y:y+2,width:Math.max(3,sx(v)-120),height:24,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(0)} ms`,{class:'lbl'});});}
+[rd,ro].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Zipf City-Size Primacy Index</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Urban Primacy Lab</div><h1>Inspect top-city primacy vs. Zipf 2.0 benchmark</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Zipf exponent α <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0.5" max="1.8" step="0.1" value="1.0"></div>
+<div class="ctl"><label>Largest city P₁ (M) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="10" max="40" step="2" value="20"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Predicted top-5 metro sizes under P(r) = P₁ / r^α</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Rank-Size vs. Primate Capitals', brandSub: 'P₁ / P₂ Ratio Across 7 Nations', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { zipfPredict } from './js/model.js';
+const ra=document.getElementById('r-a'),rp=document.getElementById('r-p');
+function render(){const a=+ra.value,p1=+rp.value;document.getElementById('l-a').textContent=a.toFixed(1);document.getElementById('l-p').textContent=`${p1}M`;
+const ps=[1,2,3,4,5].map(r=>zipfPredict(p1,r,a));
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${ps[0].toFixed(1)}M</b><span>Rank 1</span></div><div class="kpi"><b>${ps[1].toFixed(1)}M</b><span>Rank 2</span></div><div class="kpi"><b>${(ps[0]/ps[1]).toFixed(2)}×</b><span>P₁ / P₂</span></div><div class="kpi"><b>${ps[4].toFixed(1)}M</b><span>Rank 5</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=185,sx=scale(0,p1*1.15,85,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+ps.forEach((v,i)=>{const y=14+i*33;text(g,77,y+16,`Rank ${i+1}`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:85,y:y+2,width:Math.max(3,sx(v)-85),height:20,rx:3,fill:COL.teal},g);text(g,sx(v)+6,y+16,`${v.toFixed(1)}M`,{class:'lbl'});});}
+[ra,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

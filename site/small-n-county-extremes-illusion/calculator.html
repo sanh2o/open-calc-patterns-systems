@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Small-N County Extremes Illusion</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Funnel-Plot Band Lab</div><h1>Adjust baseline rate p &amp; sample size N</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Population N (log10) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="3" max="7" step="0.2" value="3.5"></div>
+<div class="ctl"><label>True rate (% per yr) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0.1" max="5" step="0.1" value="0.5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>95% noise interval vs. true rate</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Funnel Plot Variance Math', brandSub: 'Why Tiny Counties Top Every Map', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { funnelBand } from './js/model.js';
+const rn=document.getElementById('r-n'),rp=document.getElementById('r-p');
+function render(){const N=Math.round(Math.pow(10,+rn.value)),p=+rp.value/100,r=funnelBand(N,{p});document.getElementById('l-n').textContent=N.toLocaleString();document.getElementById('l-p').textContent=`${(p*100).toFixed(1)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.sePct.toFixed(3)} pp</b><span>Std. error</span></div><div class="kpi good"><b>${r.loPct.toFixed(2)}%</b><span>95% lower</span></div><div class="kpi warn"><b>${r.hiPct.toFixed(2)}%</b><span>95% upper</span></div><div class="kpi"><b>${r.widthPct.toFixed(2)} pp</b><span>Band width</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,Math.max(r.hiPct*1.15,p*200),60,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('rect',{x:sx(r.loPct),y:30,width:Math.max(4,sx(r.hiPct)-sx(r.loPct)),height:26,rx:4,fill:COL.ochre},g);svg('line',{x1:sx(p*100),x2:sx(p*100),y1:18,y2:68,stroke:COL.teal,'stroke-width':3},g);text(g,sx(r.hiPct)+6,48,`${r.hiPct.toFixed(2)}%`,{class:'lbl'});}
+[rn,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benford’s Law Audit Threshold</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #296 · Statistical Patterns · Original (GLOBAL)</div><h1>When does a leading-digit spike actually signal error—and when is it normal?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Expected leading-digit frequency (%): Benford vs. uniform 11.1%</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Exact Newcomb–Benford table</h3><a class="small" href="calculator.html">Test MAD conformity →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Leading-Digit Law', brandSub: 'log₁₀(1 + 1/d) vs. Capped Prices', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { benfordPct, madScore } from './js/model.js';
+const data = await (await fetch('./data/benford.json')).json();
+const u = madScore(data.uniform_pct);
+document.getElementById('thesis').innerHTML = `Digits 1–3 account for <strong>${(benfordPct(1)+benfordPct(2)+benfordPct(3)).toFixed(1)}%</strong> of scale-free data (<strong>30.1% for 1</strong> vs <strong>4.6% for 9</strong>). Bounded uniform prices trivially “fail” Benford (<strong>MAD ${u.mad.toFixed(3)}</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${benfordPct(1).toFixed(1)}%</b><span>Leading digit 1</span></div><div class="kpi"><b>${benfordPct(9).toFixed(1)}%</b><span>Leading digit 9</span></div><div class="kpi warn"><b>${u.mad.toFixed(3)}</b><span>Uniform MAD (fail)</span></div><div class="kpi"><b>0.015</b><span>Nigrini cutoff</span></div>`;
+const W=680,H=225,sx=scale(0,35,60,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(11.11),x2:sx(11.11),y1:10,y2:H-15,stroke:COL.ochre,'stroke-dasharray':'3,3','stroke-width':1.5},g);
+data.digits.forEach((d,i)=>{const y=12+i*23,v=benfordPct(d);text(g,52,y+13,`d = ${d}`,{'text-anchor':'end','font-size':11});svg('rect',{x:60,y:y+1,width:Math.max(3,sx(v)-60),height:16,rx:2,fill:COL.teal},g);text(g,sx(v)+5,y+13,`${v.toFixed(1)}%`,{'font-size':10.5});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th class="num">Digit</th><th class="num">Benford %</th><th class="num">Uniform %</th></tr></thead><tbody>`+data.digits.map(d=>`<tr><td class="num">${d}</td><td class="num">${benfordPct(d).toFixed(2)}%</td><td class="num">11.11%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

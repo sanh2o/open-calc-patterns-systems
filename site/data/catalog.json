@@ -1,0 +1,261 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-patterns-systems",
+  "theme": "Patterns & digital systems",
+  "title": "Patterns & Digital Systems Studies (10)",
+  "count": 10,
+  "studies": [
+    {
+      "num": 291,
+      "slug": "subsea-cable-chokepoint-latency",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Subsea Cable Chokepoint Latency",
+      "question": "How many milliseconds—and % capacity—vanish if the Red Sea cable route snaps?",
+      "hook": "Routing London–Mumbai around the Cape of Good Hope instead of through the Bab el-Mandeb / Red Se",
+      "key_stat": "Routing London–Mumbai around the Cape of Good Hope instead of through the Bab el-Mandeb / Red Sea strait adds 10,000 km and +100 ms round-trip latency (127 ms → 227 ms), while exposing roughly 90% of corridor capacity to one narrow maritime chokepoint.",
+      "blurb": "[Derivative] Great-circle fibre speed (~200,000 km/s) detour via Cape of Good Hope vs Bab el-Mandeb cable share · Sources: TeleGeography public cable maps & corridor counts.",
+      "parent": "GridAtlas",
+      "places": [
+        "EG",
+        "IN",
+        "SG",
+        "EU",
+        "ZA"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 292,
+      "slug": "small-n-county-extremes-illusion",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Small-N County Extremes Illusion",
+      "question": "Why do the tiniest rural counties always top \"best\" and \"worst\" cancer/crash maps?",
+      "hook": "At a uniform 500 per 100,000 true rate everywhere, pure binomial noise pushes a 1,000-person cou",
+      "key_stat": "At a uniform 500 per 100,000 true rate everywhere, pure binomial noise pushes a 1,000-person county’s 95% interval from 63 to 937 per 100k, whereas a 10M metro stays within ±4.4 per 100k. Small-N sampling noise dominates unshrunk ranking maps.",
+      "blurb": "[Derivative] Binomial variance $\\sigma = \\sqrt{p(1-p)/N}$ funnel plot across $N=10^3$ to $10^7$ population · Sources: Exact funnel-plot math (Gelman/Spiegelhalter example).",
+      "parent": "Meta",
+      "places": [
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 293,
+      "slug": "simpsons-paradox-in-real-data",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Simpson’s Paradox in Real Data",
+      "question": "How can a trend be true in every single group—and reverse when combined?",
+      "hook": "In the classic Charig et al",
+      "key_stat": "In the classic Charig et al. (1986) dataset (350 patients each), Treatment A wins on small stones (93.1% vs 86.7%) AND wins on large stones (73.0% vs 68.8%), yet Treatment B wins overall (82.6% vs 78.0%) because A received 75% hard (large-stone) cases while B received 77% easy (small-stone) cases.",
+      "blurb": "[Derivative] Interactive 2×2 & multi-stratum confounding reversal (admissions, mortality, treatment) · Sources: Classic open textbook datasets (UCB, kidney stones).",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 294,
+      "slug": "wrights-law-solar-battery-nuclear",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Wright’s Law: Solar, Battery, Nuclear",
+      "question": "How fast do costs fall per doubling of output: solar vs batteries vs nuclear?",
+      "hook": "Starting from index 100, 5 doublings of cumulative output drop LED lighting (24% LR) to 25",
+      "key_stat": "Starting from index 100, 5 doublings of cumulative output drop LED lighting (24% LR) to 25.4, Solar PV (20%) to 32.8, and Li-ion packs (18%) to 37.1, whereas bespoke nuclear (-10%) climbs to 161.1.",
+      "blurb": "[Derivative] Experience curve $C(Q) = C_0 (Q/Q_0)^{-b}$ learning rate ($1 - 2^{-b}$) across 5 energy technologies · Sources: Published IRENA, Our World in Data, NREL cost series.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 295,
+      "slug": "queue-hockey-stick-universal",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Universal Queue Hockey Stick",
+      "question": "Why do tolls, ERs, and airports all explode right around 85%–90% full?",
+      "hook": "Under Kingman’s law (W_q/τ = [ρ/(1−ρ)]·[(cₐ²+cₛ²)/2]), every random queue blows up past 85% full",
+      "key_stat": "Under Kingman’s law (W_q/τ = [ρ/(1−ρ)]·[(cₐ²+cₛ²)/2]), every random queue blows up past 85% full: M/M/1 waits climb from 1.0× service time at 50% to 4.0× at 80%, 9.0× at 90%, 19.0× at 95%, and 49.0× at 98%—a universal asymptote linking tolls, ERs, immigration lines, and MRI scanners.",
+      "blurb": "[Derivative] Unified Kingman $W_q \\approx \\frac{\\rho}{1-\\rho}\\frac{c_a^2+c_s^2}{2}\\tau$ curve across 6 real portfolio systems · Sources: Portfolio parameters from #104, #108, ER, immigration, MRI.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 296,
+      "slug": "benfords-law-audit-threshold",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Benford’s Law Audit Threshold",
+      "question": "When does a leading-digit spike actually signal error—and when is it normal?",
+      "hook": "In scale-free multi-order-of-magnitude data, leading 1 appears 30",
+      "key_stat": "In scale-free multi-order-of-magnitude data, leading 1 appears 30.1% of the time vs. 4.6% for 9 (60.2% start with 1–3). Applying Benford to bounded or fixed-price uniform data triggers a false alarm (MAD = 0.060, Non-conforming vs Nigrini’s 0.015 threshold).",
+      "blurb": "[Original] Log-scale Benford probabilities $\\log_{10}(1+1/d)$ vs log-normal/uniform/capped prices & $\\chi^2$/MAD test · Sources: Standard math + synthetic invoice/election/tax tests.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 297,
+      "slug": "leo-satellite-reentry-flux-clock",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "LEO Satellite Reentry Flux Clock",
+      "question": "How much aluminum burns up in Earth's upper atmosphere when megaconstellations replace?",
+      "hook": "Replacing a 42,000-satellite (800 kg) fleet every 5 years injects 18",
+      "key_stat": "Replacing a 42,000-satellite (800 kg) fleet every 5 years injects 18.4 t/day (6,720 t/yr) into the upper atmosphere—61% of Earth’s ~30 t/day natural micrometeoroid mass flux, with far higher aluminum/engineered-alloy concentration.",
+      "blurb": "[Original] Constellation mass × satellite count ÷ 5-yr life vs natural micrometeoroid mass flux (~10–50 t/day) · Sources: FCC/ITU public constellation filings, published meteoroid flux.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 298,
+      "slug": "zipf-city-size-primacy-index",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Zipf City-Size Primacy Index",
+      "question": "Do cities follow Zipf's rank-size rule—or are some capitals freakishly oversized?",
+      "hook": "Pure Zipf’s law predicts P₁ ÷ P₂ = 2",
+      "key_stat": "Pure Zipf’s law predicts P₁ ÷ P₂ = 2.0. Japan (1.95×) sits almost dead-on, India (1.54×), US (1.50×), and Brazil (1.65×) are polycentric, while Argentina (9.63×), France (6.59×), and Nigeria (3.70×) are strongly primate.",
+      "blurb": "[Original] Log-log rank-size exponent $\\alpha$ & primacy ratio ($P_1 / P_2$) across FR, AR, IN, US, BR, JP, NG · Sources: UN Urbanization Prospects / national census metros.",
+      "parent": "Meta",
+      "places": [
+        "FR",
+        "AR",
+        "IN",
+        "US",
+        "BR",
+        "JP",
+        "NG"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 299,
+      "slug": "herd-immunity-r0-cliff",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Herd-Immunity R₀ Cliff",
+      "question": "Why does measles need ~95% immunity while flu stops far lower?",
+      "hook": "In textbook homogeneous-mixing SIR math (p꜀ = (1 − 1/R₀) / e), measles (R₀=15) requires 93",
+      "key_stat": "In textbook homogeneous-mixing SIR math (p꜀ = (1 − 1/R₀) / e), measles (R₀=15) requires 93.3% raw immunity (96.2% coverage at 97% efficacy), while seasonal flu (R₀=1.3) sits at 23.1% raw. Whenever e < 1 − 1/R₀, single-shot mathematical elimination exceeds 100% and is not reachable.",
+      "blurb": "[Original] Exact $1 - 1/R_0$ curve adjusted for vaccine efficacy $e$: $p_c = (1-1/R_0)/e$ across 8 diseases · Sources: Published WHO/CDC $R_0$ bands & vaccine efficacy ranges.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 300,
+      "slug": "network-cascade-hub-vs-random",
+      "chunk": 20,
+      "section": "J",
+      "section_name": "Patterns & digital systems",
+      "title": "Network Cascade: Hub vs. Random",
+      "question": "Why can knocking out 5% of hubs break a network that survives 40% random failures?",
+      "hook": "Heavy-tailed scale-free networks (airlines, power corridors, web hubs) stay 55",
+      "key_stat": "Heavy-tailed scale-free networks (airlines, power corridors, web hubs) stay 55.6% connected even after 40% random failures (when a uniform random graph drops to 11.1%). Flip to targeted hub removal and the exact same scale-free network drops to 33.2% at 5% and 4.1% at 10%.",
+      "blurb": "[Original] Scale-free vs Erdős–Rényi giant-component collapse & targeted-hub removal percolation curve · Sources: Synthetic graph physics modeled on airline/grid degree stats.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

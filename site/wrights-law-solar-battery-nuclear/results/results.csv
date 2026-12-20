@@ -1,0 +1,6 @@
+tech,lr_pct,cost_after_5_doublings
+solar,20,32.8
+liion,18,37.1
+wind,11,55.8
+led,24,25.4
+nuclear,-10,161.1

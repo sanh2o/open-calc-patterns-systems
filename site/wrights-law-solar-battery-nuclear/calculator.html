@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Wright’s Law: Solar, Battery, Nuclear</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Wright’s Law Projector</div><h1>Adjust cumulative doublings (1–12)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Cumulative doublings <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1" max="12" step="1" value="5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Cost index comparison (start = 100)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Experience Curve Rates', brandSub: 'Cost Fall per Doubling of Output', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { wrightCost } from './js/model.js';
+const data = await (await fetch('./data/wright.json')).json();
+const rd=document.getElementById('r-d');
+function render(){const d=+rd.value;document.getElementById('l-d').textContent=`${d} doublings (${Math.pow(2,d).toLocaleString()}× vol)`;
+const rows=data.techs.map(t=>({...t,c:wrightCost(t.lr_pct,d).cost}));
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${rows[0].c.toFixed(1)}</b><span>Solar PV</span></div><div class="kpi good"><b>${rows[1].c.toFixed(1)}</b><span>Li-ion</span></div><div class="kpi"><b>${rows[2].c.toFixed(1)}</b><span>Onshore wind</span></div><div class="kpi warn"><b>${Math.min(999,rows[4].c).toFixed(0)}</b><span>Nuclear (−10%)</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=195,mx=Math.max(120,...rows.map(r=>r.c)),sx=scale(0,mx*1.12,165,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+rows.forEach((r,i)=>{const y=14+i*35;text(g,157,y+16,r.name,{'text-anchor':'end','font-size':11});svg('rect',{x:165,y:y+2,width:Math.max(3,sx(r.c)-165),height:20,rx:3,fill:r.lr_pct<0?COL.terra:COL.teal},g);text(g,sx(r.c)+6,y+16,`${r.c.toFixed(1)}`,{class:'lbl'});});}
+rd.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · LEO Satellite Reentry Flux Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Reentry Flux Calculator</div><h1>Adjust fleet count, dry mass &amp; replacement life</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Fleet size (sats) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="2000" max="60000" step="2000" value="42000"></div>
+<div class="ctl"><label>Dry mass (kg/sat) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="200" max="1200" step="50" value="800"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Constellation burn-up vs. natural meteoroid flux</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Megaconstellation Metal Flux', brandSub: 'Alumina vs. Natural Meteoroids', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { reentryFlux } from './js/model.js';
+const rc=document.getElementById('r-c'),rm=document.getElementById('r-m');
+function render(){const c=+rc.value,m=+rm.value,r=reentryFlux({count:c,massKg:m});document.getElementById('l-c').textContent=c.toLocaleString();document.getElementById('l-m').textContent=`${m} kg`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.pctOfNatural>40?'warn':'good'}"><b>${r.totalTDay.toFixed(1)} t/d</b><span>Total reentry</span></div><div class="kpi"><b>${r.pctOfNatural.toFixed(0)}%</b><span>vs 30 t/d natural</span></div><div class="kpi"><b>${r.alTDay.toFixed(1)} t/d</b><span>Aluminum share</span></div><div class="kpi"><b>${Math.round(r.tonsYr).toLocaleString()} t/yr</b><span>Annual mass</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=110,sx=scale(0,Math.max(40,r.totalTDay*1.15),130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Natural flux',30,COL.ochre],['Sat fleet',r.totalTDay,COL.terra]].forEach(([lbl,v,col],i)=>{const y=20+i*42;text(g,122,y+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+2,width:Math.max(3,sx(v)-130),height:24,rx:3,fill:col},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)} t/d`,{class:'lbl'});});}
+[rc,rm].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

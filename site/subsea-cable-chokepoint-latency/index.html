@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Subsea Cable Chokepoint Latency</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #291 · Digital Infrastructure · Derivative (GLOBAL)</div><h1>How many milliseconds—and % capacity—vanish if the Red Sea cable route snaps?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Round-trip optical latency (ms): Red Sea vs. Cape of Good Hope</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Corridor distance &amp; baseline traffic share</h3><a class="small" href="calculator.html">Simulate detour length →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Red Sea Fibre Detour', brandSub: 'Bab el-Mandeb vs. Cape Route', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { fibreRttMs } from './js/model.js';
+const data = await (await fetch('./data/cables.json')).json();
+const rows = data.routes.map(r => ({ ...r, ...fibreRttMs(r.km) }));
+document.getElementById('thesis').innerHTML = `Roughly <strong>${rows[0].share_pct}% of Europe–India fibre</strong> passes one narrow strait. Detouring via the Cape adds <strong>10,000 km and +${(rows[1].rttMs-rows[0].rttMs).toFixed(0)} ms RTT</strong> (${rows[0].rttMs.toFixed(0)} → ${rows[1].rttMs.toFixed(0)} ms).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].rttMs.toFixed(0)} ms</b><span>Mumbai Red Sea</span></div><div class="kpi warn"><b>${rows[1].rttMs.toFixed(0)} ms</b><span>Mumbai Cape</span></div><div class="kpi warn"><b>+100 ms</b><span>Detour penalty</span></div><div class="kpi"><b>~90%</b><span>Strait traffic share</span></div>`;
+const W=680,H=195,sx=scale(0,300,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*42;text(g,196,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+3,width:Math.max(3,sx(r.rttMs)-205),height:22,rx:3,fill:r.id.includes('cape')?COL.terra:COL.teal},g);text(g,sx(r.rttMs)+6,y+18,`${r.rttMs.toFixed(0)} ms (${(r.km/1000).toFixed(1)}k km)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Route</th><th class="num">Distance (km)</th><th class="num">RTT (ms)</th><th class="num">Share %</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.km.toLocaleString()}</td><td class="num">${r.rttMs.toFixed(0)}</td><td class="num">${r.share_pct}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

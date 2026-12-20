@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simpson’s Paradox in Real Data</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #293 · Statistical Patterns · Derivative (GLOBAL)</div><h1>How can a trend be true in every single group—and reverse when combined?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Success rate (%) — Treatment A wins BOTH strata, loses combined</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Confounding breakdown</h3><a class="small" href="calculator.html">Slide case-mix balance →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Confounding Reversal Audit', brandSub: 'UCB &amp; Kidney-Stone Benchmarks', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { kidneySummary } from './js/model.js';
+const data = await (await fetch('./data/simpson.json')).json();
+const r = kidneySummary(data.treatment_a, data.treatment_b);
+document.getElementById('thesis').innerHTML = `<strong>Treatment A wins small stones (${r.aSmall.toFixed(1)}% vs ${r.bSmall.toFixed(1)}%) and large stones (${r.aLarge.toFixed(1)}% vs ${r.bLarge.toFixed(1)}%)</strong>—yet loses the raw headline (<strong>${r.aAgg.toFixed(1)}% vs ${r.bAgg.toFixed(1)}%</strong>) purely due to case-mix severity.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${r.aSmall.toFixed(1)}% vs ${r.bSmall.toFixed(1)}%</b><span>Small stones (A wins)</span></div><div class="kpi good"><b>${r.aLarge.toFixed(1)}% vs ${r.bLarge.toFixed(1)}%</b><span>Large stones (A wins)</span></div><div class="kpi warn"><b>${r.aAgg.toFixed(1)}% vs ${r.bAgg.toFixed(1)}%</b><span>Combined (B wins!)</span></div><div class="kpi"><b>75% vs 23%</b><span>% hard cases (A vs B)</span></div>`;
+const rows=[['Small stones',r.aSmall,r.bSmall],['Large stones',r.aLarge,r.bLarge],['Combined raw',r.aAgg,r.bAgg]];
+const W=680,H=165,sx=scale(50,100,130,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach(([lbl,a,b],i)=>{const y=18+i*44;text(g,122,y+18,lbl,{'text-anchor':'end','font-size':11.5});
+svg('rect',{x:130,y:y+2,width:Math.max(3,sx(a)-130),height:12,rx:2,fill:COL.teal},g);text(g,sx(a)+5,y+12,`A: ${a.toFixed(1)}%`,{'font-size':10,fill:COL.teal});
+svg('rect',{x:130,y:y+17,width:Math.max(3,sx(b)-130),height:12,rx:2,fill:COL.terra},g);text(g,sx(b)+5,y+27,`B: ${b.toFixed(1)}%`,{'font-size':10,fill:COL.terra});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Group</th><th class="num">Treatment A</th><th class="num">Treatment B</th><th>Winner</th></tr></thead><tbody>`+rows.map(([lbl,a,b])=>`<tr><td>${lbl}</td><td class="num">${a.toFixed(1)}%</td><td class="num">${b.toFixed(1)}%</td><td>${a>b?'A':'B'}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

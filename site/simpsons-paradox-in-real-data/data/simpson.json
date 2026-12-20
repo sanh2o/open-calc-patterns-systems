@@ -1,0 +1,1 @@
+{"schema":"simpsons-paradox-v1","sources":{"basis":"Classic Charig et al. (1986) kidney-stone treatment textbook dataset"},"treatment_a":{"name":"Open Surgery (A)","small_ok":81,"small_n":87,"large_ok":192,"large_n":263},"treatment_b":{"name":"Keyhole / PCNL (B)","small_ok":234,"small_n":270,"large_ok":55,"large_n":80}}

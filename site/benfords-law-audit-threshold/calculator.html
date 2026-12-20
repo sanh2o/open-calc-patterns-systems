@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Benford’s Law Audit Threshold</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Benford MAD Tester</div><h1>Switch between scale-free vs. capped uniform prices</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Dataset profile</label><select id="r-p"><option value="scale">Scale-free (invoices / pops)</option><option value="capped">Uniform / capped range</option><option value="fixed99">Psychological pricing ($9.99)</option></select></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Observed vs. Benford leading-digit share (%)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Leading-Digit Law', brandSub: 'log₁₀(1 + 1/d) vs. Capped Prices', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { benfordPct, madScore } from './js/model.js';
+const rp=document.getElementById('r-p');
+const sets={scale:[30.1,17.6,12.5,9.7,7.9,6.7,5.8,5.1,4.6],capped:[11.1,11.1,11.1,11.1,11.1,11.1,11.1,11.1,11.1],fixed99:[12,8,7,6,5,5,6,9,42]};
+function render(){const obs=sets[rp.value],r=madScore(obs);
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.mad<0.015?'good':'warn'}"><b>${r.mad.toFixed(3)}</b><span>MAD score</span></div><div class="kpi"><b>${r.status}</b><span>Nigrini verdict</span></div><div class="kpi"><b>${obs[0].toFixed(1)}%</b><span>Observed 1s</span></div><div class="kpi"><b>${obs[8].toFixed(1)}%</b><span>Observed 9s</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=205,sx=scale(0,46,55,W-45),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+obs.forEach((v,i)=>{const y=10+i*21;text(g,47,y+12,`${i+1}`,{'text-anchor':'end','font-size':11});svg('rect',{x:55,y:y+1,width:Math.max(2,sx(v)-55),height:14,rx:2,fill:Math.abs(v-benfordPct(i+1))>5?COL.terra:COL.teal},g);text(g,sx(v)+4,y+12,`${v.toFixed(1)}%`,{'font-size':10});});}
+rp.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

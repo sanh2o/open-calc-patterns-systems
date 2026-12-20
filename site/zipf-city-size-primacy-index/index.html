@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zipf City-Size Primacy Index</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #298 · Urban Patterns · Original (GLOBAL/IN/AR)</div><h1>Do cities follow Zipf’s rank-size rule—or are some capitals freakishly oversized?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Metro primacy ratio P₁ ÷ P₂ (Zipf benchmark = 2.0×)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Top-2 metro comparison (millions)</h3><a class="small" href="calculator.html">Slide Zipf exponent α →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Rank-Size vs. Primate Capitals', brandSub: 'P₁ / P₂ Ratio Across 7 Nations', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { primacyMetrics } from './js/model.js';
+const data = await (await fetch('./data/zipf.json')).json();
+const rows = data.countries.map(primacyMetrics).sort((a,b)=>b.ratio-a.ratio);
+document.getElementById('thesis').innerHTML = `Zipf predicts <strong>2.0×</strong> (Japan: <strong>1.95×</strong>). <strong>Argentina (9.6×)</strong> and <strong>France (6.6×)</strong> concentrate around primate capitals, while <strong>US (1.5×)</strong> and <strong>India (1.5×)</strong> stay polycentric.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${rows[0].ratio.toFixed(1)}×</b><span>Argentina (primate)</span></div><div class="kpi warn"><b>${rows[1].ratio.toFixed(1)}×</b><span>France (primate)</span></div><div class="kpi good"><b>1.95×</b><span>Japan (Zipf match)</span></div><div class="kpi good"><b>1.54×</b><span>India (polycentric)</span></div>`;
+const W=680,H=240,sx=scale(0,11,220,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(2),x2:sx(2),y1:10,y2:H-15,stroke:COL.muted,'stroke-dasharray':'3,3','stroke-width':1.5},g);
+rows.forEach((r,i)=>{const y=14+i*31;text(g,212,y+16,r.name,{'text-anchor':'end','font-size':10.5});svg('rect',{x:220,y:y+2,width:Math.max(3,sx(r.ratio)-220),height:19,rx:3,fill:r.ratio>=3?COL.terra:COL.teal},g);text(g,sx(r.ratio)+6,y+16,`${r.ratio.toFixed(2)}× (${r.label})`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Country</th><th class="num">P₁ (M)</th><th class="num">P₂ (M)</th><th class="num">P₁/P₂</th><th>Type</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.p1}</td><td class="num">${r.p2}</td><td class="num">${r.ratio.toFixed(2)}×</td><td>${r.label}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

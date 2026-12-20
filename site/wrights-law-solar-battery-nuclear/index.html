@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wright’s Law: Solar, Battery, Nuclear</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #294 · Industrial Patterns · Derivative (GLOBAL)</div><h1>How fast do costs fall per doubling of output: solar vs. batteries vs. nuclear?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Cost index after 5 doublings of output (start = 100)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Historical learning rate summary</h3><a class="small" href="calculator.html">Slide doublings (1–12) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Experience Curve Rates', brandSub: 'Cost Fall per Doubling of Output', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { wrightCost } from './js/model.js';
+const data = await (await fetch('./data/wright.json')).json();
+const rows = data.techs.map(t => ({ ...t, c5: wrightCost(t.lr_pct, 5).cost }));
+document.getElementById('thesis').innerHTML = `Modular, factory-built tech drops sharply per doubling: after 5 doublings, <strong>LEDs fall to ${rows[3].c5.toFixed(1)}</strong> and <strong>Solar to ${rows[0].c5.toFixed(1)}</strong>—while bespoke one-off builds can turn negative (<strong>${rows[4].c5.toFixed(1)}</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[3].c5.toFixed(1)}</b><span>LEDs (24% LR)</span></div><div class="kpi good"><b>${rows[0].c5.toFixed(1)}</b><span>Solar PV (20% LR)</span></div><div class="kpi"><b>${rows[1].c5.toFixed(1)}</b><span>Li-ion (18% LR)</span></div><div class="kpi warn"><b>${rows[4].c5.toFixed(1)}</b><span>Nuclear (−10% LR)</span></div>`;
+const W=680,H=205,sx=scale(0,180,180,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(100),x2:sx(100),y1:10,y2:H-15,stroke:COL.muted,'stroke-dasharray':'3,3'},g);
+rows.forEach((r,i)=>{const y=16+i*36;text(g,172,y+16,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:180,y:y+2,width:Math.max(3,sx(r.c5)-180),height:20,rx:3,fill:r.lr_pct<0?COL.terra:COL.teal},g);text(g,sx(r.c5)+6,y+16,`${r.c5.toFixed(1)} (${r.lr_pct}%/2×)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Technology</th><th class="num">LR / doubling</th><th class="num">Index @ 5×</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.lr_pct}%</td><td class="num">${r.c5.toFixed(1)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

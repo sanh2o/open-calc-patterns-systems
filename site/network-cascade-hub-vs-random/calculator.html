@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Network Cascade: Hub vs. Random</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Percolation Collapse Lab</div><h1>Adjust fraction of nodes removed f (%)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Nodes removed (%) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0" max="50" step="1" value="10"></div>
+<div class="ctl"><label>Failure mode</label><select id="r-m"><option value="hub">Targeted hub removal</option><option value="random">Random failure</option></select></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Giant component surviving (%)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Scale-Free Fragility Math', brandSub: 'Random Failure vs. Hub Removal', repo: 'https://github.com/sanh2o/open-calc-patterns-systems', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { giantComponent } from './js/model.js';
+const rf=document.getElementById('r-f'),rm=document.getElementById('r-m');
+function render(){const f=+rf.value,m=rm.value,r=giantComponent(f,{mode:m});document.getElementById('l-f').textContent=`${f}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.sfPct<40?'warn':'good'}"><b>${r.sfPct.toFixed(1)}%</b><span>Scale-free alive</span></div><div class="kpi ${r.erPct<40?'warn':'good'}"><b>${r.erPct.toFixed(1)}%</b><span>Random-graph alive</span></div><div class="kpi"><b>${m==='hub'?'Targeted':'Random'}</b><span>Failure mode</span></div><div class="kpi"><b>${f}%</b><span>Removed share</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=110,sx=scale(0,100,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Scale-free',r.sfPct,COL.teal],['Erdős–Rényi',r.erPct,COL.ochre]].forEach(([lbl,v,c],i)=>{const y=20+i*42;text(g,122,y+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+2,width:Math.max(3,sx(v)-130),height:24,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}%`,{class:'lbl'});});}
+[rf,rm].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>
