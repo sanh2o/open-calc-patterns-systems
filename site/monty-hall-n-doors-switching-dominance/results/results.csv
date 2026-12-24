@@ -1,0 +1,6 @@
+label,n,k
+"Classic (N=3, k=1)",3,1
+"Five doors (N=5, k=3)",5,3
+"Ten doors (N=10, k=8)",10,8
+"Ten doors (N=10, k=5)",10,5
+"Hundred doors (N=100, k=98)",100,98

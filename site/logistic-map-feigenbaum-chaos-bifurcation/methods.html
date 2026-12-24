@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Logistic Map Chaos: One Tiny Equation Breaks Predictability</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #792</div>
+  <h1>How Logistic Map Chaos: One Tiny Equation Breaks Predictability is computed</h1>
+  <p class="thesis">Iterate x_{n+1} = r·x_n·(1−x_n) (200 burn-in); λ = mean(ln|r·(1 − 2·x_n)|) over next 300 steps.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">x_{n+1} = r · x_n · (1 − x_n)<br>λ = lim (1/N) · Σ ln|r · (1 − 2·x_n)|</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>May, R. M. (1976), Simple mathematical models with very complicated dynamics (Nature); Feigenbaum (1978):</strong> Classic period-doubling route to chaos.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Scalar discrete 1D map; finite IEEE-754 floating-point precision quantizes ultra-long chaotic orbits.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "x′ = r·x(1−x)", "brandSub": "Logistic Chaos", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

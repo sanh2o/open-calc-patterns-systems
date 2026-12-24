@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why CPUs Stuck at 5 GHz: Death of Dennard Scaling</title>
+<meta name="description" content="CPU clocks rocketed 100× from 1985 to 2005 — so why did GHz suddenly slam into a wall right around 4–5 GHz for 20 straight years?">
+<meta property="og:title" content="Why CPUs Stuck at 5 GHz: Death of Dennard Scaling">
+<meta property="og:description" content="CPU clocks rocketed 100× from 1985 to 2005 — so why did GHz suddenly slam into a wall right around 4–5 GHz for 20 straight years?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #765 · AI, Chips, Silicon, Memory &amp; Computing Walls · ManufacturingEnergy · GLOBAL</div>
+  <h1>CPU clocks rocketed 100× from 1985 to 2005 — so why did GHz suddenly slam into a wall right around 4–5 GHz for 20 straight years?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative chip power (1.0× = 3.0 GHz @ 0.8 V) vs voltage &amp; clock boost</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard switching formula P_dyn = α · C · V² · f; omits subthreshold static leakage current.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Frequency &amp; voltage scaling relative to 0.8 V / 3.0 GHz baseline</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Dennard’s 1974 magic trick kept power density constant by shrinking voltage right alongside transistor size — until quantum gate tunneling stopped V from dropping below ~0.7 V!</p><p>Once voltage hit the floor, pushing clocks past 4–5 GHz literally hit nuclear-reactor heat density (~100 W/cm²!)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Overclockers: dropping CPU core voltage −10% (&#x27;undervolting&#x27;) slices heat by **−19%** with ZERO clock loss!</li><li>Data centers prefer running MORE cores slower at low voltage — squeezing far more FLOPS per watt.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { relPower, chipWatts } from './js/model.js';
+renderChrome({"brandMain": "P = α·C·V²·f", "brandSub": "Dark Silicon", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.presets.map(p => ({ ...p, rp: relPower(p.v, p.f), w: chipWatts(p.v, p.f, 65) }));
+document.getElementById('thesis').innerHTML = `Bumping clock <strong>3.0 → 5.0 GHz (+67%)</strong> with <strong>0.8 → 1.2 V</strong> explodes power <strong>${fmt.n(rows[3].rp, 2)}× (${fmt.n(rows[1].w, 0)} → ${fmt.n(rows[3].w, 0)} W!)</strong> — pushing 5.8 GHz @ 1.4 V blasts <strong>${fmt.n(rows[4].w, 0)} W</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].w, 0)} W</b><span>Eco 2.0 GHz</span></div><div class="kpi good"><b>65 W</b><span>Base 3.0 GHz</span></div><div class="kpi warn"><b>${fmt.n(rows[3].w, 0)} W</b><span>Turbo 5.0 GHz</span></div><div class="kpi bad"><b>${fmt.n(rows[4].w, 0)} W</b><span>OC 5.8 GHz!</span></div>`;
+const W = 680, H = 205, sx = scale(0, 420, 145, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 138, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10 });
+  svg('rect', { x: 145, y, width: sx(r.w) - 145, height: 22, rx: 3, fill: r.w < 100 ? COL.sage : r.w < 260 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.w) + 6, y + 16, `${fmt.n(r.w, 0)} W (${r.rp.toFixed(2)}×)`, { 'font-size': 9.6, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Preset</th><th class="n">Rel Power</th><th class="n">Watts (65W base)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.rp.toFixed(2)}×</td><td class="n">${fmt.n(r.w, 0)} W</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

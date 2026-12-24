@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Proof-of-Work Power: From J/TH Chips to TWh Grids</title>
+<meta name="description" content="Dial network hashrate (EH/s) and fleet efficiency (J/TH)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #768 · AI, Chips, Silicon, Memory &amp; Computing Walls</div>
+  <h1>Dial network hashrate (EH/s) and fleet efficiency (J/TH)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Hashrate (EH/s) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="100" max="1500" step="50" value="700"></div>
+<div class="ctl"><label>Efficiency (J/TH) <span class="v" id="l-j"></span></label><input id="r-j" type="range" min="10" max="60" step="2" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Annual TWh vs fleet efficiency (J/TH)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { netGW, netTWhYr } from './js/model.js';
+renderChrome({"brandMain": "EH/s·J/TH·8.76", "brandSub": "SHA-256 Grid", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rj = document.getElementById('r-j');
+function render() {
+  const h = +rh.value, j = +rj.value, gw = netGW(h, j), twh = netTWhYr(h, j);
+  document.getElementById('l-h').textContent = `${h} EH/s`;
+  document.getElementById('l-j').textContent = `${j} J/TH`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(gw, 1)} GW</b><span>Power draw</span></div><div class="kpi bad"><b>${fmt.n(twh, 0)} TWh/y</b><span>Annual energy</span></div><div class="kpi"><b>${fmt.n(gw * 1000, 0)} MW</b><span>MW equiv</span></div><div class="kpi"><b>${fmt.n(twh / 0.1, 0)}</b><span>×100 GWh units</span></div>`;
+  document.getElementById('cc-note').textContent = `Exact identity: GW = EH/s × (J/TH) / 1,000.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(10, 60, 48, W - 24), sy = scale(0, netTWhYr(h, 60) * 1.1, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: sx(10), y1: sy(netTWhYr(h, 10)), x2: sx(60), y2: sy(netTWhYr(h, 60)), stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(j), cy: sy(twh), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rh, rj].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

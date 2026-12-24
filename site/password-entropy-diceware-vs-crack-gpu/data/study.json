@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 481,
+    "slug": "password-entropy-diceware-vs-crack-gpu",
+    "title": "Password Entropy: Diceware vs GPU Crack Cliff",
+    "question": "Why does 'Tr0ub4dor&3' die in hours while six boring random words outlive the Sun?",
+    "parent": "Meta",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rate_gps": 100000000000.0,
+  "schemes": [
+    {
+      "label": "10 digits PIN",
+      "len": 10,
+      "alphabet": 10
+    },
+    {
+      "label": "8 lowercase letters (a–z)",
+      "len": 8,
+      "alphabet": 26
+    },
+    {
+      "label": "4-word Diceware (7,776)",
+      "len": 4,
+      "alphabet": 7776
+    },
+    {
+      "label": "8 full ASCII (95 chars)",
+      "len": 8,
+      "alphabet": 95
+    },
+    {
+      "label": "5-word Diceware (7,776)",
+      "len": 5,
+      "alphabet": 7776
+    },
+    {
+      "label": "6-word Diceware (7,776)",
+      "len": 6,
+      "alphabet": 7776
+    }
+  ]
+}

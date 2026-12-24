@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 488,
+    "slug": "gps-relativity-drift-11km-per-day-clock",
+    "title": "GPS Relativity Drift: 11.5 km Per Day Clock",
+    "question": "If engineers had ignored Einstein, how many kilometers off would Google Maps drift every single day?",
+    "parent": "SamratYantraAudit",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "gm": 398600441800000.0,
+  "r_earth_m": 6371000,
+  "c": 299792458,
+  "orbits": [
+    {
+      "label": "ISS (LEO 408 km)",
+      "alt_km": 408
+    },
+    {
+      "label": "Crossover (~3,186 km)",
+      "alt_km": 3186
+    },
+    {
+      "label": "Galileo (MEO 23,222 km)",
+      "alt_km": 23222
+    },
+    {
+      "label": "GPS (MEO 20,200 km)",
+      "alt_km": 20200
+    },
+    {
+      "label": "GEO (35,786 km)",
+      "alt_km": 35786
+    }
+  ]
+}

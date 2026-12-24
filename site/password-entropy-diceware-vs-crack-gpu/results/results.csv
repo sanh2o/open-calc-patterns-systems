@@ -1,0 +1,7 @@
+label,len,alphabet
+"10 digits PIN",10,10
+"8 lowercase letters (a–z)",8,26
+"4-word Diceware (7,776)",4,7776
+"8 full ASCII (95 chars)",8,95
+"5-word Diceware (7,776)",5,7776
+"6-word Diceware (7,776)",6,7776

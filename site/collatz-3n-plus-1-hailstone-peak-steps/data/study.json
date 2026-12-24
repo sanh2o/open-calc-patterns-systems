@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 794,
+    "slug": "collatz-3n-plus-1-hailstone-peak-steps",
+    "title": "Collatz 3n + 1: Why 27 Rockets to 9,232",
+    "question": "Take ANY positive integer: even ÷ 2, odd → 3n + 1. How can 26 finish calmly in 10 steps while 27 erupts straight to 9,232?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "seeds": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ]
+}

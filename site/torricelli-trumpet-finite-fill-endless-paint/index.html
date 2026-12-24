@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gabriel’s Horn: Fill With π Liters, Paint Forever</title>
+<meta name="description" content="Spin y = 1/x around the x-axis from x = 1 to ∞ — how can you FILL it completely with π liters of paint yet NEVER paint its outside?">
+<meta property="og:title" content="Gabriel’s Horn: Fill With π Liters, Paint Forever">
+<meta property="og:description" content="Spin y = 1/x around the x-axis from x = 1 to ∞ — how can you FILL it completely with π liters of paint yet NEVER paint its outside?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #791 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV · KnowledgeAtlas · GLOBAL</div>
+  <h1>Spin y = 1/x around the x-axis from x = 1 to ∞ — how can you FILL it completely with π liters of paint yet NEVER paint its outside?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Enclosed volume V(L) (capped at π) vs surface-area lower bound 2π·ln(L)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Famous Painter’s Paradox discovered by Evangelista Torricelli in 1641 (pre-dating Newton’s calculus!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Trumpet length L → exact volume, % of π limit &amp; surface area bound</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why doesn&#x27;t filling the horn with π liters automatically &#x27;paint the inside wall&#x27;? Because real paint has atom thickness — once the tube narrows thinner than one molecule (~0.3 nm), physical paint stops flowing while math keeps going forever!</p><p>That divergence difference (`1/x²` converges, `1/x` diverges!) is literally the dividing line of all infinite series!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Compare `∫ dx/x²` (finite!) vs `∫ dx/x` (infinite log!) — whenever a tail decays slower than `1/x^(1+ε)`, totals blow up!</li><li>Mathematician joke: &#x27;You can fill Gabriel&#x27;s Horn with paint, wait for it to coat the walls, then dump out the excess — wait no, it&#x27;s infinite area!&#x27;</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hornVol, hornAreaLower } from './js/model.js';
+renderChrome({"brandMain": "V→π | A>2π·ln L", "brandSub": "Gabriel’s Horn", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.lengths.map(L => ({ L, v: hornVol(L), a: hornAreaLower(L) }));
+document.getElementById('thesis').innerHTML = `By <strong>L = 100,000</strong>, volume stalls right at <strong>${fmt.n(rows[6].v, 5)} (99.999% of π!)</strong> — while surface area sails straight past <strong>${fmt.n(rows[6].a, 1)}</strong> toward <strong>infinity!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>π = 3.1416</b><span>Hard volume cap</span></div><div class="kpi warn"><b>${fmt.n(rows[2].a, 1)}</b><span>Area @ L=10</span></div><div class="kpi bad"><b>${fmt.n(rows[4].a, 1)}</b><span>Area @ L=1,000</span></div><div class="kpi bad"><b>${fmt.n(rows[6].a, 1)}</b><span>Area @ L=10⁵!</span></div>`;
+const W = 680, H = 205, sx = scale(0, 5.2, 56, W - 26), sy = scale(0, 80, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(Math.log10(r.L))},${sy(r.a)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.6 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(Math.log10(r.L))},${sy(r.v)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.6 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Length L</th><th class="n">Volume V(L)</th><th class="n">% of π</th><th class="n">Area Bound</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.L.toLocaleString()}</td><td class="n">${fmt.n(r.v, 5)}</td><td class="n">${fmt.pct(r.v / Math.PI, 3)}</td><td class="n">${fmt.n(r.a, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

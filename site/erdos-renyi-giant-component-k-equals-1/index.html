@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Random Networks: The Sharp ⟨k⟩ = 1 Giant Cliff</title>
+<meta name="description" content="Sprinkle random friendships across 1,000 strangers — why does the world suddenly fuse into one giant connected web at EXACTLY 1 friend each?">
+<meta property="og:title" content="Random Networks: The Sharp ⟨k⟩ = 1 Giant Cliff">
+<meta property="og:description" content="Sprinkle random friendships across 1,000 strangers — why does the world suddenly fuse into one giant connected web at EXACTLY 1 friend each?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #693 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III · PowerLawAtlas · GLOBAL</div>
+  <h1>Sprinkle random friendships across 1,000 strangers — why does the world suddenly fuse into one giant connected web at EXACTLY 1 friend each?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Giant component share S (%) vs average degree c = ⟨k⟩</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Identical mathematical curve to SIR final epidemic size (replace c with R₀!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Giant-component percolation phase transition from c = 0.5 to 5.0</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice the spooky unity of math: random-graph percolation S = 1 − exp(−c·S) is LITERALLY the exact same equation as SIR epidemic final size!</p><p>Below 1 link per node, connections die out like a sub-critical chain reaction. At 1.0001, a single macroscopic highway snaps across the universe.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Building a marketplace, community, or mesh network? Crossing 1–2 reliable edges per node flips it from dead islands to living connectivity.</li><li>Breaking up a resilient random grid requires pulling ⟨k⟩ back below 1.0!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { giantShare } from './js/model.js';
+renderChrome({"brandMain": "S = 1 − e^(−c·S)", "brandSub": "Giant Component", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ks.map(c => ({ c, s: giantShare(c), iso: Math.exp(-c) }));
+document.getElementById('thesis').innerHTML = `At <strong>⟨k⟩ = 0.9</strong>, the giant web is <strong>0.0%</strong> — add just <strong>+0.6 edges/node (⟨k⟩ = 1.5)</strong> and <strong>${fmt.pct(rows[4].s, 1)}</strong> snap into ONE connected component!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0.0%</b><span>At ⟨k⟩ = 1.0</span></div><div class="kpi warn"><b>${fmt.pct(rows[4].s, 1)}</b><span>At ⟨k⟩ = 1.5</span></div><div class="kpi bad"><b>${fmt.pct(rows[5].s, 1)}</b><span>At ⟨k⟩ = 2.0</span></div><div class="kpi bad"><b>${fmt.pct(rows[6].s, 1)}</b><span>At ⟨k⟩ = 3.0</span></div>`;
+const W = 680, H = 205, sx = scale(0.4, 5.2, 56, W - 26), sy = scale(0, 1.06, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(1), y1: 22, x2: sx(1), y2: 175, stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.8 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.c)},${sy(r.s)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.6 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.c), cy: sy(r.s), r: 5, fill: r.c <= 1 ? COL.muted : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Avg Degree ⟨k⟩</th><th class="n">Giant Share</th><th class="n">Isolated Nodes e^(−k)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.c.toFixed(1)}</td><td class="n">${fmt.pct(r.s, 1)}</td><td class="n">${fmt.pct(r.iso, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+label,len
+"'hi' (2 chars)",2
+"'hamlet' (6 chars)",6
+"'to be or not' (12)",12
+"'to be or not to be' (18)",18
+"1 tweet (140 chars)",140
+"Short scene (1,000 chars)",1000

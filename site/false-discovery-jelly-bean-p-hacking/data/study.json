@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 596,
+    "slug": "false-discovery-jelly-bean-p-hacking",
+    "title": "Jelly-Bean P-Hacking: 20 Tests = 64% False Alarm",
+    "question": "If you test 20 jelly-bean colors for acne at p < 0.05 with zero real effect, what are the odds you publish a 'statistically significant' breakthrough?",
+    "parent": "TrialWatch",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tests": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50,
+    100
+  ]
+}

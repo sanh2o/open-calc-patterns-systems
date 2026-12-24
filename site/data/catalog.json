@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (10)",
-  "count": 10,
+  "title": "Patterns & Digital Systems Studies (90)",
+  "count": 90,
   "studies": [
     {
       "num": 291,
@@ -251,6 +251,1979 @@
       "tone": "teal",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 481,
+      "slug": "password-entropy-diceware-vs-crack-gpu",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Password Entropy: Diceware vs GPU Crack Cliff",
+      "question": "Why does 'Tr0ub4dor&3' die in hours while six boring random words outlive the Sun?",
+      "hook": "At 100 billion guesses/s (fast offline GPU hash rig), 8 random lowercase letters (37.6 bits) fall",
+      "key_stat": "At 100 billion guesses/s (fast offline GPU hash rig), 8 random lowercase letters (37.6 bits) fall in ~1.0 second and 8 full ASCII symbols (52.6 bits) fall in ~9.2 hours — while 6 Diceware words (77.5 bits) take ~35,000 years!",
+      "blurb": "Information-theoretic entropy H = L·log₂(N) and median brute-force time 0.5·2ᴴ/R comparing symbol complexity against passphrase length.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 482,
+      "slug": "cosmic-ray-bit-flip-ram-ecc-clock",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Cosmic Ray Bit-Flip RAM Clock",
+      "question": "How often does a stray neutron from an exploding star quietly flip a 0 into a 1 inside your RAM?",
+      "hook": "Using an illustrative sea-level rate of 0.002 soft flips/GB-month, a 64 GB workstation sees ~1.5",
+      "key_stat": "Using an illustrative sea-level rate of 0.002 soft flips/GB-month, a 64 GB workstation sees ~1.5 expected flips/year (78% chance of at least one silent flip) — while a 10 TB cluster hits ~20 flips every month!",
+      "blurb": "Poisson single-event-upset (SEU) calculator comparing non-ECC RAM against SECDED ECC across memory sizes and altitude flux multipliers.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 483,
+      "slug": "landauer-limit-minimum-energy-to-erase",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Landauer Limit: Minimum Energy to Erase a Bit",
+      "question": "How close are modern chips to the hard thermodynamic floor for erasing a single bit?",
+      "hook": "At 300 K, Landauer's limit is 2.87 × 10⁻²¹ J per erased bit — so wiping 1 GB costs just 23",
+      "key_stat": "At 300 K, Landauer's limit is 2.87 × 10⁻²¹ J per erased bit — so wiping 1 GB costs just 23 picojoules at the physics floor, meaning today's ~1 fJ CMOS switching sits ~350,000× above the thermodynamic wall!",
+      "blurb": "Compares k_B·T·ln(2) bit-erasure heat across temperatures (3 K cryo to 400 K hot die) against real CMOS logic switching energy.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 484,
+      "slug": "huffman-shannon-english-vs-indic-bits",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Shannon Entropy: English vs Indic & UTF-8 Tax",
+      "question": "Why does an Indic or Japanese character pay a 3× UTF-8 tax over English before compression even starts?",
+      "hook": "UTF-8 encodes Latin letters in 8 bits (1 byte) vs 24 bits (3 bytes) for Devanagari and Japanese",
+      "key_stat": "UTF-8 encodes Latin letters in 8 bits (1 byte) vs 24 bits (3 bytes) for Devanagari and Japanese kana — roughly 5–6× above their ~4.1–5.0 bit/char 1st-order Shannon symbol entropy!",
+      "blurb": "Compares uniform log₂(M) ceiling, illustrative 1st-order Shannon entropy, and raw UTF-8 wire bits/character across global scripts.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN",
+        "GB",
+        "DE",
+        "JP",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 485,
+      "slug": "qr-code-reed-solomon-damage-survival",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "QR Code Reed-Solomon Damage Survival",
+      "question": "How can someone slap a coffee stain or logo straight over 30% of a QR code and it still scans instantaneously?",
+      "hook": "Reed-Solomon (n, k) parity lets QR Level H recover up to ~30% codeword loss — with a razor-sharp",
+      "key_stat": "Reed-Solomon (n, k) parity lets QR Level H recover up to ~30% codeword loss — with a razor-sharp cliff where 1 extra corrupted byte drops recovery from 100% to 0%!",
+      "blurb": "Compares official ISO/IEC 18004 QR levels L (7%), M (15%), Q (25%), and H (30%) showing payload density vs error/erasure survival cliffs.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 486,
+      "slug": "sorting-algorithm-operations-nlogn-cliff",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Sorting Algorithm Cliff: O(n²) vs O(n log n)",
+      "question": "How fast does 'good enough for 100 items' bubble sort turn into an 8-minute freeze at 1 million?",
+      "hook": "Sorting 1 million records takes ~500 billion comparisons with selection/bubble sort (~8.3 minutes",
+      "key_stat": "Sorting 1 million records takes ~500 billion comparisons with selection/bubble sort (~8.3 minutes at 10⁹ ops/s) vs ~19.9 million with merge sort (~20 milliseconds) — a ~25,085× algorithmic speedup!",
+      "blurb": "Compares exact O(n²) and textbook O(n log₂ n) comparison counts and wall-clock runtimes from n = 100 to n = 10 million.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 487,
+      "slug": "bloom-filter-false-positive-memory-magic",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Bloom Filter Magic: 1.2 Bytes per Billion Items",
+      "question": "How does a browser check billions of malicious URLs locally in just a few megabytes with zero false negatives?",
+      "hook": "An optimal Bloom filter needs only 9.59 bits (1.20 bytes) per element for a 1% false-positive rate",
+      "key_stat": "An optimal Bloom filter needs only 9.59 bits (1.20 bytes) per element for a 1% false-positive rate — packing 1 billion keys into ~1.20 GB, regardless of how huge each URL or UUID is!",
+      "blurb": "Exact Bloom (1970) sizing law m/n = −ln(p)/(ln 2)² and false-positive probability p = (1 − e^(−kn/m))^k across memory budgets.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 488,
+      "slug": "gps-relativity-drift-11km-per-day-clock",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "GPS Relativity Drift: 11.5 km Per Day Clock",
+      "question": "If engineers had ignored Einstein, how many kilometers off would Google Maps drift every single day?",
+      "hook": "GPS satellites tick −7.2 µs/day slower from Special Relativity and +45.7 µs/day faster from General",
+      "key_stat": "GPS satellites tick −7.2 µs/day slower from Special Relativity and +45.7 µs/day faster from General Relativity — a net +38.5 µs/day offset that equals ~11.5 km of positioning drift every 24 hours!",
+      "blurb": "Exact circular-orbit SR velocity dilation and GR gravitational blueshift across altitudes from ISS (400 km) to GPS (20,200 km) and GEO (35,786 km).",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 489,
+      "slug": "shannon-nyquist-mp3-psychoacoustic-cut",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "MP3 Psychoacoustic Cut: 91% of the CD Is Gone",
+      "question": "How much of a CD's bits does a 128 kbps MP3 or 64 kbps Opus stream quietly throw in the trash?",
+      "hook": "Uncompressed stereo CD audio runs at 1,411.2 kbps (10.58 MB/min); a 128 kbps MP3 discards 90.9% of",
+      "key_stat": "Uncompressed stereo CD audio runs at 1,411.2 kbps (10.58 MB/min); a 128 kbps MP3 discards 90.9% of the bits (11.0× ratio), and 64 kbps Opus deletes 95.5% (22.1×) by hiding behind human ear masking!",
+      "blurb": "Compares Nyquist sampling ceiling, raw PCM bitrate fs·bits·channels, and lossy/lossless codec compression ratios and MB-per-hour payloads.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 490,
+      "slug": "jevons-paradox-efficiency-rebound-cliff",
+      "chunk": 39,
+      "section": "AC",
+      "section_name": "Wacky computing, cryptography, AI & information theory",
+      "title": "Jevons Paradox: Efficiency Rebound Cliff",
+      "question": "When making something 2× more efficient makes it half as cheap, when do we burn MORE total energy instead of less?",
+      "hook": "Under constant-elasticity demand, energy ratio E'/E = η^(e−1) flips at elasticity e = 1.0: LEDs (e",
+      "key_stat": "Under constant-elasticity demand, energy ratio E'/E = η^(e−1) flips at elasticity e = 1.0: LEDs (e ≈ 0.2) save 43% at 2× efficiency, while hyper-elastic AI/compute (e ≈ 1.5) burns +41% MORE energy!",
+      "blurb": "Saunders rebound framework E'/E = η^(e−1) plotting net energy change from saturated appliances (e < 1) across the Jevons backfire cliff (e > 1).",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 491,
+      "slug": "monty-hall-n-doors-switching-dominance",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Generalized Monty Hall: 100 Doors Make It Obvious",
+      "question": "Why does switching doors win 2/3 of the time — and become a blazing 99% slam-dunk with 100 doors?",
+      "hook": "When the host opens k losing doors from N total, staying stays locked at 1/N while switching leaps",
+      "key_stat": "When the host opens k losing doors from N total, staying stays locked at 1/N while switching leaps to (N−1)/[N(N−1−k)]: 66.7% for N=3, k=1 — and an unmistakable 99.0% for N=100, k=98!",
+      "blurb": "Exact closed-form N-door, k-revealed Monty Hall engine showing how host knowledge concentrates probability onto remaining unopened doors.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 492,
+      "slug": "secretary-problem-37-percent-stopping",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Secretary Problem: The 37% Optimal Stopping Rule",
+      "question": "If you interview N candidates one-by-one and can't backtrack, when should you stop looking and leap?",
+      "hook": "Reject the first N/e ≈ 36.8% purely to calibrate your bar, then hire the very first candidate who",
+      "key_stat": "Reject the first N/e ≈ 36.8% purely to calibrate your bar, then hire the very first candidate who beats everyone seen so far — locking in a 36.8% chance of picking the #1 best out of any N!",
+      "blurb": "Exact finite-N harmonic-sum optimal stopping probability P(r, N) = (r/N)·Σ 1/(j−1) locating the sharp asymmetric ridge at r* ≈ 37%.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 493,
+      "slug": "coastline-paradox-fractal-ruler-length",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Coastline Paradox: Fractal Ruler Length",
+      "question": "How long is Britain's or Norway's coastline? Depends entirely on how short your yardstick is!",
+      "hook": "Under Richardson's fractal law L(G) = L₀·(G/G₀)^(1−D), shrinking the ruler 10× inflates smooth",
+      "key_stat": "Under Richardson's fractal law L(G) = L₀·(G/G₀)^(1−D), shrinking the ruler 10× inflates smooth South Africa (D=1.02) by +4.7%, Great Britain (D=1.25) by +77.8%, and jagged Norway (D=1.52) by +231%!",
+      "blurb": "Mandelbrot fractal dimension scaling comparing coastline length explosion as measurement ruler length drops from 200 km to 0.5 km.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "NO",
+        "GB",
+        "IN",
+        "AU",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 494,
+      "slug": "german-tank-problem-serial-number-est",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "German Tank Problem: Serial-Number Spying",
+      "question": "If you spot just 5 sequentially numbered tanks up to #100, how many exist in total?",
+      "hook": "The minimum-variance unbiased estimator N̂ = m + m/k − 1 predicts 119 total tanks from max #100",
+      "key_stat": "The minimum-variance unbiased estimator N̂ = m + m/k − 1 predicts 119 total tanks from max #100 across 5 sightings — outclassing naive max (100) by adding the exact expected trailing gap!",
+      "blurb": "Discrete uniform maximum-order estimation comparing WWII-style serial-number inference against naive sample max across sample size k.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "GB",
+        "US"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 495,
+      "slug": "st-petersburg-paradox-utility-cap-math",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "St. Petersburg Paradox: Why Infinite EV Buys $11",
+      "question": "A fair coin game has INFINITE expected payout — so why wouldn't any sane person pay $25 to play?",
+      "hook": "Each extra coin flip doubles the prize while halving its probability, pushing linear EV to K",
+      "key_stat": "Each extra coin flip doubles the prize while halving its probability, pushing linear EV to K dollars (∞ as K→∞). Under Bernoulli log-utility with $1,000 wealth, you'd rationally pay only ~$10.95 for a 40-flip cap!",
+      "blurb": "Contrasts linear expected payout against Bernoulli logarithmic-utility certainty equivalent across starting wealth W₀ and house bankroll cap K.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 496,
+      "slug": "drake-equation-fermi-silence-filter",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Drake Equation & Fermi Silence Filter",
+      "question": "How many talking civilizations share our Milky Way — and why does the night sky still feel eerily quiet?",
+      "hook": "Multiply 7 plausible factors and N swings over 9 orders of magnitude — from 0.00001 (eerily alone)",
+      "key_stat": "Multiply 7 plausible factors and N swings over 9 orders of magnitude — from 0.00001 (eerily alone) under Rare Earth filters to ~37,500 civilizations under optimistic assumptions!",
+      "blurb": "Interactive 7-factor Drake (1961) product plus mean Milky Way disk neighbor distance illustrating why the Fermi Paradox stays razor-open.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 497,
+      "slug": "infinite-monkey-shakespeare-age-universe",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Infinite Monkeys vs Age of the Universe",
+      "question": "If every atom in the observable universe became a monkey hammering 10¹⁵ keys/s, could they type Hamlet before heat death?",
+      "hook": "Just 18 letters ('to be or not to be' from 27 chars) needs ~5.8 × 10²⁵ keystrokes (~134 million",
+      "key_stat": "Just 18 letters ('to be or not to be' from 27 chars) needs ~5.8 × 10²⁵ keystrokes (~134 million universe ages at 1 key/s)! A 1,000-character scene hits 10¹⁴³¹ — leaving even 10⁸⁰ atom-monkeys short by ~10¹³¹⁹ universe ages!",
+      "blurb": "Log₁₀ combinatorial explosion comparing expected random-typing duration A^L/R against cosmic age t_U = 13.8 billion years.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "GB"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 498,
+      "slug": "coupon-collector-last-card-pain-curve",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Coupon Collector: Why the Last Card Hurts",
+      "question": "If there are 100 equally likely collectible cards, why do you have to buy 519 packs just to finish the set?",
+      "hook": "Completing a uniform n-item set averages n·Hₙ draws: 519 pulls for n=100 (and 845 for n=151) — with",
+      "key_stat": "Completing a uniform n-item set averages n·Hₙ draws: 519 pulls for n=100 (and 845 for n=151) — with the final 10% of missing cards eating ~56% of your entire budget!",
+      "blurb": "Exact harmonic-series expected draw curve E[Tₙ] = n·Σ(1/k) quantifying why duplicate fatigue skyrockets right at the finish line.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 499,
+      "slug": "zipf-mandelbrot-six-degrees-small-world",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Six Degrees of Separation: Small-World Math",
+      "question": "How can 8.1 billion strangers on Earth be linked by barely five handshakes?",
+      "hook": "In a sparse random network, diameter shrinks logarithmically as ln(N)/ln(k): with 8.1 billion",
+      "key_stat": "In a sparse random network, diameter shrinks logarithmically as ln(N)/ln(k): with 8.1 billion people and just 50 acquaintances each, average separation collapses to 5.83 hops — vs 81 MILLION hops on a local ring!",
+      "blurb": "Compares random-graph / small-world average path length ln(N)/ln(k) against 1D ring-lattice diameter N/(2k) across population and degree k.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 500,
+      "slug": "lindy-effect-weibull-survival-paradox",
+      "chunk": 40,
+      "section": "AD",
+      "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+      "title": "Lindy Effect: Why Old Ideas Outlive New Ones",
+      "question": "When does surviving 100 years mean you'll probably survive 100 MORE — instead of dying tomorrow?",
+      "hook": "Under Pareto survival S(t) = (t₀/t)^α, conditional remaining median equals a·(2^(1/α) − 1): for α =",
+      "key_stat": "Under Pareto survival S(t) = (t₀/t)^α, conditional remaining median equals a·(2^(1/α) − 1): for α = 1 every year lived adds +1 median year ahead (exact Lindy!), while Weibull aging (β > 1) shrinks life left!",
+      "blurb": "Finale #500 contrasting Pareto Lindy (decreasing hazard), memoryless Exponential (β = 1), and Weibull mortality (β > 1) conditional remaining life.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "CN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 581,
+      "slug": "five-nines-uptime-downtime-minutes-clock",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Five Nines Uptime Downtime Clock",
+      "question": "How many minutes of downtime per year are you actually allowed when a vendor promises 'four nines' vs 'five nines'?",
+      "hook": "Each extra nine slashes your annual outage budget by 10×: 99% allows 3.65 days/yr, 99.9% allows",
+      "key_stat": "Each extra nine slashes your annual outage budget by 10×: 99% allows 3.65 days/yr, 99.9% allows 8.77 hours/yr, 99.99% allows 52.6 min/yr, and 99.999% allows just 5.26 minutes per YEAR!",
+      "blurb": "Exact SLA downtime budget calculator converting availability nines into annual, monthly, and daily seconds of outage.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 582,
+      "slug": "littles-law-wip-queue-latency-proof",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Little’s Law: Cut WIP, Slash Lead Time",
+      "question": "If your team keeps finishing the same 10 tickets a day, why does halving 'in-progress' work instantaneously halve delivery time?",
+      "hook": "Little’s Law (L = λ · W) holds for EVERY stable queue regardless of arrival randomness: at λ = 10",
+      "key_stat": "Little’s Law (L = λ · W) holds for EVERY stable queue regardless of arrival randomness: at λ = 10 items/day, shrinking WIP from 50 → 20 slashes average lead time from 5.0 days down to 2.0 days without working faster!",
+      "blurb": "Universal steady-state queuing identity L = λ·W applied to engineering tickets, ER beds, coffee bars, and factory lines.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 583,
+      "slug": "kingman-queue-hockey-stick-80pct-wall",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Kingman’s Queue Hockey Stick (80% Wall)",
+      "question": "Why does pushing a server, runway, or hospital from 80% → 95% utilization explode wait times by almost 5×?",
+      "hook": "Under Kingman’s approximation (M/M/1 baseline, c_a = c_s = 1), wait time scales as ρ/(1−ρ): 50%",
+      "key_stat": "Under Kingman’s approximation (M/M/1 baseline, c_a = c_s = 1), wait time scales as ρ/(1−ρ): 50% busy = 1× service time, 80% = 4×, 90% = 9×, 95% = 19×, and 98% = 49×!",
+      "blurb": "Kingman's G/G/1 heavy-traffic formula showing the brutal ρ/(1−ρ) utilization cliff multiplied by variance (c_a² + c_s²)/2.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 584,
+      "slug": "raid-rebuild-ure-silent-failure-cliff",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "RAID-5 Rebuild Unrecoverable Read Cliff",
+      "question": "Why can rebuilding a single dead 12 TB drive inside a RAID-5 array mathematically trigger a silent second failure over 60% of the time?",
+      "hook": "At a consumer URE rate of 10⁻¹⁴ per bit, reading 12 TB (9.6 × 10¹³ bits) during a RAID-5 rebuild",
+      "key_stat": "At a consumer URE rate of 10⁻¹⁴ per bit, reading 12 TB (9.6 × 10¹³ bits) during a RAID-5 rebuild carries a 61.7% probability of hitting at least one unrecoverable read error!",
+      "blurb": "Poisson / binomial failure probability during full-array RAID-5 rebuilds across drive capacities and drive URE specs.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 585,
+      "slug": "tcp-bandwidth-delay-product-pipe-wall",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "TCP Bandwidth-Delay Product Pipe Wall",
+      "question": "Why does a 1 Gbps fiber line from New York to Mumbai stall at 5 Mbps if TCP’s receive window is stuck at 64 KB?",
+      "hook": "A 1 Gbps link with 100 ms RTT holds 12.5 MB of data 'in flight' (its Bandwidth-Delay Product). With",
+      "key_stat": "A 1 Gbps link with 100 ms RTT holds 12.5 MB of data 'in flight' (its Bandwidth-Delay Product). With a classic 64 KB TCP window, throughput caps hard at 5.24 Mbps — wasting 99.5% of the pipe!",
+      "blurb": "Exact bandwidth-delay product (BDP) and maximum single-stream TCP throughput limited by window size and RTT.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 586,
+      "slug": "quorum-raft-3-vs-5-nodes-split-brain",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Why Consensus Loves 3 & 5 Nodes, Never 4",
+      "question": "Why does adding a 4th node to a 3-node Raft/etcd cluster actually HURT availability without tolerating an extra crash?",
+      "hook": "Both N = 3 and N = 4 tolerate only f = 1 dead node (quorum = 2 vs 3). Adding node #4 adds a fourth",
+      "key_stat": "Both N = 3 and N = 4 tolerate only f = 1 dead node (quorum = 2 vs 3). Adding node #4 adds a fourth machine that can fail while giving ZERO extra fault tolerance — always pick odd cluster sizes (3, 5, 7)!",
+      "blurb": "Exact majority quorum math q = ⌊N/2⌋+1, crash tolerance f = ⌊(N−1)/2⌋, and binomial cluster availability.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 587,
+      "slug": "cache-hit-rate-99-vs-95-latency-cliff",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Why 99% → 95% Cache Hit Rate Triples Latency",
+      "question": "A 4-percentage-point dip in cache hit rate (99% → 95%) sounds harmless — why does it triple your database load and average latency?",
+      "hook": "When a cache hit takes 1 ms and a DB miss takes 100 ms, dropping from 99% → 95% quintuples misses",
+      "key_stat": "When a cache hit takes 1 ms and a DB miss takes 100 ms, dropping from 99% → 95% quintuples misses (1% → 5%) — tripling average latency from 1.99 ms to 5.95 ms and hitting the database 5× harder!",
+      "blurb": "Effective memory/cache access time (EMAT) and miss-rate amplification across hit ratios and miss penalties.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 588,
+      "slug": "hash-table-load-factor-probe-explosion",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Hash Table Linear-Probing Load Cliff",
+      "question": "Hash tables are famously O(1) — so why do linear-probing inserts blow up from 2.5 probes to 200 probes as load crosses 50% → 95%?",
+      "hook": "Knuth’s exact linear-probing law proves misses cost ½(1 + 1/(1−α)²): at α = 0.50 you check 2.5",
+      "key_stat": "Knuth’s exact linear-probing law proves misses cost ½(1 + 1/(1−α)²): at α = 0.50 you check 2.5 slots, at α = 0.75 it jumps to 8.5, at α = 0.90 it hits 50.5, and at α = 0.95 it explodes to 200.5 slots!",
+      "blurb": "Exact Knuth (1963) successful and unsuccessful expected probe counts for open-addressed linear-probing hash tables.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 589,
+      "slug": "shannon-hartley-wifi-snr-capacity-wall",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Shannon–Hartley Wi-Fi Power-vs-Bandwidth Wall",
+      "question": "Why does doubling router transmit power barely speed up Wi-Fi — while doubling channel width (20 → 40 → 80 MHz) doubles it instantly?",
+      "hook": "Shannon’s exact ceiling C = B·log₂(1 + SNR) puts bandwidth OUTSIDE the log and power INSIDE: on a",
+      "key_stat": "Shannon’s exact ceiling C = B·log₂(1 + SNR) puts bandwidth OUTSIDE the log and power INSIDE: on a 20 MHz channel at 20 dB SNR (133 Mbps), doubling power adds only +20 Mbps (+15%), while doubling bandwidth jumps to 266 Mbps (+100%)!",
+      "blurb": "Exact Shannon–Hartley channel capacity limit across channel width (MHz) and signal-to-noise ratio (dB).",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 590,
+      "slug": "base-rate-fallacy-rare-disease-bayes",
+      "chunk": 49,
+      "section": "AM",
+      "section_name": "Wacky software, networks, queues & probability traps",
+      "title": "Base-Rate Fallacy: 99% Accurate Yet 91% Wrong",
+      "question": "If a disease hits 1 in 1,000 people and a test is 99% sensitive & 99% specific, why is a positive result WRONG 91% of the time?",
+      "hook": "Out of 1,000 people tested, 1 truly sick person tests positive — AND ~10 healthy people trigger 1%",
+      "key_stat": "Out of 1,000 people tested, 1 truly sick person tests positive — AND ~10 healthy people trigger 1% false alarms! Your positive predictive value (PPV) is just 9.0%, NOT 99%!",
+      "blurb": "Exact Bayes theorem positive predictive value calculator across disease prevalence, test sensitivity, and specificity.",
+      "parent": "PlaceboAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 591,
+      "slug": "simpsons-paradox-berkeley-admission-flip",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Simpson’s Paradox: Winning Both, Losing Total",
+      "question": "How can Group Y beat Group X in every single department — yet still lose the university-wide admission rate by 10 percentage points?",
+      "hook": "Illustrative 2-department example: Group Y beats Group X in Dept A (90% vs 80%) AND in Dept B (30%",
+      "key_stat": "Illustrative 2-department example: Group Y beats Group X in Dept A (90% vs 80%) AND in Dept B (30% vs 20%) — yet pooled together Group X wins 60.0% vs 50.0% purely because Group Y applied harder to selective Dept B!",
+      "blurb": "Interactive 2×2 confounding simulator demonstrating how uneven sample weights flip pooled averages upside down.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 592,
+      "slug": "benfords-law-first-digit-fraud-detector",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Benford’s Law: Why 30% of Numbers Start With 1",
+      "question": "Why do river lengths, stock prices, street addresses, and tax returns start with digit '1' six and a half times more often than '9'?",
+      "hook": "Under Benford’s exact scale-invariant law P(d) = log₁₀(1 + 1/d), leading digit ‘1’ appears 30.1% of",
+      "key_stat": "Under Benford’s exact scale-invariant law P(d) = log₁₀(1 + 1/d), leading digit ‘1’ appears 30.1% of the time while ‘9’ appears just 4.6% (a 6.58× ratio) — exposing lazy human-invented fake numbers!",
+      "blurb": "Leading-digit Benford distribution comparator with chi-square divergence calculator against uniform or skewed datasets.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 593,
+      "slug": "gamblers-ruin-asymmetric-casino-walk",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Gambler’s Ruin: Tiny Edge Crushes Bankroll",
+      "question": "If American roulette only takes a 'small' 5.26% house edge per spin, what are your odds of doubling $50 → $100 in $1 bets?",
+      "hook": "Playing $1 red/black bets on American roulette (p = 18/38 = 47.37%), your probability of doubling",
+      "key_stat": "Playing $1 red/black bets on American roulette (p = 18/38 = 47.37%), your probability of doubling $50 → $100 before going broke is NOT 47% — it crashes to just 0.51% (1 in 195)!",
+      "blurb": "Exact Markov-chain Gambler's Ruin probability formula showing exponential collapse against small negative edges.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 594,
+      "slug": "buffons-needle-dropping-sticks-for-pi",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Buffon’s Needle: Dropping Sticks to Measure π",
+      "question": "If you drop 1,000 matchsticks onto floorboards spaced one matchstick apart, how many cross a crack — and why does π fall straight out?",
+      "hook": "When needle length equals line spacing (L = D), the crossing probability is exact 2/π ≈ 63.66%.",
+      "key_stat": "When needle length equals line spacing (L = D), the crossing probability is exact 2/π ≈ 63.66%. Because variance shrinks only as 1/√N, getting 3 digits of π requires ~100,000+ matchstick drops!",
+      "blurb": "Exact Buffon needle probability (short-needle formula L ≤ D) and Monte Carlo standard-error calculator for estimating π.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 595,
+      "slug": "high-dimensional-sphere-volume-vanishes",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Curse of Dimensionality: Spheres Turn Hollow",
+      "question": "What happens to the volume of a unit sphere inside a box as dimensions climb from 3D → 20D → 100D?",
+      "hook": "The unit n-sphere’s volume peaks at d = 5 (5.264), then plunges toward ZERO! At d = 20 it occupies",
+      "key_stat": "The unit n-sphere’s volume peaks at d = 5 (5.264), then plunges toward ZERO! At d = 20 it occupies just 0.0000025% of its enclosing cube — and in d = 100, 99.4% of its volume lives inside the outer 5% peel!",
+      "blurb": "Exact hypersphere volume, sphere-to-cube fraction, and outer-shell concentration (1 − (1−ε)^d) from 1D to 100D.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 596,
+      "slug": "false-discovery-jelly-bean-p-hacking",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Jelly-Bean P-Hacking: 20 Tests = 64% False Alarm",
+      "question": "If you test 20 jelly-bean colors for acne at p < 0.05 with zero real effect, what are the odds you publish a 'statistically significant' breakthrough?",
+      "hook": "Testing m = 20 pure-noise hypotheses at α = 0.05 gives a 64.2% chance of ≥1 false positive (FWER =",
+      "key_stat": "Testing m = 20 pure-noise hypotheses at α = 0.05 gives a 64.2% chance of ≥1 false positive (FWER = 1 − 0.95²⁰)! Test 50 hypotheses and you are 92.3% GUARANTEED to 'discover' noise!",
+      "blurb": "Family-wise error rate (FWER) explosion under multiple comparisons alongside Bonferroni α/m correction.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 597,
+      "slug": "central-limit-theorem-dice-bell-curve",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Central Limit Theorem: Flat Dice → Bell Curve",
+      "question": "How can adding just 3 completely FLAT dice together magically conjure nature’s iconic Gaussian bell curve out of thin air?",
+      "hook": "1 die is flat (16.7% each); 2 dice form a triangle (peak 16.7% at 7); by just 4 dice, exact",
+      "key_stat": "1 die is flat (16.7% each); 2 dice form a triangle (peak 16.7% at 7); by just 4 dice, exact convolution already forms a smooth bell curve whose mean-error shrinks strictly as 1/√n!",
+      "blurb": "Exact discrete polynomial convolution of n fair 6-sided dice proving how flat distributions snap into a Gaussian.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 598,
+      "slug": "condorcet-jury-theorem-wisdom-of-crowds",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Condorcet Jury Theorem: Crowds Amplify Bias",
+      "question": "If every voter is independently right 60% of the time, how accurate is a majority vote of 101 people — and what if they’re right only 40%?",
+      "hook": "Condorcet’s razor flips razor-sharp at 50%: at p = 60%, a 101-voter majority nails the right answer",
+      "key_stat": "Condorcet’s razor flips razor-sharp at 50%: at p = 60%, a 101-voter majority nails the right answer 97.9% of the time — at p = 40% (misled slightly!), the exact same 101-voter crowd is WRONG 97.9% of the time!",
+      "blurb": "Exact binomial majority-vote accuracy across jury size N (odd) and independent voter accuracy p.",
+      "parent": "s4w",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 599,
+      "slug": "fermi-piano-tuners-chicago-error-cancel",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Fermi’s Piano Tuners: Why Factor Errors Cancel",
+      "question": "How could Enrico Fermi nail the number of piano tuners in Chicago within a factor of 2 using five wild guesses?",
+      "hook": "Multiplying 5 independent guesses that are each off by ±2× does NOT explode to 32× — in log space",
+      "key_stat": "Multiplying 5 independent guesses that are each off by ±2× does NOT explode to 32× — in log space the root-sum-square spread is just 2^(√5) ≈ 4.7× (and median cancels bias right toward the true answer, ~108 tuners)!",
+      "blurb": "Classic Fermi product decomposition for Chicago piano tuners plus log-normal error cancellation vs worst-case bounds.",
+      "parent": "ScienceLedger",
+      "places": [
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 600,
+      "slug": "exponential-lily-pad-pond-half-full-day",
+      "chunk": 50,
+      "section": "AN",
+      "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+      "title": "Lily-Pad Pond: Half Full on Day 29",
+      "question": "If a lily pad doubles daily and covers the entire pond on Day 30, on what day was it HALF full — and how empty did it look a week earlier?",
+      "hook": "It hits 50% on Day 29, 12.5% on Day 27, and just 0.78% on Day 23! Just ONE week before total",
+      "key_stat": "It hits 50% on Day 29, 12.5% on Day 27, and just 0.78% on Day 23! Just ONE week before total takeover, 99.2% of the pond still looked completely open and safe!",
+      "blurb": "Classic exponential doubling-countdown clock across growth rates, showing how late visibility arrives.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 641,
+      "slug": "shannon-otp-key-length-unbreakable-proof",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "One-Time Pad: Why Unbreakable Needs Equal Key",
+      "question": "Why is the ONLY mathematically unbreakable cipher on Earth almost never used on the modern internet?",
+      "hook": "Shannon proved (1949) perfect secrecy requires key length ≥ message length (H(K) ≥ H(M)) with ZERO",
+      "key_stat": "Shannon proved (1949) perfect secrecy requires key length ≥ message length (H(K) ≥ H(M)) with ZERO reuse! Sending 1 GB of video takes 1 GB of fresh true-random key — and reusing it once collapses secrecy instantly via XOR cancellation!",
+      "blurb": "Exact Shannon perfect-secrecy key-budget calculator comparing one-time pad storage vs AES-256 symmetric keys.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 642,
+      "slug": "hamming-7-4-single-bit-error-correction",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Hamming Codes: Pinpoint Any Flipped Bit",
+      "question": "How can adding just 3 extra parity bits to 4 data bits automatically locate AND repair any single flipped bit?",
+      "hook": "Classic Hamming (2ʳ−1, 2ʳ−1−r) spends only r parity bits to pinpoint one error in 2ʳ−1 slots",
+      "key_stat": "Classic Hamming (2ʳ−1, 2ʳ−1−r) spends only r parity bits to pinpoint one error in 2ʳ−1 slots: Hamming(7,4) costs 42.9% overhead — scale up to Hamming(255,247) and single-bit self-healing costs just 3.1%!",
+      "blurb": "Exact Hamming single-error-correcting code efficiency across parity-bit counts r = 3..10.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 643,
+      "slug": "arithmetic-coding-sub-bit-symbol-pack",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Sub-Bit Compression: Beating Huffman 12×",
+      "question": "If a file is 99% zeros and 1% ones, Huffman still spends 1 FULL bit per zero — how does arithmetic coding crush it to 0.08 bits?",
+      "hook": "Binary entropy H(0.99) is exact 0.0808 bits/symbol! Integer Huffman codes hit a hard 1.00",
+      "key_stat": "Binary entropy H(0.99) is exact 0.0808 bits/symbol! Integer Huffman codes hit a hard 1.00 bit/symbol wall — wasting 12.4× more space than Shannon’s floor, which arithmetic coding / ANS hit directly!",
+      "blurb": "Exact binary Shannon entropy H(p) vs integer-bit Huffman coding wall (1.0 bit/symbol) across skewed streams.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 644,
+      "slug": "hyperloglog-cardinality-1kb-billion-count",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "HyperLogLog: Count 1 Billion Users in 12 KB",
+      "question": "How does Redis count 1 BILLION unique IP addresses within 0.8% accuracy using just 12 kilobytes of RAM instead of 16 gigabytes?",
+      "hook": "HyperLogLog tracks only the longest run of leading zeros seen per hash bucket (m = 2ᵖ registers, ~6",
+      "key_stat": "HyperLogLog tracks only the longest run of leading zeros seen per hash bucket (m = 2ᵖ registers, ~6 bits each): at p = 14 (12.3 KB!), exact standard error is 1.04/√16,384 = 0.81% — over 1,000,000× smaller than storing IDs!",
+      "blurb": "Exact HyperLogLog register-memory vs cardinality standard-error calculator (SE = 1.04 / √m).",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 645,
+      "slug": "merkle-tree-log2-tamper-proof-audit-size",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Merkle Proof: Audit 1 Billion Rows in 960 Bytes",
+      "question": "How can your phone cryptographically prove one single transaction belongs inside a 1-billion-row ledger without downloading gigabytes?",
+      "hook": "Binary hash trees compress inclusion proofs to exact ⌈log₂(N)⌉ sibling SHA-256 hashes (32 B each)",
+      "key_stat": "Binary hash trees compress inclusion proofs to exact ⌈log₂(N)⌉ sibling SHA-256 hashes (32 B each): verifying 1 million records takes just 640 bytes — and 1 BILLION records takes only 960 bytes!",
+      "blurb": "Exact logarithmic Merkle inclusion proof size (bytes) compared against downloading the full record list.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 646,
+      "slug": "pigeonhole-lossless-compression-impossible",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Why Universal Lossless Zip Is Impossible",
+      "question": "Why can NO algorithm — not even AI or quantum computers — losslessly shrink every file by even 1 single byte?",
+      "hook": "Counting kills universal compression in one line: out of 2ᴺ files of length N bits, fewer than",
+      "key_stat": "Counting kills universal compression in one line: out of 2ᴺ files of length N bits, fewer than 2^(−k) can EVER shrink by k bits! Trying to shrink by 10 bits works on < 0.1% of all possible bitstrings!",
+      "blurb": "Exact pigeonhole upper bound on the fraction of random bitstrings compressible by k or more bits.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 647,
+      "slug": "aes-256-landauer-boil-oceans-brute-force",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "AES-256 Brute Force vs Boiling the Oceans",
+      "question": "Even with a magically perfect computer running at the laws of physics, how much energy does brute-forcing AES-256 take?",
+      "hook": "Landauer’s limit costs exact k_B·T·ln(2) = 2.87 × 10⁻²¹ J per flipped bit at 300 K. Just stepping a",
+      "key_stat": "Landauer’s limit costs exact k_B·T·ln(2) = 2.87 × 10⁻²¹ J per flipped bit at 300 K. Just stepping a 2²⁵⁶ counter burns 3.3 × 10⁵⁶ J — roughly 10²² YEARS of the entire Sun’s energy output!",
+      "blurb": "Thermodynamic Landauer energy lower bound for brute-forcing symmetric key lengths from 64-bit to 256-bit.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 648,
+      "slug": "diffie-hellman-modexp-trapdoor-asymmetry",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Diffie–Hellman: 3,000 Steps vs Heat Death",
+      "question": "How can two strangers shout numbers across a public room and agree on a secret key nobody else can compute?",
+      "hook": "Square-and-multiply computes g^e mod p in ~1.5 · b operations (~3,072 steps for a 2,048-bit key!).",
+      "key_stat": "Square-and-multiply computes g^e mod p in ~1.5 · b operations (~3,072 steps for a 2,048-bit key!). Meanwhile naive discrete-log brute force grows as 2^b — outliving the universe exponentially!",
+      "blurb": "Logarithmic fast modular exponentiation operations vs exponential naive discrete-log search across key bit sizes.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 649,
+      "slug": "gzip-zipf-text-vs-random-bytes-ratio",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Why Zip Crushes Logs 80% Yet Fails on JPEGs",
+      "question": "Why does gzip shrink a 10 MB JSON log straight down to 1.5 MB — yet barely touch a 10 MB JPEG or ZIP file?",
+      "hook": "Raw uncompressed files store 8.0 bits per byte. Structured JSON/logs carry only ~1.2–1.8 bits/byte",
+      "key_stat": "Raw uncompressed files store 8.0 bits per byte. Structured JSON/logs carry only ~1.2–1.8 bits/byte (~80% shrinkage!), English prose carries ~4.5 (~44% shrinkage), while encrypted/JPEG bytes sit at ~7.99 bits/byte!",
+      "blurb": "Byte-entropy floor model comparing compressibility ratios across common real-world file formats.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 650,
+      "slug": "gray-code-rotary-encoder-glitch-free-step",
+      "chunk": 55,
+      "section": "AS",
+      "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+      "title": "Gray Code: Why Robots Never Count in Binary",
+      "question": "If a robotic arm rotates from step 7 → step 8 in standard binary (0111 → 1000), why can a microscopic sensor lag send it crashing to step 15?",
+      "hook": "Stepping 7 → 8 in standard binary flips ALL 4 bits simultaneously — a 1 µs glitch can read garbage!",
+      "key_stat": "Stepping 7 → 8 in standard binary flips ALL 4 bits simultaneously — a 1 µs glitch can read garbage! Frank Gray’s reflected code (G = n ^ (n >> 1)) flips EXACTLY 1 bit at every single step forever!",
+      "blurb": "Exact binary vs reflected Gray-code Hamming-distance transition audit across rotary encoder bit widths.",
+      "parent": "RobotAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 691,
+      "slug": "koch-snowflake-infinite-edge-finite-area",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Koch Snowflake: Infinite Perimeter, Finite Area",
+      "question": "How can a tidy snowflake draw an INFINITELY LONG coastline yet fit completely inside a postage stamp?",
+      "hook": "Each Koch iteration multiplies perimeter by 4/3 (diverging straight to ∞!), yet area converges",
+      "key_stat": "Each Koch iteration multiplies perimeter by 4/3 (diverging straight to ∞!), yet area converges geometrically straight to EXACT 1.6× the starting triangle (8/5 · A₀)! You couldn’t buy enough paint to trace its edge, yet 1.6 drops fill it!",
+      "blurb": "Exact recursive formulas for Koch snowflake perimeter P_n = 3·s·(4/3)^n, segment count 3·4^n, and enclosed area A_n.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 692,
+      "slug": "friendship-paradox-friends-more-popular",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Friendship Paradox: Why Your Friends Beat You",
+      "question": "How is it mathematically GUARANTEED that, on average, your friends have more friends than you do?",
+      "hook": "Sampling a random friend weights each node BY its own degree k! So your average friend's degree",
+      "key_stat": "Sampling a random friend weights each node BY its own degree k! So your average friend's degree equals μ + σ²/μ — ALWAYS strictly greater than the population mean μ whenever variance σ² > 0! High-hub influencers hijack everyone's feed!",
+      "blurb": "Exact Feld (1991) degree-biased sampling identity E[k_friend] = μ + σ²/μ compared across network variance levels.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 693,
+      "slug": "erdos-renyi-giant-component-k-equals-1",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Random Networks: The Sharp ⟨k⟩ = 1 Giant Cliff",
+      "question": "Sprinkle random friendships across 1,000 strangers — why does the world suddenly fuse into one giant connected web at EXACTLY 1 friend each?",
+      "hook": "Erdős–Rényi random graphs undergo a true phase transition at average degree c = 1.0! Below c = 1",
+      "key_stat": "Erdős–Rényi random graphs undergo a true phase transition at average degree c = 1.0! Below c = 1, everyone sits in tiny isolated islands (S = 0); nudge c to 1.5 and 58.3% instantly merge into a giant component; at c = 3.0, 94.0% fuse!",
+      "blurb": "Exact Erdős–Rényi giant-component fraction S = 1 − exp(−c·S) solved by fixed-point iteration across average degree c.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 694,
+      "slug": "inspection-paradox-why-your-bus-always-late",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Inspection Paradox: Why Your Bus Wait Doubles",
+      "question": "If buses average 10 minutes apart, shouldn’t your random wait be 5 minutes? Why does it feel like 10?",
+      "hook": "When you walk up at a random time, you’re far more likely to land inside a LONG gap than a short",
+      "key_stat": "When you walk up at a random time, you’re far more likely to land inside a LONG gap than a short gap! Exact renewal-theory wait is E[W] = (μ + σ²/μ) / 2: perfectly punctual buses wait 5.0 min, while irregular Poisson buses (σ = μ) DOUBLE your wait to 10.0 min!",
+      "blurb": "Exact renewal-theory residual-wait equation comparing deterministic schedules (σ=0), bunched headways, and Poisson arrivals (σ=μ).",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 695,
+      "slug": "martingale-doubling-table-limit-bankrupt",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Martingale Doubling: Why 'Sure-Win' Bets Blow Up",
+      "question": "If you double your bet after every loss to win back $1 every time, why do casinos LOVE martingale players?",
+      "hook": "Exponential doubling hits a brutal brick wall: starting at 1 unit, a modest 10-loss streak demands",
+      "key_stat": "Exponential doubling hits a brutal brick wall: starting at 1 unit, a modest 10-loss streak demands a 1,024-unit wager (2,047 units risked!) just to win back ONE single unit! Over 100 winning-profit cycles on a fair coin, bust probability is ~10% — and European roulette’s 18/37 edge makes expected profit strictly NEGATIVE!",
+      "blurb": "Exact Martingale bust-probability and expected-value math across maximum loss streak n (bankroll = 2^n − 1) on fair coin or roulette.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 696,
+      "slug": "bertrand-box-paradox-gold-coin-two-thirds",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Bertrand’s Box Paradox: Why the Other Coin Is 2/3 Gold",
+      "question": "Three boxes hold (GG), (GS), and (SS). You pull one random coin — it’s GOLD! Why is the other coin 2/3 likely to be gold, not 1/2?",
+      "hook": "Your intuition counts remaining BOXES (GG vs GS = 1/2), but the true sample space counts GOLD",
+      "key_stat": "Your intuition counts remaining BOXES (GG vs GS = 1/2), but the true sample space counts GOLD COINS! There are 3 gold coins total: 2 sit inside GG and only 1 sits inside GS — exact Bayes probability P(GG | saw G) = 2/3 (66.7%)!",
+      "blurb": "Exact Bayesian update and deterministic coin-draw simulator across generalized n-box (GG, GS, SS) setups.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 697,
+      "slug": "string-around-earth-plus-1m-gap-paradox",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "String Around Earth + 1 m: Why a Cat Crawls Under!",
+      "question": "Wrap a tight rope around the entire 40,075 km Earth, then splice in just 1 measly meter of slack — how high does it lift off the ground?",
+      "hook": "Radius cancels out completely: Δr = ΔC / (2π)! Adding 1 meter of rope lifts it off the equator by",
+      "key_stat": "Radius cancels out completely: Δr = ΔC / (2π)! Adding 1 meter of rope lifts it off the equator by EXACTLY 15.9 cm (6.3 in) everywhere — the exact same gap as adding 1 meter around a tennis ball or Jupiter!",
+      "blurb": "Exact circumference-gap identity Δr = ΔC / (2π) proving total planetary scale independence from tennis ball to Sun.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 698,
+      "slug": "zipf-law-word-rank-frequency-1-over-r",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Zipf’s Law: Why 'the' Rules Half of Human Language",
+      "question": "In English, Hindi, Japanese, and even whale clicks, why does the #1 word appear TWICE as often as #2 and 100× as often as #100?",
+      "hook": "Zipf’s power law f(r) ∝ 1/r (s ≈ 1.0) packs a staggering share of text into a tiny core: in a",
+      "key_stat": "Zipf’s power law f(r) ∝ 1/r (s ≈ 1.0) packs a staggering share of text into a tiny core: in a 10,000-word vocabulary, just the top 100 words account for 53.0% of all tokens spoken or written — letting humans learn fast via tiny cores!",
+      "blurb": "Exact discrete Zipf harmonic-series distribution H_{V,s} computing top-K word coverage across vocabulary size V and exponent s.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 699,
+      "slug": "ergodicity-coin-flip-plus50-minus40-trap",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Non-Ergodic Coin Flip: +50% / −40% Makes You Broke!",
+      "question": "A fair coin offers +50% on heads and −40% on tails (average +5% per flip!). Why does playing it over time wipe you out?",
+      "hook": "Ensemble average (1,000 people flipping once) grows +5%/step — yet ONE person compounding over time",
+      "key_stat": "Ensemble average (1,000 people flipping once) grows +5%/step — yet ONE person compounding over time multiplies by √(1.5 × 0.6) = 0.9487 (−5.13% per flip)! After 100 flips, the typical player keeps just 0.51% of their wealth!",
+      "blurb": "Peters’ ergodicity economics comparison between additive ensemble mean (g_ens) and multiplicative time-average growth (g_time).",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 700,
+      "slug": "penney-game-non-transitive-coin-patterns",
+      "chunk": 60,
+      "section": "AX",
+      "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+      "title": "Penney’s Game: Non-Transitive Coin-Pattern Loop",
+      "question": "If I pick ANY 3-flip coin pattern (like HHH), can you ALWAYS pick a counter-pattern that beats mine 2-to-1 or even 7-to-1?",
+      "hook": "YES! Penney’s Game is pure rock-paper-scissors on a fair coin: THH beats HHT (3:1 = 75%!), HHT",
+      "key_stat": "YES! Penney’s Game is pure rock-paper-scissors on a fair coin: THH beats HHT (3:1 = 75%!), HHT beats HTT (2:1 = 66.7%), HTT beats TTH (3:1 = 75%!), and TTH beats THH (2:1 = 66.7%) — zero best pattern exists!",
+      "blurb": "Exact Conway leading-number formula & deterministic fair-coin race simulator for the famous 4-cycle of 3-flip patterns.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 761,
+      "slug": "amdahl-law-parallel-cpu-serial-bottleneck",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Amdahl’s Law: Why 1,000 Cores Stall at 10× Speed",
+      "question": "If 90% of your program runs cleanly in parallel, how fast does it get on 100 — or 100,000 — CPU cores?",
+      "hook": "Amdahl’s Law caps speedup at 1 / (1 − p)! With just 10% serial code, 16 cores hit 6.4×, 100 cores",
+      "key_stat": "Amdahl’s Law caps speedup at 1 / (1 − p)! With just 10% serial code, 16 cores hit 6.4×, 100 cores hit 9.17×, and INFINITE cores hit a brick wall at exact 10.0×! Even 1% serial caps infinite GPUs at 100×!",
+      "blurb": "Exact Amdahl speedup ceiling S(N, p) and parallel-efficiency loss across 1 to 1,024 cores.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 762,
+      "slug": "roofline-model-memory-bound-vs-compute-ai",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "GPU Roofline Math: Why AI Tokens Stall at 1% FLOPS",
+      "question": "A flagship H100 GPU boasts 989 TFLOPS — so why does generating one chat token at a time barely use 0.3% of its math engines?",
+      "hook": "H100 BF16 ridge point = 989 TFLOPS ÷ 3.35 TB/s = 295 FLOPs/byte! Batch-1 LLM decode runs at",
+      "key_stat": "H100 BF16 ridge point = 989 TFLOPS ÷ 3.35 TB/s = 295 FLOPs/byte! Batch-1 LLM decode runs at Arithmetic Intensity AI ≈ 1 FLOP/byte — memory-bandwidth starved at 3.35 TFLOPS (exact 0.34% utilization!)",
+      "blurb": "Exact Williams–Waterman–Patterson Roofline model computing ridge point AI* = Peak / BW and achieved TFLOPS across AI = 0.25 → 1,000 FLOP/byte.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 763,
+      "slug": "chinchilla-llm-compute-optimal-tokens-ratio",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Chinchilla Scaling: The 20-Tokens-Per-Parameter Rule",
+      "question": "Given a fixed supercomputer budget, should you train a giant model briefly or a smaller model on 20× more text?",
+      "hook": "DeepMind’s Chinchilla law puts training compute at C = 6·N·D FLOPs and optimal balance at D* ≈ 20",
+      "key_stat": "DeepMind’s Chinchilla law puts training compute at C = 6·N·D FLOPs and optimal balance at D* ≈ 20 tokens per parameter! So a 70B dense model wants 1.4 TRILLION tokens (~5.88 × 10²³ FLOPs ≈ 17 days on 1,024 H100s at 40% MFU!)",
+      "blurb": "Exact Chinchilla training FLOPs (C = 6·N·D) and H100 GPU-day budget calculator across model sizes 1B → 405B parameters.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 764,
+      "slug": "gpu-kv-cache-context-length-vram-explosion",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "LLM Context Length Tax: KV-Cache VRAM Explosion",
+      "question": "A 70B model already fills 140 GB of GPU VRAM — how much extra memory does cranking context length to 128K or 1M tokens eat?",
+      "hook": "Exact KV-cache memory = 2 · L · H_kv · d_head · seq · batch · bytes! For a 70B FP16 model with",
+      "key_stat": "Exact KV-cache memory = 2 · L · H_kv · d_head · seq · batch · bytes! For a 70B FP16 model with classic MHA (64 KV heads), 128K context explodes to 335.5 GB per single user — GQA (8 KV heads) shrinks it exact 8× down to 41.9 GB!",
+      "blurb": "Exact KV-cache byte calculator comparing classic Multi-Head Attention (MHA) vs Grouped-Query Attention (GQA) from 4K to 1M tokens.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 765,
+      "slug": "dennard-scaling-death-dark-silicon-watts",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Why CPUs Stuck at 5 GHz: Death of Dennard Scaling",
+      "question": "CPU clocks rocketed 100× from 1985 to 2005 — so why did GHz suddenly slam into a wall right around 4–5 GHz for 20 straight years?",
+      "hook": "CMOS dynamic power grows as V² · f! Once voltage V stalled near ~0.7–1.0 V (leakage cliff!)",
+      "key_stat": "CMOS dynamic power grows as V² · f! Once voltage V stalled near ~0.7–1.0 V (leakage cliff!), cranking clock 3 → 5 GHz AND voltage 0.8 → 1.2 V spiked heat density 3.75× — melting silicon and forcing multi-core & 'dark silicon'!",
+      "blurb": "Exact CMOS dynamic power density P = α·C·V²·f showing why pushing voltage + frequency past the 2005 wall explodes thermal flux.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 766,
+      "slug": "wafer-yield-murphy-defect-die-size-cliff",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Why Huge AI Chips Cost Fortunes: Murphy Yield",
+      "question": "A monolithic 800 mm² AI GPU is only 4× larger than a 200 mm² chiplet — why does it cost ~8–10× more per good silicon chip?",
+      "hook": "One dust speck kills the whole die! At defect density D₀ = 0.25/cm², Murphy yield plunges from",
+      "key_stat": "One dust speck kills the whole die! At defect density D₀ = 0.25/cm², Murphy yield plunges from 78.6% on 100 mm² chiplets down to 25.0% on huge 800 mm² monsters — spiking cost per GOOD mm² by 3.14× (plus 4× area = 12.6× total die price!)",
+      "blurb": "Exact Poisson exp(−DA) vs Murphy ((1 − e^(−DA)) / DA)² semiconductor wafer yield across die sizes 50 → 850 mm².",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 767,
+      "slug": "datacenter-pue-cooling-overhead-watts-tax",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Data Center PUE Tax: Paying Double to Chill GPUs",
+      "question": "When a cloud hall burns 100 MW of servers, how much extra power disappears purely into chillers, fans, and UPS losses?",
+      "hook": "Power Usage Effectiveness (PUE) = Total MW ÷ IT MW! Hyperscale liquid halls hit PUE = 1.08 (only 8",
+      "key_stat": "Power Usage Effectiveness (PUE) = Total MW ÷ IT MW! Hyperscale liquid halls hit PUE = 1.08 (only 8 MW wasted), industry averages ~1.58 (58 MW wasted!), and old enterprise closets hit 2.00 — exact 100 MW thrown straight into the sky!",
+      "blurb": "Compares overhead MW, annual wasted GWh, and USD electricity tax (@ $0.08/kWh) across PUE 1.05 → 2.20.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 768,
+      "slug": "sha256-mining-difficulty-hashrate-energy-j",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Proof-of-Work Power: From J/TH Chips to TWh Grids",
+      "question": "How fast did ASIC chip efficiency improve — and how many terawatt-hours does a 700 EH/s SHA-256 network burn today?",
+      "hook": "Exact network power equals GW = EH/s × (J/TH) ÷ 1,000! A 2014 Antminer S5 (510 J/TH) running",
+      "key_stat": "Exact network power equals GW = EH/s × (J/TH) ÷ 1,000! A 2014 Antminer S5 (510 J/TH) running today’s 700 EH/s network would inhale 357 GW (3,127 TWh/yr!) — modern 15 J/TH rigs shrink that 34× down to 10.5 GW (92 TWh/yr)!",
+      "blurb": "Exact ASIC fleet power (GW & annual TWh) converting exahashes/sec and chip efficiency (J/TH) into grid load.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 769,
+      "slug": "fiber-optic-speed-of-light-glass-latency-ms",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "Fiber Internet Lag: Light Slows 32% Inside Glass",
+      "question": "Even with zero routers and zero traffic, why can a ping from NYC to London never beat 55 ms inside undersea fiber?",
+      "hook": "Silica glass (n = 1.468) drags light from 299.8 km/ms straight down to 204.2 km/ms (31.9% slower)!",
+      "key_stat": "Silica glass (n = 1.468) drags light from 299.8 km/ms straight down to 204.2 km/ms (31.9% slower)! On the 5,585 km NYC–London great circle, minimum round-trip floor is 54.7 ms in fiber vs 37.3 ms over air/microwave (17.4 ms stolen by glass!)",
+      "blurb": "Exact vacuum vs silica-fiber round-trip latency floor across iconic global submarine routes (with optional 1.25× routing detour factor).",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 770,
+      "slug": "ssd-write-amplification-tbw-lifespan-years",
+      "chunk": 67,
+      "section": "BE",
+      "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+      "title": "SSD Lifespan Math: How Write Amplification Kills Drives",
+      "question": "You only save 100 GB/day to a 600 TBW SSD — so how can filling it to 95% burn it out in 4 years instead of 16?",
+      "hook": "Flash cells erase in giant blocks! Fill an SSD near 95% full and garbage-collection Write",
+      "key_stat": "Flash cells erase in giant blocks! Fill an SSD near 95% full and garbage-collection Write Amplification (WAF) spikes from ~1.0× → 4.0× — slashing a 600 TBW drive from 16.4 years straight down to 4.1 years!",
+      "blurb": "Exact SSD endurance lifespan calculator Years = (TBW · 1000) / (GB_day · WAF · 365) across free-space WAF factors 1.0 → 6.0×.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 791,
+      "slug": "torricelli-trumpet-finite-fill-endless-paint",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Gabriel’s Horn: Fill With π Liters, Paint Forever",
+      "question": "Spin y = 1/x around the x-axis from x = 1 to ∞ — how can you FILL it completely with π liters of paint yet NEVER paint its outside?",
+      "hook": "Exact volume converges fast to V(L) = π·(1 − 1/L) → exact π = 3.14159! Yet surface area diverges",
+      "key_stat": "Exact volume converges fast to V(L) = π·(1 − 1/L) → exact π = 3.14159! Yet surface area diverges straight to ∞ via A(L) > 2π·ln(L)! By L = 1,000, volume is 99.9% full (3.138) while area already exceeds 43.4!",
+      "blurb": "Exact Gabriel’s Horn volume V(L) = π(1 − 1/L) vs exact surface-area lower bound 2π·ln(L) from L = 2 to 10⁶.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 792,
+      "slug": "logistic-map-feigenbaum-chaos-bifurcation",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Logistic Map Chaos: One Tiny Equation Breaks Predictability",
+      "question": "How can a single one-line formula with ZERO randomness swing from calm stability to wild unpredictable chaos?",
+      "hook": "Iterate x′ = r·x·(1−x) from x₀ = 0.2: at r = 2.8 it settles cleanly at exact 0.643; cross r = 3.0",
+      "key_stat": "Iterate x′ = r·x·(1−x) from x₀ = 0.2: at r = 2.8 it settles cleanly at exact 0.643; cross r = 3.0 and it splits into period-2 oscillation; pass Feigenbaum’s r ≈ 3.57 and Lyapunov exponent turns POSITIVE (λ > 0) — pure deterministic chaos!",
+      "blurb": "Deterministic logistic-map trajectory & Lyapunov exponent λ(r) simulator spanning stability, period-doubling, and r = 3.9 chaos.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 793,
+      "slug": "galton-board-binomial-peg-bell-curve",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Galton Board Math: Turning Peg Bounces Into a Bell",
+      "question": "Drop 2,000 tiny beads through rows of dumb 50/50 pegs — how does pure coin-flip chaos self-assemble into a razor-smooth Gaussian bell?",
+      "hook": "Each bead lands in bin k with exact binomial probability C(n, k)·0.5^n! For 12 rows (4,096 paths)",
+      "key_stat": "Each bead lands in bin k with exact binomial probability C(n, k)·0.5^n! For 12 rows (4,096 paths), the center bin captures 22.6% while BOTH extreme edges hold just 1/4,096 = 0.024% — a 924× peak-to-edge ratio!",
+      "blurb": "Exact Pascal binomial distribution C(n,k)·p^k·(1−p)^(n−k) paired with a deterministic 2,000-bead Galton peg simulator.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 794,
+      "slug": "collatz-3n-plus-1-hailstone-peak-steps",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Collatz 3n + 1: Why 27 Rockets to 9,232",
+      "question": "Take ANY positive integer: even ÷ 2, odd → 3n + 1. How can 26 finish calmly in 10 steps while 27 erupts straight to 9,232?",
+      "hook": "Starting at n = 26 lands softly on 1 in 10 steps (peak 40). Nudge up by ONE to n = 27 and the",
+      "key_stat": "Starting at n = 26 lands softly on 1 in 10 steps (peak 40). Nudge up by ONE to n = 27 and the hailstone explodes 342× upward to a dizzying peak of 9,232 across 111 chaotic steps — still unsolved since 1937!",
+      "blurb": "Exact deterministic Collatz 3n + 1 trajectory engine computing stopping time, peak hailstone height, and log-scale flight path.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 795,
+      "slug": "harmonic-stacking-overhang-infinite-bridge",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Book-Stacking Paradox: An Infinite Unbalanced Bridge",
+      "question": "With ZERO glue, how far past the edge of a table can you stack identical books — can the top book float completely clear of the table?",
+      "hook": "YES! Optimal greedy stacking overhangs exact L_n = ½·H_n = ½·(1 + 1/2 + 1/3 + … + 1/n)! Just 4",
+      "key_stat": "YES! Optimal greedy stacking overhangs exact L_n = ½·H_n = ½·(1 + 1/2 + 1/3 + … + 1/n)! Just 4 books hang out 1.042 lengths (entire top book floating past the table edge!) — and because harmonic H_n → ∞, overhang has NO mathematical limit!",
+      "blurb": "Exact harmonic block-stacking overhang L_n = 0.5 · Σ_{k=1..n} 1/k from 1 brick to 10⁶ bricks.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 796,
+      "slug": "soccer-ball-12-pentagons-euler-topology",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Why Every Soccer Ball Has Exact 12 Pentagons",
+      "question": "A classic soccer ball has 20 hexagons; a giant geodesic dome has 500 hexagons — why do BOTH demand EXACTLY 12 pentagons?",
+      "hook": "Combine Euler’s formula V − E + F = 2 with 3-way vertex counting on any (5, 6)-polygon sphere",
+      "key_stat": "Combine Euler’s formula V − E + F = 2 with 3-way vertex counting on any (5, 6)-polygon sphere: hexagons cancel algebraically straight out! P = 12 ALWAYS — whether C60 buckyball (20 hex), soccer ball (20 hex), or C540 dome (260 hex!)",
+      "blurb": "Exact Euler fullerene topology calculator computing vertices V, edges E, faces F, and invariant 12 pentagons for any hexagon count h.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 797,
+      "slug": "simpson-reversal-2x2-confounder-table",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Simpson’s Paradox: Better in BOTH Groups, Worse Overall",
+      "question": "How can Treatment A beat Treatment B on SMALL kidney stones AND on LARGE kidney stones — yet lose in the hospital’s pooled total?",
+      "hook": "Exact Charig et al. (1986) kidney-stone data: Open surgery (A) wins small stones (93.1% vs 86.7%)",
+      "key_stat": "Exact Charig et al. (1986) kidney-stone data: Open surgery (A) wins small stones (93.1% vs 86.7%) AND large stones (73.0% vs 68.8%) — yet pooled total flips backwards (78.0% vs 82.6%!) because doctors saved A for tough cases!",
+      "blurb": "Exact Charig (1986) 2×2 kidney-stone Simpson’s Paradox calculator letting you slide severity allocation to watch the reversal flip live.",
+      "parent": "PlaceboAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 798,
+      "slug": "prime-number-theorem-density-1-over-ln-n",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Prime Number Theorem: Primes Thin Out as 1 / ln(n)",
+      "question": "Primes pop up wildly unpredictably — how accurately can Gauss’s 1793 one-line formula predict how many live below 100,000?",
+      "hook": "Exact Sieve count π(100,000) = 9,592 primes! Gauss’s x / ln(x) gives 8,686 (−9.4% error)",
+      "key_stat": "Exact Sieve count π(100,000) = 9,592 primes! Gauss’s x / ln(x) gives 8,686 (−9.4% error); Legendre’s tiny tweak x / (ln(x) − 1) nails 9,512 — within 0.83% of exact chaos!",
+      "blurb": "Exact deterministic Sieve of Eratosthenes π(x) compared against x / ln(x) and x / (ln(x) − 1) up to x = 100,000.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 799,
+      "slug": "hilbert-hotel-cardinality-countable-infinities",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Hilbert’s Grand Hotel: Room Keys for Endless Rooms",
+      "question": "A hotel with infinitely many rooms is 100% FULL — how do you hand unique room keys to infinitely many buses packed with infinitely many guests?",
+      "hook": "Cantor’s exact pairing bijection maps (bus b, seat s) → room (b+s)(b+s+1)/2 + s! Zero collisions",
+      "key_stat": "Cantor’s exact pairing bijection maps (bus b, seat s) → room (b+s)(b+s+1)/2 + s! Zero collisions, ZERO gaps — Bus 5, Seat 7 gets Room #85 immediately, proving ℕ × ℕ is the exact same size (ℵ₀) as ℕ!",
+      "blurb": "Exact countable-infinity bijection calculator implementing +k shift, infinite-bus doubling (2n), and Cantor diagonal pairing.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 800,
+      "slug": "kaprekar-6174-four-digit-routine-steps",
+      "chunk": 70,
+      "section": "BH",
+      "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+      "title": "Kaprekar’s 6174: The 4-Digit Gravity Well",
+      "question": "Pick ANY 4-digit number (not all equal), sort digits high-to-low minus low-to-high — why does every single number crash into 6174 within 7 steps?",
+      "hook": "D. R. Kaprekar discovered in 1949 that 7641 − 1467 = 6174 — a magnetic fixed point! Run ALL 9,990",
+      "key_stat": "D. R. Kaprekar discovered in 1949 that 7641 − 1467 = 6174 — a magnetic fixed point! Run ALL 9,990 valid 4-digit numbers: 100.0% collapse into 6174 in ≤ 7 steps (mean 4.65 steps, zero exceptions!)",
+      "blurb": "Exact deterministic Kaprekar routine simulator sweeping all 9,990 valid 4-digit integers to prove 7-step convergence to 6174.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

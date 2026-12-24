@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Shannon Entropy: English vs Indic &amp; UTF-8 Tax</title>
+<meta name="description" content="Compare unigram entropy against UTF-8 byte width">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #484 · Wacky computing, cryptography, AI &amp; information theory</div>
+  <h1>Compare unigram entropy against UTF-8 byte width</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Alphabet size M <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="4" max="128" step="2" value="64"></div>
+<div class="ctl"><label>Unigram entropy H₁ (bits) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="1.5" max="6.5" step="0.1" value="4.9"></div>
+<div class="ctl"><label>UTF-8 bytes / symbol <span class="v" id="l-b"></span></label><select id="r-b"><option value="1">1 byte — ASCII (8 b)</option><option value="2">2 bytes — Cyrillic/Arabic (16 b)</option><option value="3" selected>3 bytes — Indic/CJK (24 b)</option><option value="4">4 bytes — Emoji (32 b)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Entropy ceiling vs actual UTF-8 wire bits</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { uniformBits, utf8Bits, encodingTax } from './js/model.js';
+renderChrome({"brandMain": "H = −Σ p log₂p", "brandSub": "Script Encoding Tax", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rh = document.getElementById('r-h'), rb = document.getElementById('r-b');
+function render() {
+  const m = +rm.value, h1 = Math.min(+rh.value, uniformBits(m)), b = +rb.value;
+  const hmax = uniformBits(m), wire = utf8Bits(b), tax = encodingTax(b, h1);
+  document.getElementById('l-m').textContent = `${m} symbols`;
+  document.getElementById('l-h').textContent = `${h1.toFixed(2)} bits`;
+  document.getElementById('l-b').textContent = `${b} B (${wire} b)`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${fmt.n(hmax, 2)} b</b><span>Uniform log₂M</span></div><div class="kpi good"><b>${fmt.n(h1, 2)} b</b><span>Unigram H₁</span></div><div class="kpi warn"><b>${wire} b</b><span>UTF-8 wire</span></div><div class="kpi ${tax > 3.5 ? 'bad' : 'good'}"><b>${fmt.n(tax, 2)}×</b><span>Wire overhead</span></div>`;
+  document.getElementById('cc-note').textContent = `Compression headroom: ${fmt.pct(1 - 1 / tax, 0)} of raw UTF-8 bytes are theoretically compressible redundancy.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0, 34, 120, W - 45);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Unigram H₁', h1, COL.teal], ['Uniform log₂M', hmax, COL.sage], ['UTF-8 wire', wire, COL.terra]].forEach(([lbl, val, col], i) => {
+    const y = 32 + i * 44;
+    text(g, 112, y + 17, lbl, { 'text-anchor': 'end', 'font-size': 11 });
+    svg('rect', { x: 120, y, width: Math.max(4, sx(val) - 120), height: 26, rx: 4, fill: col }, g);
+    text(g, sx(val) + 6, y + 17, `${fmt.n(val, 2)} b`, { 'font-size': 11, fill: COL.ink });
+  });
+}
+[rm, rh, rb].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

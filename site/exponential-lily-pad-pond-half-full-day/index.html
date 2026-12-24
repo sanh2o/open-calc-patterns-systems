@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lily-Pad Pond: Half Full on Day 29</title>
+<meta name="description" content="If a lily pad doubles daily and covers the entire pond on Day 30, on what day was it HALF full — and how empty did it look a week earlier?">
+<meta property="og:title" content="Lily-Pad Pond: Half Full on Day 29">
+<meta property="og:description" content="If a lily pad doubles daily and covers the entire pond on Day 30, on what day was it HALF full — and how empty did it look a week earlier?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #600 · Wild statistics, combinatorics &amp; mind-bending paradoxes II · PowerLawAtlas · GLOBAL</div>
+  <h1>If a lily pad doubles daily and covers the entire pond on Day 30, on what day was it HALF full — and how empty did it look a week earlier?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Share of pond covered (%) during the final 8 days before Day 30</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact formula f(t) = 2^(t − D); holds identically for epidemics, debt, compute, and viral growth.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Final countdown from Day 20 to Day 30 (doubling daily)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Human intuition projects straight lines — so watching a pond creep from 0.1% → 0.8% over 23 days feels reassuringly slow, right before the final week slams shut!</p><p>Even spotting the pond at 50% full buys you literally ONE single doubling period to react.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Stop reading exponential curves on linear axes — switch straight to log scale so growth rate pops out immediately.</li><li>Measure <strong>days left</strong> = log₂(Capacity / Current) instead of raw % full.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pondFrac } from './js/model.js';
+renderChrome({"brandMain": "f(t)=2^(t−D)", "brandSub": "Doubling Blindness", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.days.map(d => ({ d, f: pondFrac(d, 30, 1) }));
+document.getElementById('thesis').innerHTML = `Full on <strong>Day 30</strong> means half full on <strong>Day 29</strong> — and on <strong>Day 23</strong> (just 1 week out!) the pond is still <strong>${fmt.pct(1 - pondFrac(23, 30, 1), 2)} EMPTY</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0.10%</b><span>Day 20</span></div><div class="kpi good"><b>0.78%</b><span>Day 23 (1 wk left)</span></div><div class="kpi warn"><b>12.5%</b><span>Day 27</span></div><div class="kpi bad"><b>50.0%</b><span>Day 29 (1 d left)</span></div>`;
+const W = 680, H = 205, sx = scale(19.5, 30.5, 56, W - 26), sy = scale(0, 104, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.d)},${sy(r.f * 100)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.6 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.d), cy: sy(r.f * 100), r: 4.5, fill: r.d >= 29 ? COL.terra : COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Day</th><th class="n">% Covered</th><th class="n">% Empty</th><th class="n">Days Left</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">Day ${r.d}</td><td class="n">${(r.f * 100).toFixed(r.f < 0.02 ? 3 : 1)}%</td><td class="n">${((1 - r.f) * 100).toFixed(r.f < 0.02 ? 2 : 1)}%</td><td class="n">${30 - r.d}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

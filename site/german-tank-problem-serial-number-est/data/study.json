@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 494,
+    "slug": "german-tank-problem-serial-number-est",
+    "title": "German Tank Problem: Serial-Number Spying",
+    "question": "If you spot just 5 sequentially numbered tanks up to #100, how many exist in total?",
+    "parent": "ScienceLedger",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "GB",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "m_ref": 100,
+  "samples": [
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+  ]
+}

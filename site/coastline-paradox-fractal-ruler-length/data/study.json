@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 493,
+    "slug": "coastline-paradox-fractal-ruler-length",
+    "title": "Coastline Paradox: Fractal Ruler Length",
+    "question": "How long is Britain's or Norway's coastline? Depends entirely on how short your yardstick is!",
+    "parent": "IndiaGeoHarness",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "NO",
+      "GB",
+      "IN",
+      "AU",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "g0_km": 100,
+  "coasts": [
+    {
+      "label": "South Africa (smooth, D=1.02)",
+      "d": 1.02
+    },
+    {
+      "label": "India (illustrative, D=1.15)",
+      "d": 1.15
+    },
+    {
+      "label": "Australia (textbook, D=1.13)",
+      "d": 1.13
+    },
+    {
+      "label": "Great Britain (Mandelbrot, D=1.25)",
+      "d": 1.25
+    },
+    {
+      "label": "Norway fjords (D=1.52)",
+      "d": 1.52
+    }
+  ]
+}

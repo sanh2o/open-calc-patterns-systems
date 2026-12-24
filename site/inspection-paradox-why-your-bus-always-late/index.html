@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Inspection Paradox: Why Your Bus Wait Doubles</title>
+<meta name="description" content="If buses average 10 minutes apart, shouldn’t your random wait be 5 minutes? Why does it feel like 10?">
+<meta property="og:title" content="Inspection Paradox: Why Your Bus Wait Doubles">
+<meta property="og:description" content="If buses average 10 minutes apart, shouldn’t your random wait be 5 minutes? Why does it feel like 10?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #694 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III · MargaGrid · GLOBAL · IN · CA</div>
+  <h1>If buses average 10 minutes apart, shouldn’t your random wait be 5 minutes? Why does it feel like 10?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected passenger wait (min) vs headway irregularity CV = σ/μ (μ = 10 min)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Same mathematical length-biasing engine behind the Friendship Paradox!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Average bus wait (min) at fixed 10-min mean headway</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Imagine buses come in pairs at :00 and :01, then nothing for 19 min (mean = exact 10 min!). Almost EVERY rider lands inside the 19-min desert and waits ~9.5 min!</p><p>That&#x27;s why transit reliability (shrinking σ) is worth MORE to riders than adding extra vehicles without spacing control.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Holding a fast bus 2 minutes at a major stop shrinks σ dramatically — cutting average rider waits across the whole corridor!</li><li>Works identically for elevator waits, support tickets, and server latency.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { avgWaitMin, waitPenaltyPct } from './js/model.js';
+renderChrome({"brandMain": "E[W] = (μ+σ²/μ)/2", "brandSub": "Bus Wait Trap", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.cvs.map(cv => ({ cv, w: avgWaitMin(10, cv), p: waitPenaltyPct(cv) }));
+document.getElementById('thesis').innerHTML = `At the exact same <strong>10-min mean schedule</strong>, clockwork buses average <strong>5.0 min wait</strong> — random Poisson arrivals double it to <strong>10.0 min (+100%)</strong>, and severe bunching (CV=1.4) slams riders with <strong>${fmt.n(rows[5].w, 1)} min</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>5.0 min</b><span>Clockwork (CV=0)</span></div><div class="kpi warn"><b>6.3 min</b><span>CV = 0.50</span></div><div class="kpi bad"><b>10.0 min</b><span>Poisson (CV=1.0)</span></div><div class="kpi bad"><b>${fmt.n(rows[5].w, 1)} min</b><span>Bunched (CV=1.4)</span></div>`;
+const W = 680, H = 205, sx = scale(-0.05, 1.48, 56, W - 26), sy = scale(0, 16.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(5), x2: W - 26, y2: sy(5), stroke: COL.sage, 'stroke-dasharray': '4 3', 'stroke-width': 1.6 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.cv)},${sy(r.w)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.cv), cy: sy(r.w), r: 5, fill: r.cv >= 1 ? COL.terra : COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">CV = σ/μ</th><th class="n">Avg Wait (min)</th><th class="n">Penalty vs Ideal</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.cv.toFixed(2)}</td><td class="n">${fmt.n(r.w, 2)} min</td><td class="n">+${fmt.n(r.p, 0)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

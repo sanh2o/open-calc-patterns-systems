@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Five Nines Uptime Downtime Clock</title>
+<meta name="description" content="How many minutes of downtime per year are you actually allowed when a vendor promises &#x27;four nines&#x27; vs &#x27;five nines&#x27;?">
+<meta property="og:title" content="Five Nines Uptime Downtime Clock">
+<meta property="og:description" content="How many minutes of downtime per year are you actually allowed when a vendor promises &#x27;four nines&#x27; vs &#x27;five nines&#x27;?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #581 · Wacky software, networks, queues &amp; probability traps · Meta · GLOBAL</div>
+  <h1>How many minutes of downtime per year are you actually allowed when a vendor promises &#x27;four nines&#x27; vs &#x27;five nines&#x27;?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual outage budget (minutes, log scale) by availability tier</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Based on 365.25 days/year = 525,960 minutes/year.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact outage budgets across availability tiers</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Marketing slides toss around &#x27;five nines&#x27; casually — until you realize 5.26 minutes per year means a single human waking up to a PagerDuty alert and reading a runbook already burned the entire annual error budget!</p><p>That&#x27;s why serial chains destroy uptime: five independent 99.9% services in series drop to ~99.5% combined (43.8 hours/year down!).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Write SLAs as error budgets in minutes/month, not vague percentages — engineers immediately feel 43.8 min vs 4.38 min.</li><li>Adding redundant parallel paths multiplies unreliability: two independent 99% regions yield 99.99%.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { downtimeMinYear, seriesAvail } from './js/model.js';
+renderChrome({"brandMain": "99.999% = 5.26m", "brandSub": "SLA Clock", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.tiers.map(t => ({ ...t, minYr: downtimeMinYear(t.a), minMo: downtimeMinYear(t.a) / 12 }));
+document.getElementById('thesis').innerHTML = `Going from <strong>99.9% → 99.999%</strong> slashes allowed downtime from <strong>8.8 hours/yr</strong> down to <strong>5.26 minutes/yr</strong> — while chaining five 99.9% services in series crashes total uptime to <strong>${fmt.pct(seriesAvail(0.999, 5), 2)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>8.77 h/yr</b><span>99.9% (3 nines)</span></div><div class="kpi warn"><b>52.6 m/yr</b><span>99.99% (4 nines)</span></div><div class="kpi good"><b>5.26 m/yr</b><span>99.999% (5 nines)</span></div><div class="kpi good"><b>31.6 s/yr</b><span>99.9999% (6 nines)</span></div>`;
+const W = 680, H = 225, sx = scale(-1, 4, 155, W - 48);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32, lx = Math.log10(Math.max(0.1, r.minYr));
+  text(g, 148, y + 15, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 155, y, width: Math.max(4, sx(lx) - 155), height: 22, rx: 3, fill: r.minYr <= 6 ? COL.sage : r.minYr <= 60 ? COL.teal : COL.terra }, g);
+  text(g, sx(lx) + 6, y + 15, r.minYr < 2 ? `${fmt.n(r.minYr * 60, 1)} s` : `${fmt.n(r.minYr, 1)} min`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Tier</th><th class="n">Min / Year</th><th class="n">Min / Month</th><th class="n">5-Hop Series</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${fmt.n(r.minYr, 2)}</td><td class="n">${fmt.n(r.minMo, 2)}</td><td class="n">${fmt.pct(seriesAvail(r.a, 5), 3)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

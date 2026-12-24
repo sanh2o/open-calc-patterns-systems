@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Gabriel’s Horn: Fill With π Liters, Paint Forever</title>
+<meta name="description" content="Slide log₁₀(length L) from 10 to 1,000,000">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #791 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV</div>
+  <h1>Slide log₁₀(length L) from 10 to 1,000,000</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Exponent k (L = 10^k) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="1" max="10" step="0.5" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Diverging paint area vs π volume wall</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hornVol, hornAreaLower } from './js/model.js';
+renderChrome({"brandMain": "V→π | A>2π·ln L", "brandSub": "Gabriel’s Horn", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rk = document.getElementById('r-k');
+function render() {
+  const k = +rk.value, L = Math.pow(10, k), v = hornVol(L), a = hornAreaLower(L);
+  document.getElementById('l-k').textContent = `L = 10^${k}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(v, 5)}</b><span>Volume (≤ π)</span></div><div class="kpi bad"><b>${fmt.n(a, 1)}</b><span>Area (→ ∞)</span></div><div class="kpi warn"><b>${fmt.n(a / v, 1)}×</b><span>Area / Volume</span></div><div class="kpi"><b>${(100 / L).toExponential(0)}%</b><span>Gap to π</span></div>`;
+  document.getElementById('cc-note').textContent = `Every 10× longer adds a steady +14.47 units of paint area while volume barely nudges!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(1, 10, 48, W - 24), sy = scale(0, 155, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(Math.PI), x2: W - 24, y2: sy(Math.PI), stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('line', { x1: sx(1), y1: sy(hornAreaLower(10)), x2: sx(10), y2: sy(hornAreaLower(1e10)), stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(k), cy: sy(a), r: 6, fill: COL.terra }, g);
+}
+[rk].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

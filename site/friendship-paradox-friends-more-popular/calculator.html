@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Friendship Paradox: Why Your Friends Beat You</title>
+<meta name="description" content="Dial network mean μ and std dev σ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #692 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III</div>
+  <h1>Dial network mean μ and std dev σ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Mean degree μ <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="2" max="50" step="1" value="10"></div>
+<div class="ctl"><label>Std deviation σ <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="60" step="2" value="16"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Friend average μ + σ²/μ vs population mean μ</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { avgFriendDegree, paradoxRatio } from './js/model.js';
+renderChrome({"brandMain": "⟨k_nn⟩ = μ + σ²/μ", "brandSub": "Friendship Trap", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rs = document.getElementById('r-s');
+function render() {
+  const m = +rm.value, s = +rs.value, f = avgFriendDegree(m, s), r = paradoxRatio(m, s);
+  document.getElementById('l-m').textContent = `${m}`;
+  document.getElementById('l-s').textContent = `${s}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${fmt.n(f, 1)}</b><span>Avg friend deg</span></div><div class="kpi good"><b>${m}</b><span>Population μ</span></div><div class="kpi warn"><b>+${fmt.n(f - m, 1)}</b><span>Paradox gap</span></div><div class="kpi"><b>${fmt.n(r, 2)}×</b><span>1 + CV²</span></div>`;
+  document.getElementById('cc-note').textContent = `Because variance enters squared (σ²), even a few mega-hubs pull everyone's average friend sky-high!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0, 60, 48, W - 24), sy = scale(0, Math.max(m * 2, avgFriendDegree(m, 60) * 1.05), 152, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 0; k <= 60; k += 3) pts.push(`${k === 0 ? 'M' : 'L'}${sx(k)},${sy(avgFriendDegree(m, k))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(s), cy: sy(f), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rm, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bertrand’s Box Paradox: Why the Other Coin Is 2/3 Gold</title>
+<meta name="description" content="Three boxes hold (GG), (GS), and (SS). You pull one random coin — it’s GOLD! Why is the other coin 2/3 likely to be gold, not 1/2?">
+<meta property="og:title" content="Bertrand’s Box Paradox: Why the Other Coin Is 2/3 Gold">
+<meta property="og:description" content="Three boxes hold (GG), (GS), and (SS). You pull one random coin — it’s GOLD! Why is the other coin 2/3 likely to be gold, not 1/2?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #696 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III · KnowledgeAtlas · GLOBAL</div>
+  <h1>Three boxes hold (GG), (GS), and (SS). You pull one random coin — it’s GOLD! Why is the other coin 2/3 likely to be gold, not 1/2?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Probability the hidden coin is GOLD after drawing a gold coin</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Bertrand setup = 1 GG, 1 GS, 1 SS box (P = 2/3); simulator explores adding extra GS boxes.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact P(other coin = gold | drew gold) as GS boxes are added</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Think of the 6 coins individually: G₁, G₂ (in Box 1), G₃, S₁ (in Box 2), S₂, S₃ (in Box 3). Seeing gold instantly puts you on {G₁, G₂, G₃} — 2 of those 3 pair with gold!</p><p>It&#x27;s the cleanest cousin of the Monty Hall problem: conditioning on <em>what you picked</em> differs sharply from conditioning on <em>which box survived</em>.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always list <em>observations</em> (coins, cards, test positives), never coarse containers (boxes, doors, buckets) when applying Bayes’ rule.</li><li>In real fraud/medical testing, the exact same base-rate counting fixes intuition traps immediately.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pSecondGold, simulateBertrand } from './js/model.js';
+renderChrome({"brandMain": "P(GG | G) = 2/3", "brandSub": "Bertrand Boxes", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.gs_counts.map(g => ({ g, p: pSecondGold(1, g) }));
+const sim = simulateBertrand(6000, 1, 1, 1);
+document.getElementById('thesis').innerHTML = `Classic Bertrand (1 GG, 1 GS, 1 SS): exact Bayes gives <strong>66.7% (2/3)</strong> — and 6,000 simulated draws hit <strong>${fmt.pct(sim, 1)}</strong>, shattering the naive 50/50 guess!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>66.7%</b><span>Exact (1 GG, 1 GS)</span></div><div class="kpi good"><b>${fmt.pct(sim, 1)}</b><span>6,000-draw sim</span></div><div class="kpi warn"><b>50.0%</b><span>Naive intuition</span></div><div class="kpi"><b>16.7%</b><span>1 GG + 10 GS</span></div>`;
+const W = 680, H = 205, sx = scale(-0.5, 10.5, 56, W - 26), sy = scale(0, 1.08, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(0.5), x2: W - 26, y2: sy(0.5), stroke: COL.muted, 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.g)},${sy(r.p)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.g), cy: sy(r.p), r: 5, fill: r.g === 1 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">GS Boxes</th><th class="n">Gold in GG</th><th class="n">Gold Total</th><th class="n">P(other = G)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.g}</td><td class="n">2</td><td class="n">${2 + r.g}</td><td class="n">${fmt.pct(r.p, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

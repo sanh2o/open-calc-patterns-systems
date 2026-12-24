@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Central Limit Theorem: Flat Dice → Bell Curve</title>
+<meta name="description" content="Slide number of fair 6-sided dice (1–8)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #597 · Wild statistics, combinatorics &amp; mind-bending paradoxes II</div>
+  <h1>Slide number of fair 6-sided dice (1–8)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Number of dice (n) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="8" step="1" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Exact sum distribution for n dice</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { diceDist, diceStats } from './js/model.js';
+renderChrome({"brandMain": "σ(X̄) = σ / √n", "brandSub": "Dice Bell Curve", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n');
+function render() {
+  const n = +rn.value, dist = diceDist(n), st = diceStats(n), mx = Math.max(...dist);
+  document.getElementById('l-n').textContent = `${n} dice`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(st.mean, 1)}</b><span>Exact mean</span></div><div class="kpi"><b>${fmt.n(st.sd, 2)}</b><span>Sum SD</span></div><div class="kpi warn"><b>${fmt.n(st.meanSd, 2)}</b><span>Mean SE</span></div><div class="kpi"><b>${dist.length}</b><span>Outcomes</span></div>`;
+  document.getElementById('cc-note').textContent = n === 1 ? `Perfectly flat uniform bar!` : `Exact ${dist.length}-bar convolution approaching a Gaussian bell!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(n - 0.8, 6 * n + 0.8, 40, W - 20), sy = scale(0, mx * 1.15, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const bw = Math.max(4, Math.min(34, (W - 70) / dist.length - 2));
+  dist.forEach((p, i) => svg('rect', { x: sx(n + i) - bw / 2, y: sy(p), width: bw, height: sy(0) - sy(p), rx: 2, fill: COL.teal }, g));
+}
+[rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "num": 487,
+    "slug": "bloom-filter-false-positive-memory-magic",
+    "title": "Bloom Filter Magic: 1.2 Bytes per Billion Items",
+    "question": "How does a browser check billions of malicious URLs locally in just a few megabytes with zero false negatives?",
+    "parent": "Meta",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "n_items": 1000000000.0,
+  "targets": [
+    {
+      "label": "10% FP (p = 0.10)",
+      "p": 0.1
+    },
+    {
+      "label": "1% FP (p = 0.01)",
+      "p": 0.01
+    },
+    {
+      "label": "0.1% FP (p = 0.001)",
+      "p": 0.001
+    },
+    {
+      "label": "0.01% FP (p = 0.0001)",
+      "p": 0.0001
+    }
+  ]
+}

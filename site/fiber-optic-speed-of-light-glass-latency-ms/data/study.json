@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 769,
+    "slug": "fiber-optic-speed-of-light-glass-latency-ms",
+    "title": "Fiber Internet Lag: Light Slows 32% Inside Glass",
+    "question": "Even with zero routers and zero traffic, why can a ping from NYC to London never beat 55 ms inside undersea fiber?",
+    "parent": "Meta",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "Chicago → NYC",
+      "km": 1145
+    },
+    {
+      "name": "Mumbai → Singapore",
+      "km": 3915
+    },
+    {
+      "name": "NYC → London",
+      "km": 5585
+    },
+    {
+      "name": "Tokyo → Singapore",
+      "km": 5310
+    },
+    {
+      "name": "Tokyo → San Francisco",
+      "km": 8280
+    },
+    {
+      "name": "Mumbai → London",
+      "km": 7190
+    }
+  ]
+}

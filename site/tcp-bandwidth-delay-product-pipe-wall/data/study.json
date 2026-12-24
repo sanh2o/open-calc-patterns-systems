@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 585,
+    "slug": "tcp-bandwidth-delay-product-pipe-wall",
+    "title": "TCP Bandwidth-Delay Product Pipe Wall",
+    "question": "Why does a 1 Gbps fiber line from New York to Mumbai stall at 5 Mbps if TCP’s receive window is stuck at 64 KB?",
+    "parent": "Meta",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rtts_ms": [
+    1,
+    10,
+    50,
+    100,
+    150,
+    200,
+    250
+  ]
+}

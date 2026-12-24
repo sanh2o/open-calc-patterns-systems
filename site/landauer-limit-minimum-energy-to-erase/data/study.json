@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 483,
+    "slug": "landauer-limit-minimum-energy-to-erase",
+    "title": "Landauer Limit: Minimum Energy to Erase a Bit",
+    "question": "How close are modern chips to the hard thermodynamic floor for erasing a single bit?",
+    "parent": "ManufacturingEnergy",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "kb": 1.380649e-23,
+  "benchmarks": [
+    {
+      "label": "Landauer @ 3 K (cryo)",
+      "temp_k": 3,
+      "joules": 2.871e-23,
+      "kind": "floor"
+    },
+    {
+      "label": "Landauer @ 77 K (LN₂)",
+      "temp_k": 77,
+      "joules": 7.369e-22,
+      "kind": "floor"
+    },
+    {
+      "label": "Landauer @ 300 K (room)",
+      "temp_k": 300,
+      "joules": 2.871e-21,
+      "kind": "floor"
+    },
+    {
+      "label": "Biological neuron spike/bit (~est.)",
+      "temp_k": 310,
+      "joules": 1e-16,
+      "kind": "tech"
+    },
+    {
+      "label": "Advanced CMOS gate (1 fJ)",
+      "temp_k": 350,
+      "joules": 1e-15,
+      "kind": "tech"
+    },
+    {
+      "label": "DRAM access incl. bus (~100 fJ/bit)",
+      "temp_k": 350,
+      "joules": 1e-13,
+      "kind": "tech"
+    }
+  ]
+}

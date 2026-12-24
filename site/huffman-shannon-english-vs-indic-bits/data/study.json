@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 484,
+    "slug": "huffman-shannon-english-vs-indic-bits",
+    "title": "Shannon Entropy: English vs Indic & UTF-8 Tax",
+    "question": "Why does an Indic or Japanese character pay a 3× UTF-8 tax over English before compression even starts?",
+    "parent": "BharataBhashaAtlas",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "IN",
+      "GB",
+      "DE",
+      "JP",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scripts": [
+    {
+      "label": "DNA (ACGT)",
+      "alphabet": 4,
+      "h1": 1.98,
+      "utf8_bytes": 1
+    },
+    {
+      "label": "English (a–z + space)",
+      "alphabet": 27,
+      "h1": 4.07,
+      "utf8_bytes": 1
+    },
+    {
+      "label": "German (a–z, äöüß + sp)",
+      "alphabet": 31,
+      "h1": 4.1,
+      "utf8_bytes": 1.04
+    },
+    {
+      "label": "Devanagari (common BMP)",
+      "alphabet": 64,
+      "h1": 4.9,
+      "utf8_bytes": 3
+    },
+    {
+      "label": "Japanese kana (BMP)",
+      "alphabet": 50,
+      "h1": 4.65,
+      "utf8_bytes": 3
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 485,
+    "slug": "qr-code-reed-solomon-damage-survival",
+    "title": "QR Code Reed-Solomon Damage Survival",
+    "question": "How can someone slap a coffee stain or logo straight over 30% of a QR code and it still scans instantaneously?",
+    "parent": "Meta",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "level": "L (Low)",
+      "recovery_pct": 7,
+      "ec_bytes": 14,
+      "data_bytes": 86
+    },
+    {
+      "level": "M (Medium)",
+      "recovery_pct": 15,
+      "ec_bytes": 30,
+      "data_bytes": 70
+    },
+    {
+      "level": "Q (Quartile)",
+      "recovery_pct": 25,
+      "ec_bytes": 50,
+      "data_bytes": 50
+    },
+    {
+      "level": "H (High)",
+      "recovery_pct": 30,
+      "ec_bytes": 60,
+      "data_bytes": 40
+    }
+  ]
+}

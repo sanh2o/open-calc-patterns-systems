@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 796,
+    "slug": "soccer-ball-12-pentagons-euler-topology",
+    "title": "Why Every Soccer Ball Has Exact 12 Pentagons",
+    "question": "A classic soccer ball has 20 hexagons; a giant geodesic dome has 500 hexagons — why do BOTH demand EXACTLY 12 pentagons?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "examples": [
+    {
+      "name": "Dodecahedron (C20)",
+      "h": 0
+    },
+    {
+      "name": "C28 mini-cage",
+      "h": 4
+    },
+    {
+      "name": "Soccer ball / C60",
+      "h": 20
+    },
+    {
+      "name": "C70 rugby ball",
+      "h": 25
+    },
+    {
+      "name": "Giant C240",
+      "h": 110
+    },
+    {
+      "name": "Mega C540",
+      "h": 260
+    }
+  ]
+}

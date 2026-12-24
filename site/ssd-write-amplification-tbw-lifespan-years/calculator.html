@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · SSD Lifespan Math: How Write Amplification Kills Drives</title>
+<meta name="description" content="Dial rated TBW, daily host writes (GB/day), and WAF">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #770 · AI, Chips, Silicon, Memory &amp; Computing Walls</div>
+  <h1>Dial rated TBW, daily host writes (GB/day), and WAF</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rated endurance (TBW) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="150" max="2400" step="150" value="600"></div>
+<div class="ctl"><label>Host writes (GB/day) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="20" max="500" step="20" value="100"></div>
+<div class="ctl"><label>Write Amp WAF <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="1" max="6" step="0.5" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Endurance years vs WAF (1.0× → 6.0×)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ssdYears, realGbDay } from './js/model.js';
+renderChrome({"brandMain": "TBW/(GB·WAF·365)", "brandSub": "SSD Write Amp", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt = document.getElementById('r-t'), rg = document.getElementById('r-g'), rw = document.getElementById('r-w');
+function render() {
+  const t = +rt.value, g0 = +rg.value, w = +rw.value, yr = ssdYears(t, g0, w);
+  document.getElementById('l-t').textContent = `${t} TBW`;
+  document.getElementById('l-g').textContent = `${g0} GB/d`;
+  document.getElementById('l-w').textContent = `${w.toFixed(1)}×`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${yr < 3 ? 'bad' : yr < 7 ? 'warn' : 'good'}"><b>${fmt.n(yr, 1)} yr</b><span>To rated TBW</span></div><div class="kpi"><b>${fmt.n(realGbDay(g0, w), 0)} GB/d</b><span>NAND burned</span></div><div class="kpi"><b>${fmt.n(yr * 365, 0)} d</b><span>Days rated</span></div><div class="kpi"><b>${fmt.n(ssdYears(t, g0, 1.0), 1)} yr</b><span>Ideal WAF=1</span></div>`;
+  document.getElementById('cc-note').textContent = `Keeping ≥ 20% empty free space dramatically slashes background garbage-collection WAF!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(1, 6, 48, W - 24), sy = scale(0, Math.min(40, ssdYears(t, g0, 1.0) * 1.1), 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 1; x <= 6.01; x += 0.25) pts.push(`${x === 1 ? 'M' : 'L'}${sx(x)},${sy(Math.min(40, ssdYears(t, g0, x)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(w), cy: sy(Math.min(40, yr)), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rt, rg, rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

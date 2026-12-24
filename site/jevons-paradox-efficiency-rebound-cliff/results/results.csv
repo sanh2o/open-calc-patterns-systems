@@ -1,0 +1,7 @@
+label,e
+"Home fridge (saturated, e=0.1)",0.1
+"Indoor LED light (e=0.2)",0.2
+"Personal car fuel (e=0.4)",0.4
+"Unitary break-even (e=1.0)",1
+"AI inference / GPU (e=1.5)",1.5
+"19th-c. steam coal (e=1.8)",1.8

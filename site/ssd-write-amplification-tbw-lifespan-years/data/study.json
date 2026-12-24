@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 770,
+    "slug": "ssd-write-amplification-tbw-lifespan-years",
+    "title": "SSD Lifespan Math: How Write Amplification Kills Drives",
+    "question": "You only save 100 GB/day to a 600 TBW SSD — so how can filling it to 95% burn it out in 4 years instead of 16?",
+    "parent": "Meta",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "wafs": [
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    6.0
+  ]
+}

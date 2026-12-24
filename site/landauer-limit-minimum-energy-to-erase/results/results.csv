@@ -1,0 +1,7 @@
+label,temp_k,joules,kind
+"Landauer @ 3 K (cryo)",3,2.871e-23,"floor"
+"Landauer @ 77 K (LN₂)",77,7.369e-22,"floor"
+"Landauer @ 300 K (room)",300,2.871e-21,"floor"
+"Biological neuron spike/bit (~est.)",310,1e-16,"tech"
+"Advanced CMOS gate (1 fJ)",350,1e-15,"tech"
+"DRAM access incl. bus (~100 fJ/bit)",350,1e-13,"tech"

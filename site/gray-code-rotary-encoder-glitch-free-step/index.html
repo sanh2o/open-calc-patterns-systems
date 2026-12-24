@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gray Code: Why Robots Never Count in Binary</title>
+<meta name="description" content="If a robotic arm rotates from step 7 → step 8 in standard binary (0111 → 1000), why can a microscopic sensor lag send it crashing to step 15?">
+<meta property="og:title" content="Gray Code: Why Robots Never Count in Binary">
+<meta property="og:description" content="If a robotic arm rotates from step 7 → step 8 in standard binary (0111 → 1000), why can a microscopic sensor lag send it crashing to step 15?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #650 · Wild cryptography, compression, coding &amp; info-theory puzzles · RobotAtlas · GLOBAL</div>
+  <h1>If a robotic arm rotates from step 7 → step 8 in standard binary (0111 → 1000), why can a microscopic sensor lag send it crashing to step 15?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Bit flips per step: Binary spikes vs Gray code flatline (1 bit!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard binary averages ~2.0 bit flips per step (spiking to b bits at rollovers); Gray code is ALWAYS exact 1!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Step-by-step Hamming flips for a 4-bit rotary wheel (0..7)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mechanical switches and optical tracks never change at the exact same picosecond — reading 0111 → 1000 mid-transition briefly flashes 1111 (15!) or 0000 (0!).</p><p>Gray code guarantees that even if a sensor sits literally half-way between two stripes, it can only ever report either the OLD step or the NEW step — never a wild teleport!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use Gray code for asynchronous clock-domain FIFO pointers in FPGAs and optical robot encoders.</li><li>Bonus: Karnaugh maps order rows in Gray code for the exact same single-bit adjacency magic!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { toGray, binFlips, grayFlips } from './js/model.js';
+renderChrome({"brandMain": "G = n ⊕ (n >> 1)", "brandSub": "Gray Encoder", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.steps.map(n => ({ n, bin: n.toString(2).padStart(4, '0'), gr: toGray(n).toString(2).padStart(4, '0'), bf: binFlips(n), gf: grayFlips(n) }));
+document.getElementById('thesis').innerHTML = `Watch the rollover <strong>7 → 8</strong>: binary flips <strong>${binFlips(7)} bits at once</strong> (0111 → 1000), risking catastrophic misreads — <strong>Gray code</strong> flips exact <strong>1 bit</strong> at EVERY single step!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>4 bits</b><span>Binary 7 → 8</span></div><div class="kpi bad"><b>8 bits</b><span>Binary 127 → 128</span></div><div class="kpi good"><b>1 bit</b><span>Gray EVERY step!</span></div><div class="kpi good"><b>0 glitches</b><span>Single-edge safe</span></div>`;
+const W = 680, H = 205, sx = scale(-0.5, 7.5, 56, W - 26), sy = scale(0, 4.8, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach(r => {
+  svg('rect', { x: sx(r.n) - 14, y: sy(r.bf), width: 13, height: sy(0) - sy(r.bf), rx: 2, fill: COL.terra }, g);
+  svg('rect', { x: sx(r.n) + 1, y: sy(r.gf), width: 13, height: sy(0) - sy(r.gf), rx: 2, fill: COL.sage }, g);
+  text(g, sx(r.n), 192, `${r.n}→${r.n + 1}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Step</th><th class="n">Binary</th><th class="n">Gray</th><th class="n">Bin Flips</th><th class="n">Gray Flips</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${r.bin}</td><td class="n">${r.gr}</td><td class="n">${r.bf}</td><td class="n">${r.gf}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

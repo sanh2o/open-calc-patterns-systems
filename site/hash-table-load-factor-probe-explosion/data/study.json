@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 588,
+    "slug": "hash-table-load-factor-probe-explosion",
+    "title": "Hash Table Linear-Probing Load Cliff",
+    "question": "Hash tables are famously O(1) — so why do linear-probing inserts blow up from 2.5 probes to 200 probes as load crosses 50% → 95%?",
+    "parent": "Meta",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "loads": [
+    0.25,
+    0.5,
+    0.7,
+    0.75,
+    0.85,
+    0.9,
+    0.95
+  ]
+}

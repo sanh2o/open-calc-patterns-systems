@@ -1,0 +1,9 @@
+index,study_num,slug,param,value
+1,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,1
+2,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,2
+3,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,4
+4,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,8
+5,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,16
+6,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,64
+7,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,256
+8,761,amdahl-law-parallel-cpu-serial-bottleneck,cores,1024

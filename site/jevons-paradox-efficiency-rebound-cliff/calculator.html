@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Jevons Paradox: Efficiency Rebound Cliff</title>
+<meta name="description" content="Dial efficiency multiplier (η) and demand elasticity (e)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #490 · Wacky computing, cryptography, AI &amp; information theory</div>
+  <h1>Dial efficiency multiplier (η) and demand elasticity (e)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Efficiency gain factor (η) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1.2" max="10" step="0.2" value="2"></div>
+<div class="ctl"><label>Demand elasticity |ε| <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="2" step="0.05" value="1.3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total energy index vs elasticity (0 to 2.0)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { energyRatio, isBackfire, netChangePct } from './js/model.js';
+renderChrome({"brandMain": "E'/E = η^(e−1)", "brandSub": "Backfire Elasticity Lab", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), re = document.getElementById('r-e');
+function render() {
+  const eta = +rn.value, e = +re.value;
+  const idx = 100 * energyRatio(eta, e), pct = netChangePct(eta, e), bf = isBackfire(e);
+  document.getElementById('l-n').textContent = `${eta.toFixed(1)}×`;
+  document.getElementById('l-e').textContent = e.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${bf ? 'bad' : 'good'}"><b>${pct >= 0 ? '+' : ''}${fmt.n(pct, 1)}%</b><span>Net energy change</span></div><div class="kpi"><b>${fmt.n(idx, 1)}</b><span>New index (base 100)</span></div><div class="kpi warn"><b>${bf ? 'BACKFIRE' : 'SAVINGS'}</b><span>Jevons regime</span></div><div class="kpi"><b>${fmt.n(100 * Math.pow(eta, e), 0)}</b><span>Service demand index</span></div>`;
+  document.getElementById('cc-note').textContent = bf ? 'Jevons backfire! Demand grew faster than efficiency lowered unit energy.' : 'Net energy savings — efficiency beat the rebound.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, sx = scale(0, 2, 48, W - 24), sy = scale(0, 300, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, x2: W - 24, y1: sy(100), y2: sy(100), stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+  const pts = []; for (let x = 0; x <= 2; x += 0.05) pts.push(`${x === 0 ? 'M' : 'L'}${sx(x)},${sy(Math.min(300, 100 * energyRatio(eta, x)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(e), cy: sy(Math.min(300, idx)), r: 6, fill: bf ? COL.terra : COL.sage, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rn, re].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

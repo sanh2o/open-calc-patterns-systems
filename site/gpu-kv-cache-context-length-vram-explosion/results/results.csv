@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,4
+2,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,8
+3,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,16
+4,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,32
+5,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,64
+6,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,128
+7,764,gpu-kv-cache-context-length-vram-explosion,ctxs_k,256

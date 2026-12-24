@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "num": 489,
+    "slug": "shannon-nyquist-mp3-psychoacoustic-cut",
+    "title": "MP3 Psychoacoustic Cut: 91% of the CD Is Gone",
+    "question": "How much of a CD's bits does a 128 kbps MP3 or 64 kbps Opus stream quietly throw in the trash?",
+    "parent": "TeraSurSync",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cd_fs": 44100,
+  "cd_bits": 16,
+  "cd_ch": 2,
+  "codecs": [
+    {
+      "label": "CD PCM (44.1k/16b)",
+      "kbps": 1411.2,
+      "kind": "raw"
+    },
+    {
+      "label": "FLAC (avg lossless)",
+      "kbps": 850,
+      "kind": "lossless"
+    },
+    {
+      "label": "MP3 320 kbps",
+      "kbps": 320,
+      "kind": "lossy"
+    },
+    {
+      "label": "AAC 256 kbps",
+      "kbps": 256,
+      "kind": "lossy"
+    },
+    {
+      "label": "MP3 128 kbps",
+      "kbps": 128,
+      "kind": "lossy"
+    },
+    {
+      "label": "Opus 64 kbps",
+      "kbps": 64,
+      "kind": "lossy"
+    }
+  ]
+}

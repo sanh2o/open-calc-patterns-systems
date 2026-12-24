@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Infinite Monkeys vs Age of the Universe</title>
+<meta name="description" content="If every atom in the observable universe became a monkey hammering 10¹⁵ keys/s, could they type Hamlet before heat death?">
+<meta property="og:title" content="Infinite Monkeys vs Age of the Universe">
+<meta property="og:description" content="If every atom in the observable universe became a monkey hammering 10¹⁵ keys/s, could they type Hamlet before heat death?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #497 · Mind-bending paradoxes, deep math &amp; civilizational oddities · BharataBhashaAtlas · GLOBAL · GB</div>
+  <h1>If every atom in the observable universe became a monkey hammering 10¹⁵ keys/s, could they type Hamlet before heat death?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ universe ages needed to match target text (10⁹ keys/s)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Age of the universe t_U = 13.8×10⁹ yr ≈ 4.355×10¹⁷ s; uses log₁₀ arithmetic so exponents never overflow IEEE-754 floats.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Random-typing wall across text lengths (27-char alphabet)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mathematically, Emile Borel&#x27;s theorem is true: give a monkey true infinity and Shakespeare emerges with probability 1. Physically, our finite universe barely dents a single soliloquy.</p><p>In fact, 10¹⁴³¹ dwarfs a googol (10¹⁰⁰) by 1,331 orders of magnitude — random search dies instantaneously against exponential string space.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Whenever a problem lacks selection/gradient feedback, naive brute-force search fails catastrophically past ~20–30 tokens.</li><li>Evolution and AI succeed precisely because they DO NOT roll all dice fresh each try — they lock in partial progress!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { log10Keystrokes, log10UniverseAges } from './js/model.js';
+renderChrome({"brandMain": "A^L / (R · t_U)", "brandSub": "Combinatorial Time Wall", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.targets.map(t => ({ ...t, lk: log10Keystrokes(t.len, data.alphabet), lu: log10UniverseAges(t.len, data.alphabet, 1e9) }));
+document.getElementById('thesis').innerHTML = `At <strong>1 billion random keys/sec</strong>, typing <strong>'to be or not to be'</strong> (18 chars) finishes in ~18 billion seconds (~570 yr). Jump to a <strong>140-char tweet</strong> and it explodes to <strong>10^${fmt.n(rows[4].lu, 0)} universe ages</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>&lt; 1 s</b><span>'hamlet' (6 chars)</span></div><div class="kpi warn"><b>10^${fmt.n(rows[3].lk, 1)}</b><span>Keystrokes (18 chars)</span></div><div class="kpi bad"><b>10^${fmt.n(rows[4].lu, 0)}×</b><span>Tweet vs cosmic age</span></div><div class="kpi bad"><b>10^${fmt.n(rows[5].lu, 0)}×</b><span>1k-char scene wall</span></div>`;
+const W = 680, H = 225, sx = scale(-20, 1450, 185, W - 40), z0 = sx(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: z0, x2: z0, y1: 18, y2: 202, stroke: COL.ink, 'stroke-dasharray': '3,3', 'stroke-width': 1.2 }, g);
+text(g, z0, 13, '1 universe age', { 'text-anchor': 'middle', 'font-size': 9.8 });
+rows.forEach((r, i) => {
+  const y = 26 + i * 30, lv = Math.max(-20, Math.min(1450, r.lu)), x = Math.min(z0, sx(lv)), w = Math.max(3, Math.abs(sx(lv) - z0));
+  text(g, 178, y + 13, r.label, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x, y, width: w, height: 18, rx: 3, fill: r.lu < 0 ? COL.sage : COL.terra }, g);
+  text(g, Math.max(z0, sx(lv)) + 5, y + 13, r.lu < 0 ? '10^' + fmt.n(r.lu, 0) : '10^' + fmt.n(r.lu, 0) + ' t_U', { 'font-size': 9.5, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Target Text</th><th class="n">Length L</th><th class="n">log₁₀ Keystrokes</th><th class="n">log₁₀ (t / t_U @ 1G/s)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.len}</td><td class="n">${fmt.n(r.lk, 1)}</td><td class="n">${fmt.n(r.lu, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

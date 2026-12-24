@@ -1,0 +1,9 @@
+index,study_num,slug,param,value
+1,693,erdos-renyi-giant-component-k-equals-1,ks,0.5
+2,693,erdos-renyi-giant-component-k-equals-1,ks,0.9
+3,693,erdos-renyi-giant-component-k-equals-1,ks,1
+4,693,erdos-renyi-giant-component-k-equals-1,ks,1.2
+5,693,erdos-renyi-giant-component-k-equals-1,ks,1.5
+6,693,erdos-renyi-giant-component-k-equals-1,ks,2
+7,693,erdos-renyi-giant-component-k-equals-1,ks,3
+8,693,erdos-renyi-giant-component-k-equals-1,ks,5

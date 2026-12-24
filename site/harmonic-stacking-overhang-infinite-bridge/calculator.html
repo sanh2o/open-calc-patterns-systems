@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Book-Stacking Paradox: An Infinite Unbalanced Bridge</title>
+<meta name="description" content="Slide stack count n (1–16 blocks) to preview exact balance geometry">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #795 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV</div>
+  <h1>Slide stack count n (1–16 blocks) to preview exact balance geometry</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Books stacked n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="16" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Side-view Leaning Tower of Lire balance stack</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { harmonicOverhang } from './js/model.js';
+renderChrome({"brandMain": "L_n = ½·Σ(1/k)", "brandSub": "Harmonic Bridge", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n');
+function render() {
+  const n = +rn.value, L = harmonicOverhang(n);
+  document.getElementById('l-n').textContent = `${n} books`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${L > 1 ? 'good' : 'warn'}"><b>${fmt.n(L, 3)}</b><span>Overhang L_n</span></div><div class="kpi"><b>${L > 1 ? 'FLOATS!' : 'On table'}</b><span>Top book</span></div><div class="kpi"><b>${fmt.n(0.5 / n, 3)}</b><span>Bottom step</span></div><div class="kpi"><b>∞</b><span>No ceiling!</span></div>`;
+  document.getElementById('cc-note').textContent = `Exact optimal shift of block k from top is 1 / (2k) lengths!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, bw = 150, bh = Math.max(6, Math.min(18, 125 / n)), tableX = 210;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 20, y: 155, width: tableX - 20, height: 20, fill: COL.ink }, g);
+  let right = tableX + harmonicOverhang(n) * bw;
+  for (let k = 1; k <= n; k++) {
+    const y = 155 - (n - k + 1) * bh;
+    svg('rect', { x: right - bw, y, width: bw, height: bh - 1, fill: k === 1 ? COL.terra : COL.teal, rx: 1 }, g);
+    right -= bw * (0.5 / k);
+  }
+}
+[rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

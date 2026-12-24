@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 699,
+    "slug": "ergodicity-coin-flip-plus50-minus40-trap",
+    "title": "Non-Ergodic Coin Flip: +50% / −40% Makes You Broke!",
+    "question": "A fair coin offers +50% on heads and −40% on tails (average +5% per flip!). Why does playing it over time wipe you out?",
+    "parent": "FinanceAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "steps": [
+    0,
+    10,
+    20,
+    40,
+    60,
+    100
+  ]
+}

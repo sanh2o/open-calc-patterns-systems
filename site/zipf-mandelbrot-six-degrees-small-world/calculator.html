@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Six Degrees of Separation: Small-World Math</title>
+<meta name="description" content="Dial network size (log₁₀ N) and acquaintances per node (k)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #499 · Mind-bending paradoxes, deep math &amp; civilizational oddities</div>
+  <h1>Dial network size (log₁₀ N) and acquaintances per node (k)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Population log₁₀(N) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="4" max="11" step="0.2" value="9.9"></div>
+<div class="ctl"><label>Mean degree (k) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="5" max="500" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Small-world hops vs log₁₀(N) from 10k to 100B</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { smallWorldHops, ringHops } from './js/model.js';
+renderChrome({"brandMain": "d ≈ ln N / ln k", "brandSub": "Network Diameter Lab", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rk = document.getElementById('r-k');
+function render() {
+  const N = Math.pow(10, +rn.value), k = +rk.value;
+  const sw = smallWorldHops(N, k), rg = ringHops(N, k);
+  document.getElementById('l-n').textContent = N >= 1e9 ? `${(N / 1e9).toFixed(1)}B` : `${(N / 1e6).toFixed(1)}M`;
+  document.getElementById('l-k').textContent = `${k} links`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(sw, 2)}</b><span>Small-world hops</span></div><div class="kpi bad"><b>${rg.toExponential(1)}</b><span>Ring-lattice hops</span></div><div class="kpi warn"><b>${(rg / sw).toExponential(1)}×</b><span>Shortcut collapse</span></div><div class="kpi"><b>${fmt.n(Math.log(10) / Math.log(k), 2)}</b><span>+hops per 10× N</span></div>`;
+  document.getElementById('cc-note').textContent = `Multiplying population by 10× adds just ${fmt.n(Math.log(10) / Math.log(k), 2)} extra hops!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 190, sx = scale(4, 11, 48, W - 24), sy = scale(0, 12, 158, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let ln = 4; ln <= 11; ln += 0.5) pts.push(`${ln === 4 ? 'M' : 'L'}${sx(ln)},${sy(Math.min(12, smallWorldHops(Math.pow(10, ln), k)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(+rn.value), cy: sy(Math.min(12, sw)), r: 6, fill: COL.sage, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rn, rk].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

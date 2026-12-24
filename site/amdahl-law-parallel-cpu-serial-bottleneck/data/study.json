@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 761,
+    "slug": "amdahl-law-parallel-cpu-serial-bottleneck",
+    "title": "Amdahl’s Law: Why 1,000 Cores Stall at 10× Speed",
+    "question": "If 90% of your program runs cleanly in parallel, how fast does it get on 100 — or 100,000 — CPU cores?",
+    "parent": "Meta",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cores": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    64,
+    256,
+    1024
+  ]
+}

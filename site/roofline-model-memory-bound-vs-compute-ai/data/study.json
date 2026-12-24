@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 762,
+    "slug": "roofline-model-memory-bound-vs-compute-ai",
+    "title": "GPU Roofline Math: Why AI Tokens Stall at 1% FLOPS",
+    "question": "A flagship H100 GPU boasts 989 TFLOPS — so why does generating one chat token at a time barely use 0.3% of its math engines?",
+    "parent": "Meta",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ais": [
+    1,
+    4,
+    16,
+    64,
+    128,
+    295,
+    512,
+    1024
+  ]
+}

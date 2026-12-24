@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Password Entropy: Diceware vs GPU Crack Cliff</title>
+<meta name="description" content="Why does &#x27;Tr0ub4dor&amp;3&#x27; die in hours while six boring random words outlive the Sun?">
+<meta property="og:title" content="Password Entropy: Diceware vs GPU Crack Cliff">
+<meta property="og:description" content="Why does &#x27;Tr0ub4dor&amp;3&#x27; die in hours while six boring random words outlive the Sun?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #481 · Wacky computing, cryptography, AI &amp; information theory · Meta · GLOBAL</div>
+  <h1>Why does &#x27;Tr0ub4dor&amp;3&#x27; die in hours while six boring random words outlive the Sun?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ median brute-force crack time (years) at 100 GH/s</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Offline unsalted fast-hash attack (10¹¹ guesses/s); salted slow KDFs like Argon2id multiply every bar by millions.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Entropy and median crack time across schemes (100 GH/s)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a website forces one uppercase letter, a digit, and a symbol inside an 8-character cap, it teaches humans to memorize predictable Leetspeak that dies before your coffee cools.</p><p>Length sits in the exponent! Adding one more random Diceware word multiplies the search space by 7,776× (+12.92 bits) — effortlessly leaving 100-GPU cracking clusters buried in deep time.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use 5–6 randomly generated words (65–78 bits) or a password manager&#x27;s 16+ char random string — never tweak one dictionary word.</li><li>If you use a single offline password anywhere, pair it with a slow memory-hard KDF or hardware passkey.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { entropyBits, medianCrackSeconds, SEC_PER_YEAR, formatDuration } from './js/model.js';
+renderChrome({"brandMain": "H = L log₂N", "brandSub": "Keyspace & Crack Clock", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.schemes.map(s => { const h = entropyBits(s.len, s.alphabet); const sec = medianCrackSeconds(h, data.rate_gps); return { ...s, h, sec, logYr: Math.log10(Math.max(1e-10, sec / SEC_PER_YEAR)) }; });
+document.getElementById('thesis').innerHTML = `At <strong>100 billion guesses/s</strong>, 8 lowercase letters die in <strong>${formatDuration(rows[1].sec)}</strong> and 8 full ASCII symbols last <strong>${formatDuration(rows[3].sec)}</strong> — while 6 random Diceware words hold the line for <strong>${formatDuration(rows[5].sec)}</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${formatDuration(rows[1].sec)}</b><span>8 lowercase (37.6 bits)</span></div><div class="kpi warn"><b>${formatDuration(rows[3].sec)}</b><span>8 ASCII (52.6 bits)</span></div><div class="kpi"><b>${fmt.n(rows[4].h, 1)} bits</b><span>5-word Diceware</span></div><div class="kpi good"><b>${formatDuration(rows[5].sec)}</b><span>6-word Diceware</span></div>`;
+const W = 680, H = 225, sx = scale(-8, 7, 185, W - 30);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const z0 = sx(0); svg('line', { x1: z0, x2: z0, y1: 18, y2: 196, stroke: COL.ink, 'stroke-dasharray': '3,3', 'stroke-width': 1 }, g);
+text(g, z0, 14, '1 yr', { 'text-anchor': 'middle', 'font-size': 10, fill: COL.muted });
+rows.forEach((r, i) => {
+  const y = 30 + i * 28;
+  text(g, 178, y + 12, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  const xEnd = sx(Math.max(-8, Math.min(7, r.logYr)));
+  const x = Math.min(z0, xEnd), w = Math.max(3, Math.abs(xEnd - z0));
+  svg('rect', { x, y, width: w, height: 18, rx: 3, fill: r.logYr < 0 ? COL.terra : r.logYr < 3 ? COL.ochre : COL.sage }, g);
+  text(g, Math.max(z0, xEnd) + 6, y + 13, formatDuration(r.sec), { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Scheme</th><th class="n">Length</th><th class="n">Entropy (bits)</th><th class="n">Median Crack (100 GH/s)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.len}</td><td class="n">${fmt.n(r.h, 1)}</td><td class="n">${formatDuration(r.sec)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

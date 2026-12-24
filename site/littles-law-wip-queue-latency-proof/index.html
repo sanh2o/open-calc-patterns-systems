@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Little’s Law: Cut WIP, Slash Lead Time</title>
+<meta name="description" content="If your team keeps finishing the same 10 tickets a day, why does halving &#x27;in-progress&#x27; work instantaneously halve delivery time?">
+<meta property="og:title" content="Little’s Law: Cut WIP, Slash Lead Time">
+<meta property="og:description" content="If your team keeps finishing the same 10 tickets a day, why does halving &#x27;in-progress&#x27; work instantaneously halve delivery time?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #582 · Wacky software, networks, queues &amp; probability traps · OperationsStudio · GLOBAL</div>
+  <h1>If your team keeps finishing the same 10 tickets a day, why does halving &#x27;in-progress&#x27; work instantaneously halve delivery time?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Average lead time W (days) vs work-in-progress L at λ = 10/day</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact conservation identity for any stable open system (John Little, 1961).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Lead time across WIP levels at constant throughput λ = 10/day</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Managers keep stuffing more projects into the pipeline hoping throughput will jump — instead they keep throughput flat and double everybody&#x27;s waiting time!</p><p>Little&#x27;s Law is pure physics for queues: it doesn&#x27;t care about Poisson arrivals, priority lanes, or how hard people type.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Enforce explicit Kanban WIP limits before hiring — cutting half-started work drops lead time immediately.</li><li>Measure L (active tickets), λ (completed/week), and W (cycle time) together as a sanity triangle.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { leadTimeDays } from './js/model.js';
+renderChrome({"brandMain": "L = λ · W", "brandSub": "WIP Latency Law", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.wips.map(l => ({ l, w: leadTimeDays(l, data.lambda_day) }));
+document.getElementById('thesis').innerHTML = `At constant throughput <strong>λ = 10/day</strong>, cutting active WIP from <strong>50 → 20 items</strong> drops lead time from <strong>5.0 days → 2.0 days</strong> — purely by stopping multitasking bloat!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.0 d</b><span>WIP = 10</span></div><div class="kpi good"><b>2.0 d</b><span>WIP = 20</span></div><div class="kpi warn"><b>5.0 d</b><span>WIP = 50</span></div><div class="kpi bad"><b>12.0 d</b><span>WIP = 120</span></div>`;
+const W = 680, H = 205, sx = scale(0, 130, 56, W - 26), sy = scale(0, 13, 175, 20);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.l)},${sy(r.w)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.l), cy: sy(r.w), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Active WIP (L)</th><th class="n">Throughput (λ/d)</th><th class="n">Lead Time (W)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.l}</td><td class="n">${data.lambda_day}</td><td class="n">${fmt.n(r.w, 1)} days</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

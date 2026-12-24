@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Jevons Paradox: Efficiency Rebound Cliff</title>
+<meta name="description" content="When making something 2× more efficient makes it half as cheap, when do we burn MORE total energy instead of less?">
+<meta property="og:title" content="Jevons Paradox: Efficiency Rebound Cliff">
+<meta property="og:description" content="When making something 2× more efficient makes it half as cheap, when do we burn MORE total energy instead of less?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #490 · Wacky computing, cryptography, AI &amp; information theory · ManufacturingEnergy · GLOBAL · GB · US · IN · CN</div>
+  <h1>When making something 2× more efficient makes it half as cheap, when do we burn MORE total energy instead of less?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total energy index after 2× efficiency gain (baseline = 100)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Demand elasticity presets are illustrative benchmarks illustrating the exact mathematical transition at |ε| = 1.0.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Rebound regimes for a 2× efficiency improvement (η = 2)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>In 1865 William Stanley Jevons startled Britain by arguing James Watt&#x27;s more efficient steam engine would devour MORE coal, not less — because cheap horsepower unlocked factories, railways, and iron mills nobody could afford before.</p><p>Efficiency always lowers the effective price of a service. Whether the planet wins or loses hinges on one number: demand elasticity.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>If you want efficiency gains to actually cut total load in an elastic sector (data centers, aviation, roads), pair efficiency with a price floor or hard cap.</li><li>Efficiency without caps shines in saturated needs like home refrigeration and indoor lighting.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { energyRatio, netChangePct } from './js/model.js';
+renderChrome({"brandMain": "E'/E = η^(e−1)", "brandSub": "Backfire Elasticity Lab", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.sectors.map(s => ({ ...s, idx: 100 * energyRatio(data.eta, s.e), pct: netChangePct(data.eta, s.e) }));
+document.getElementById('thesis').innerHTML = `Double efficiency (η = 2×), and the outcome flips cleanly at demand elasticity <strong>e = 1.0</strong>. LED lighting (<strong>e = 0.2</strong>) cuts load <strong>43%</strong>; elastic AI compute (<strong>e = 1.5</strong>) burns <strong>+41% MORE</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[1].pct, 0)}%</b><span>LEDs (e = 0.2)</span></div><div class="kpi"><b>100%</b><span>Unitary cliff (e = 1)</span></div><div class="kpi bad"><b>+${fmt.n(rows[4].pct, 0)}%</b><span>Elastic AI (e = 1.5)</span></div><div class="kpi bad"><b>+${fmt.n(rows[5].pct, 0)}%</b><span>Steam coal (e = 1.8)</span></div>`;
+const W = 680, H = 225, sx = scale(0, 200, 195, W - 40), z100 = sx(100);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: z100, x2: z100, y1: 16, y2: 204, stroke: COL.ink, 'stroke-dasharray': '3,3', 'stroke-width': 1.2 }, g);
+text(g, z100, 12, '100 (baseline)', { 'text-anchor': 'middle', 'font-size': 9.8 });
+rows.forEach((r, i) => {
+  const y = 26 + i * 30;
+  text(g, 188, y + 13, r.label, { 'text-anchor': 'end', 'font-size': 10.2 });
+  const x = Math.min(z100, sx(r.idx)), w = Math.max(3, Math.abs(sx(r.idx) - z100));
+  svg('rect', { x, y, width: w, height: 18, rx: 3, fill: r.e > 1 ? COL.terra : r.e === 1 ? COL.ochre : COL.sage }, g);
+  text(g, Math.max(z100, sx(r.idx)) + 5, y + 13, `${r.pct >= 0 ? '+' : ''}${fmt.n(r.pct, 0)}%`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Sector (illustrative)</th><th class="n">Elasticity e</th><th class="n">Energy Index</th><th class="n">Net Change</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.e.toFixed(1)}</td><td class="n">${fmt.n(r.idx, 1)}</td><td class="n">${r.pct >= 0 ? '+' : ''}${fmt.n(r.pct, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

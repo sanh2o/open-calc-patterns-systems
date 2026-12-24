@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Proof-of-Work Power: From J/TH Chips to TWh Grids</title>
+<meta name="description" content="How fast did ASIC chip efficiency improve — and how many terawatt-hours does a 700 EH/s SHA-256 network burn today?">
+<meta property="og:title" content="Proof-of-Work Power: From J/TH Chips to TWh Grids">
+<meta property="og:description" content="How fast did ASIC chip efficiency improve — and how many terawatt-hours does a 700 EH/s SHA-256 network burn today?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #768 · AI, Chips, Silicon, Memory &amp; Computing Walls · GridAtlas · GLOBAL</div>
+  <h1>How fast did ASIC chip efficiency improve — and how many terawatt-hours does a 700 EH/s SHA-256 network burn today?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual electricity (TWh/yr) needed for 700 EH/s across ASIC chip generations</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact unit identity: 1 EH/s = 10⁶ TH/s; 1 GW sustained for 8,760 h/yr = 8.76 TWh.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">ASIC hardware era (J/TH) → GW &amp; annual TWh at 700 EH/s</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every doubling of global network hashrate cuts mining reward per TH in half — automatically pricing inefficient old chips off the grid until the next die shrink!</p><p>Even at 15 J/TH, 10.5 GW roughly rivals the average electrical draw of a mid-sized European nation.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Fast mental check: `GW = (EH/s × J/TH) / 1000` — memorize that to fact-check any crypto energy headline in 2 seconds!</li><li>Note: real global mining fleets blend new (~15 J/TH) and older (~25–30 J/TH) rigs, landing between both endpoints.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { netGW, netTWhYr } from './js/model.js';
+renderChrome({"brandMain": "EH/s·J/TH·8.76", "brandSub": "SHA-256 Grid", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rigs.map(r => ({ ...r, gw: netGW(700, r.jth), twh: netTWhYr(700, r.jth) }));
+document.getElementById('thesis').innerHTML = `From <strong>2014 (510 J/TH)</strong> to <strong>2024 (15 J/TH)</strong>, ASIC efficiency soared <strong>34×</strong>! At 700 EH/s, modern fleets need <strong>${fmt.n(rows[4].gw, 1)} GW (${fmt.n(rows[4].twh, 0)} TWh/yr)</strong> vs a ludicrous <strong>${fmt.n(rows[0].twh, 0)} TWh</strong> on 2014 hardware!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].twh, 0)} TWh</b><span>2014 S5 eq</span></div><div class="kpi warn"><b>${fmt.n(rows[2].twh, 0)} TWh</b><span>2020 S19</span></div><div class="kpi good"><b>${fmt.n(rows[4].twh, 0)} TWh</b><span>2024 S21 Pro</span></div><div class="kpi good"><b>34×</b><span>10-yr gain</span></div>`;
+const W = 680, H = 205, sx = scale(1.5, 3.6, 120, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 112, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 120, y, width: sx(Math.log10(r.twh)) - 120, height: 22, rx: 3, fill: i === 0 ? COL.terra : i >= 3 ? COL.sage : COL.ochre }, g);
+  text(g, sx(Math.log10(r.twh)) + 6, y + 16, `${fmt.n(r.twh, 0)} TWh (${r.jth} J/TH)`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>ASIC Era</th><th class="n">J / TH</th><th class="n">GW (700 EH/s)</th><th class="n">TWh / yr</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.jth}</td><td class="n">${fmt.n(r.gw, 1)} GW</td><td class="n">${fmt.n(r.twh, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

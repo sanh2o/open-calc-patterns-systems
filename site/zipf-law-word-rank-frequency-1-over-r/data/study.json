@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 698,
+    "slug": "zipf-law-word-rank-frequency-1-over-r",
+    "title": "Zipf’s Law: Why 'the' Rules Half of Human Language",
+    "question": "In English, Hindi, Japanese, and even whale clicks, why does the #1 word appear TWICE as often as #2 and 100× as often as #100?",
+    "parent": "BharataBhashaAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "top_ks": [
+    10,
+    50,
+    100,
+    500,
+    1000,
+    3000,
+    10000
+  ]
+}

@@ -1,0 +1,5 @@
+level,recovery_pct,ec_bytes,data_bytes
+"L (Low)",7,14,86
+"M (Medium)",15,30,70
+"Q (Quartile)",25,50,50
+"H (High)",30,60,40

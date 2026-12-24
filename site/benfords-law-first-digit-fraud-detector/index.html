@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Benford’s Law: Why 30% of Numbers Start With 1</title>
+<meta name="description" content="Why do river lengths, stock prices, street addresses, and tax returns start with digit &#x27;1&#x27; six and a half times more often than &#x27;9&#x27;?">
+<meta property="og:title" content="Benford’s Law: Why 30% of Numbers Start With 1">
+<meta property="og:description" content="Why do river lengths, stock prices, street addresses, and tax returns start with digit &#x27;1&#x27; six and a half times more often than &#x27;9&#x27;?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #592 · Wild statistics, combinatorics &amp; mind-bending paradoxes II · FinanceAtlas · GLOBAL · US · IN</div>
+  <h1>Why do river lengths, stock prices, street addresses, and tax returns start with digit &#x27;1&#x27; six and a half times more often than &#x27;9&#x27;?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Benford leading-digit probability (%) vs flat uniform (11.1%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Applies to naturally occurring datasets spanning multiple orders of magnitude.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact Benford probabilities for digits 1–9</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Think about doubling your money: going from $100 → $200 takes a 100% jump (staying in &#x27;1&#x27; the whole time), while going from $900 → $1,000 takes only an 11% jump!</p><p>That&#x27;s why forensic auditors run Benford checks on invoices and election tallies — human brains instinctively fake &#x27;random&#x27; digits uniformly (~11% each).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Only apply Benford&#x27;s Law to unconstrained datasets spanning 2+ orders of magnitude — never zip codes, heights, or capped prices.</li><li>Treat Benford deviation as a smoke alarm requiring deeper audit, never standalone proof of fraud.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { benfordP, benfordMAD } from './js/model.js';
+renderChrome({"brandMain": "P(d) = log₁₀(1+1/d)", "brandSub": "Benford Audit", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.digits.map(d => ({ d, p: benfordP(d), u: 1 / 9 }));
+document.getElementById('thesis').innerHTML = `Leading digit <strong>‘1’ (${fmt.pct(benfordP(1), 1)})</strong> beats <strong>‘9’ (${fmt.pct(benfordP(9), 1)})</strong> by <strong>6.58×</strong> — and digits 1–3 alone account for <strong>${fmt.pct(benfordP(1) + benfordP(2) + benfordP(3), 1)}</strong> of natural numbers!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>30.1%</b><span>Starts with 1</span></div><div class="kpi good"><b>17.6%</b><span>Starts with 2</span></div><div class="kpi warn"><b>4.6%</b><span>Starts with 9</span></div><div class="kpi bad"><b>6.58×</b><span>1 vs 9 ratio</span></div>`;
+const W = 680, H = 205, sx = scale(0.5, 9.5, 56, W - 26), sy = scale(0, 34, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(11.11), x2: W - 26, y2: sy(11.11), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 2 }, g);
+rows.forEach(r => {
+  svg('rect', { x: sx(r.d) - 18, y: sy(r.p * 100), width: 36, height: sy(0) - sy(r.p * 100), rx: 3, fill: COL.teal }, g);
+  text(g, sx(r.d), 192, `${r.d}`, { 'text-anchor': 'middle', 'font-size': 11 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Leading Digit</th><th class="n">Benford (%)</th><th class="n">Uniform (%)</th><th class="n">Ratio</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.d}</td><td class="n">${fmt.pct(r.p, 2)}</td><td class="n">11.11%</td><td class="n">${fmt.n(r.p / r.u, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

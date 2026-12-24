@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 646,
+    "slug": "pigeonhole-lossless-compression-impossible",
+    "title": "Why Universal Lossless Zip Is Impossible",
+    "question": "Why can NO algorithm — not even AI or quantum computers — losslessly shrink every file by even 1 single byte?",
+    "parent": "KnowledgeAtlas",
+    "section": "AS",
+    "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bits_saved": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ]
+}

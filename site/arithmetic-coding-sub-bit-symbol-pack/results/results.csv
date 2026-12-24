@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.5
+2,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.7
+3,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.85
+4,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.9
+5,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.95
+6,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.99
+7,643,arithmetic-coding-sub-bit-symbol-pack,probs,0.999

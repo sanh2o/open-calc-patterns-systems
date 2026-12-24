@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 763,
+    "slug": "chinchilla-llm-compute-optimal-tokens-ratio",
+    "title": "Chinchilla Scaling: The 20-Tokens-Per-Parameter Rule",
+    "question": "Given a fixed supercomputer budget, should you train a giant model briefly or a smaller model on 20× more text?",
+    "parent": "Meta",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "params_b": [
+    1,
+    3,
+    7,
+    13,
+    30,
+    70,
+    405
+  ]
+}

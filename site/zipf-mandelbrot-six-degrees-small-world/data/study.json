@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 499,
+    "slug": "zipf-mandelbrot-six-degrees-small-world",
+    "title": "Six Degrees of Separation: Small-World Math",
+    "question": "How can 8.1 billion strangers on Earth be linked by barely five handshakes?",
+    "parent": "PowerLawAtlas",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "world_pop": 8100000000.0,
+  "degrees": [
+    10,
+    30,
+    50,
+    150,
+    500,
+    1000
+  ]
+}

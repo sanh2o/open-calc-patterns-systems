@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 800,
+    "slug": "kaprekar-6174-four-digit-routine-steps",
+    "title": "Kaprekar’s 6174: The 4-Digit Gravity Well",
+    "question": "Pick ANY 4-digit number (not all equal), sort digits high-to-low minus low-to-high — why does every single number crash into 6174 within 7 steps?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "samples": [
+    3524,
+    1000,
+    1234,
+    2111,
+    9831,
+    6174
+  ]
+}

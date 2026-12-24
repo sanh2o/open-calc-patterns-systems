@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,499,zipf-mandelbrot-six-degrees-small-world,degrees,10
+2,499,zipf-mandelbrot-six-degrees-small-world,degrees,30
+3,499,zipf-mandelbrot-six-degrees-small-world,degrees,50
+4,499,zipf-mandelbrot-six-degrees-small-world,degrees,150
+5,499,zipf-mandelbrot-six-degrees-small-world,degrees,500
+6,499,zipf-mandelbrot-six-degrees-small-world,degrees,1000

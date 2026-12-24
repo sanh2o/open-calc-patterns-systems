@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Consensus Loves 3 &amp; 5 Nodes, Never 4</title>
+<meta name="description" content="Why does adding a 4th node to a 3-node Raft/etcd cluster actually HURT availability without tolerating an extra crash?">
+<meta property="og:title" content="Why Consensus Loves 3 &amp; 5 Nodes, Never 4">
+<meta property="og:description" content="Why does adding a 4th node to a 3-node Raft/etcd cluster actually HURT availability without tolerating an extra crash?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #586 · Wacky software, networks, queues &amp; probability traps · Meta · GLOBAL</div>
+  <h1>Why does adding a 4th node to a 3-node Raft/etcd cluster actually HURT availability without tolerating an extra crash?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cluster availability (%) at 95% per-node uptime (N = 1..7)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Notice the jagged sawtooth: every even N drops BELOW N−1!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Quorum size, crash tolerance &amp; availability (p = 0.95)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even-sized consensus clusters are pure symmetry traps: losing 2 of 4 nodes leaves 2 alive, neither side has a strict majority (3), so the whole database freezes to prevent split-brain!</p><p>Once you pay for 4 nodes, the 5th node is practically a miracle: it doubles fault tolerance from 1 → 2 failures.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Run etcd, ZooKeeper, Consul, and Raft control planes at N = 3 or N = 5 — never N = 2 or N = 4.</li><li>Remember writes pay quorum latency, so going past N = 5–7 rarely pays unless spanning continents.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { quorumSize, faultTol, quorumAvail } from './js/model.js';
+renderChrome({"brandMain": "q = ⌊N/2⌋ + 1", "brandSub": "Raft Quorum", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.sizes.map(n => ({ n, q: quorumSize(n), f: faultTol(n), a95: quorumAvail(n, 0.95), a99: quorumAvail(n, 0.99) }));
+document.getElementById('thesis').innerHTML = `At <strong>95% per-node uptime</strong>, a <strong>3-node cluster</strong> achieves <strong>${fmt.pct(quorumAvail(3, 0.95), 2)}</strong> availability — while adding a 4th node drops it to <strong>${fmt.pct(quorumAvail(4, 0.95), 2)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(quorumAvail(3, 0.95), 2)}</b><span>N=3 (f=1)</span></div><div class="kpi bad"><b>${fmt.pct(quorumAvail(4, 0.95), 2)}</b><span>N=4 (still f=1!)</span></div><div class="kpi good"><b>${fmt.pct(quorumAvail(5, 0.95), 2)}</b><span>N=5 (f=2)</span></div><div class="kpi good"><b>${fmt.pct(quorumAvail(7, 0.95), 2)}</b><span>N=7 (f=3)</span></div>`;
+const W = 680, H = 205, sx = scale(0.5, 7.5, 56, W - 26), sy = scale(88, 100.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.n)},${sy(r.a95 * 100)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.n), cy: sy(r.a95 * 100), r: 5.5, fill: r.n % 2 === 0 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Nodes (N)</th><th class="n">Quorum (q)</th><th class="n">Max Crashes (f)</th><th class="n">Avail (p=95%)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}${r.n % 2 === 0 ? ' (even)' : ''}</td><td class="n">${r.q}</td><td class="n">${r.f}</td><td class="n">${fmt.pct(r.a95, 3)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

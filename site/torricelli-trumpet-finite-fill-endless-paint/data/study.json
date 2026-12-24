@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 791,
+    "slug": "torricelli-trumpet-finite-fill-endless-paint",
+    "title": "Gabriel’s Horn: Fill With π Liters, Paint Forever",
+    "question": "Spin y = 1/x around the x-axis from x = 1 to ∞ — how can you FILL it completely with π liters of paint yet NEVER paint its outside?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lengths": [
+    2,
+    5,
+    10,
+    100,
+    1000,
+    10000,
+    100000
+  ]
+}

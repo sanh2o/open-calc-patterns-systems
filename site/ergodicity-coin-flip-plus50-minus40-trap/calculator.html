@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Non-Ergodic Coin Flip: +50% / −40% Makes You Broke!</title>
+<meta name="description" content="Dial heads gain (+%) and tails loss (−%) — or scale your bet fraction!">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #699 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III</div>
+  <h1>Dial heads gain (+%) and tails loss (−%) — or scale your bet fraction!</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Heads gain (%) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="10" max="80" step="5" value="50"></div>
+<div class="ctl"><label>Tails loss (%) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="10" max="70" step="5" value="40"></div>
+<div class="ctl"><label>Bet fraction f (%) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="10" max="100" step="10" value="100"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Time-average growth factor across bet fraction f</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ensFactor, timeFactor } from './js/model.js';
+renderChrome({"brandMain": "√(1.5·0.6)=0.949", "brandSub": "Ergodicity Trap", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ru = document.getElementById('r-u'), rd = document.getElementById('r-d'), rf = document.getElementById('r-f');
+function render() {
+  const u = +ru.value / 100, d = +rd.value / 100, f = +rf.value / 100;
+  const ef = ensFactor(u * f, d * f), tf = timeFactor(u * f, d * f);
+  document.getElementById('l-u').textContent = `+${ru.value}%`;
+  document.getElementById('l-d').textContent = `−${rd.value}%`;
+  document.getElementById('l-f').textContent = `${rf.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${(ef - 1 >= 0 ? '+' : '')}${fmt.n((ef - 1) * 100, 2)}%</b><span>Ensemble / flip</span></div><div class="kpi ${tf >= 1 ? 'good' : 'bad'}"><b>${(tf - 1 >= 0 ? '+' : '')}${fmt.n((tf - 1) * 100, 2)}%</b><span>Median / flip</span></div><div class="kpi"><b>${fmt.n(Math.pow(tf, 50), 2)}×</b><span>Median @ 50</span></div><div class="kpi"><b>${tf >= 1 ? 'GROWS' : 'BLEEDS'}</b><span>Ergodic sign</span></div>`;
+  document.getElementById('cc-note').textContent = `Slide bet fraction f down to ~20–30% to watch the exact same coin flip turn from RUIN to GROWTH!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0.05, 1.0, 48, W - 24), sy = scale(0.85, 1.06, 152, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(1), x2: W - 24, y2: sy(1), stroke: COL.muted, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  const pts = []; for (let k = 0.05; k <= 1.01; k += 0.05) pts.push(`${k === 0.05 ? 'M' : 'L'}${sx(k)},${sy(timeFactor(u * k, d * k))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(f), cy: sy(tf), r: 6, fill: tf >= 1 ? COL.sage : COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ru, rd, rf].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

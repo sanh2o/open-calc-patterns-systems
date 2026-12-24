@@ -1,0 +1,6 @@
+label,gb,alt
+"Laptop (16 GB)",16,1
+"Workstation (64 GB)",64,1
+"Mountain server (128 GB, 3×)",128,3
+"Rack node (512 GB)",512,1
+"10 TB cluster (10,240 GB)",10240,1

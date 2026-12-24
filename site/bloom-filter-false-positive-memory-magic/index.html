@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bloom Filter Magic: 1.2 Bytes per Billion Items</title>
+<meta name="description" content="How does a browser check billions of malicious URLs locally in just a few megabytes with zero false negatives?">
+<meta property="og:title" content="Bloom Filter Magic: 1.2 Bytes per Billion Items">
+<meta property="og:description" content="How does a browser check billions of malicious URLs locally in just a few megabytes with zero false negatives?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #487 · Wacky computing, cryptography, AI &amp; information theory · Meta · GLOBAL</div>
+  <h1>How does a browser check billions of malicious URLs locally in just a few megabytes with zero false negatives?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>False-positive probability vs bits per element (optimal k)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero false negatives guaranteed; false-positive rate depends purely on bits/item and hash count k, never key length.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Optimal Bloom filter memory for 1 billion keys</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Bloom filters trade a tiny 1% chance of saying &#x27;maybe&#x27; for a jaw-dropping 10×–30× RAM reduction — and never, ever miss an element that&#x27;s actually in the set.</p><p>Every database engine (RocksDB, Cassandra), CDN cache, and safe-browsing list hides one at the front door to dodge pointless disk reads.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Rule of thumb: ~10 bits/item + 7 hashes ≈ 1% false positives; add ~4.8 bits/item every time you want 10× fewer false positives.</li><li>Remember standard Bloom filters cannot delete items — use a counting Bloom or cuckoo filter if deletions occur.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bitsPerItem, optimalK, totalGB, fpRate } from './js/model.js';
+renderChrome({"brandMain": "m/n = 1.44 log₂(1/p)", "brandSub": "Probabilistic Set Lab", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.targets.map(t => { const mn = bitsPerItem(t.p), k = optimalK(mn); return { ...t, mn, k, gb: totalGB(data.n_items, mn) }; });
+document.getElementById('thesis').innerHTML = `At <strong>1% false positives</strong>, an optimal Bloom filter needs just <strong>${fmt.n(rows[1].mn, 2)} bits/item</strong> (<strong>1.20 bytes</strong>) with <strong>k = ${rows[1].k} hashes</strong> — cramming <strong>1 billion keys</strong> into <strong>${fmt.n(rows[1].gb, 2)} GB</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[1].mn, 2)} b</b><span>Bits/item (1% FP)</span></div><div class="kpi"><b>${rows[1].k}</b><span>Optimal hashes k*</span></div><div class="kpi warn"><b>${fmt.n(rows[1].gb, 2)} GB</b><span>1B keys @ 1% FP</span></div><div class="kpi"><b>+4.79 b</b><span>Per 10× tighter FP</span></div>`;
+const W = 680, H = 220, sx = scale(2, 24, 56, W - 26), sy = scale(-5, 0, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let mn = 2; mn <= 24; mn += 0.5) { const p = fpRate(mn, optimalK(mn)); pts.push(`${mn === 2 ? 'M' : 'L'}${sx(mn)},${sy(Math.max(-5, Math.log10(p)))}`); }
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.mn), cy: sy(Math.log10(r.p)), r: 5, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 1.5 }, g));
+[4, 8, 12, 16, 20, 24].forEach(x => text(g, sx(x), 204, `${x} b`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Target</th><th class="n">Bits / Item</th><th class="n">Hashes (k*)</th><th class="n">1B Keys RAM</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${fmt.n(r.mn, 2)}</td><td class="n">${r.k}</td><td class="n">${fmt.n(r.gb, 2)} GB</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

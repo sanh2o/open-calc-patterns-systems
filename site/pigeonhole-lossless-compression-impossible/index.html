@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Universal Lossless Zip Is Impossible</title>
+<meta name="description" content="Why can NO algorithm — not even AI or quantum computers — losslessly shrink every file by even 1 single byte?">
+<meta property="og:title" content="Why Universal Lossless Zip Is Impossible">
+<meta property="og:description" content="Why can NO algorithm — not even AI or quantum computers — losslessly shrink every file by even 1 single byte?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #646 · Wild cryptography, compression, coding &amp; info-theory puzzles · KnowledgeAtlas · GLOBAL</div>
+  <h1>Why can NO algorithm — not even AI or quantum computers — losslessly shrink every file by even 1 single byte?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Max fraction of files shrinkable by ≥ k bits (log scale)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Strictly follows 2^(N−k) / 2ᴺ = 2^(−k) — independent of file size N!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact pigeonhole ceiling for saving k bits</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a startup claims &#x27;we invented lossless compression that shrinks ANY data 50%&#x27;, check the pigeonhole principle: there literally aren&#x27;t enough short bitstrings in the universe to name every long one uniquely!</p><p>Real zip works ONLY because real human files (text, photos, code) occupy a microscopic patterned corner of all possible bitstrings.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Spot snake-oil compression claims instantly: any lossless scheme that shrinks some files MUST expand others!</li><li>Saving just 1 byte (8 bits) strictly works on at most 1 in 256 random files.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { maxCompressPct, oneInCount } from './js/model.js';
+renderChrome({"brandMain": "f_zip ≤ 2^(−k)", "brandSub": "Pigeonhole Proof", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bits_saved.map(k => ({ k, pct: maxCompressPct(k), inv: oneInCount(k) }));
+document.getElementById('thesis').innerHTML = `Shrinking a random file by just <strong>1 byte (8 bits)</strong> works on at most <strong>${fmt.n(rows[3].pct, 2)}%</strong> (1 in 256!) — saving <strong>4 bytes (32 bits)</strong> hits <strong>1 in 4.3 BILLION</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>50.0%</b><span>Save ≥ 1 bit</span></div><div class="kpi warn"><b>6.25%</b><span>Save ≥ 4 bits</span></div><div class="kpi bad"><b>0.39%</b><span>Save ≥ 1 byte</span></div><div class="kpi bad"><b>1 in 4.3B</b><span>Save ≥ 4 bytes</span></div>`;
+const W = 680, H = 205, sx = scale(0, 34, 56, W - 26), sy = scale(-10, 0.2, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.k)},${sy(Math.log10(r.pct / 100))}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.k), cy: sy(Math.log10(r.pct / 100)), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Bits Saved (k)</th><th class="n">Max % of Files</th><th class="n">At Most 1 In</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.k} bits</td><td class="n">${r.pct < 0.01 ? r.pct.toExponential(1) : r.pct.toFixed(3)}%</td><td class="n">${fmt.n(r.inv, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "num": 799,
+    "slug": "hilbert-hotel-cardinality-countable-infinities",
+    "title": "Hilbert’s Grand Hotel: Room Keys for Endless Rooms",
+    "question": "A hotel with infinitely many rooms is 100% FULL — how do you hand unique room keys to infinitely many buses packed with infinitely many guests?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "b": 0,
+      "s": 0,
+      "diag": 0,
+      "room": 0
+    },
+    {
+      "b": 1,
+      "s": 0,
+      "diag": 1,
+      "room": 1
+    },
+    {
+      "b": 0,
+      "s": 1,
+      "diag": 1,
+      "room": 2
+    },
+    {
+      "b": 2,
+      "s": 2,
+      "diag": 4,
+      "room": 12
+    },
+    {
+      "b": 5,
+      "s": 7,
+      "diag": 12,
+      "room": 85
+    },
+    {
+      "b": 10,
+      "s": 15,
+      "diag": 25,
+      "room": 340
+    }
+  ]
+}

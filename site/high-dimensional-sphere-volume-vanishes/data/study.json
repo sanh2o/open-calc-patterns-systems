@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 595,
+    "slug": "high-dimensional-sphere-volume-vanishes",
+    "title": "Curse of Dimensionality: Spheres Turn Hollow",
+    "question": "What happens to the volume of a unit sphere inside a box as dimensions climb from 3D → 20D → 100D?",
+    "parent": "PowerLawAtlas",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "dims": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    15,
+    20
+  ]
+}

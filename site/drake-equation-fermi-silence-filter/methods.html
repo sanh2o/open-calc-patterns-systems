@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Drake Equation &amp; Fermi Silence Filter</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #496</div>
+  <h1>How Drake Equation &amp; Fermi Silence Filter is computed</h1>
+  <p class="thesis">Direct Drake product N = R* · f_p · n_e · f_l · f_i · f_c · L and cubic-lattice spacing d ≈ (V_MW / N)^(1/3).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">N = R* · f_p · n_e · f_l · f_i · f_c · L<br>d_neighbor ≈ (7.85 × 10¹² ly³ / N)^(1/3)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Drake, F. (1961), Green Bank SETI Conference formulation:</strong> Original 7-factor estimate of communicating civilizations.</li><li><strong>Sandberg, A., Drexler, E., &amp; Ord, T. (2018), Dissolving the Fermi Paradox:</strong> Shows wide prior uncertainty over multiplicative Drake parameters naturally yields N &lt; 1.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Factors f_l, f_i, f_c, and L remain scientifically unconstrained by empirical sample size n = 1 (Earth).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "N = R* fₚ nₑ fₗ fᵢ f꜀ L", "brandSub": "Great Filter Explorer", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

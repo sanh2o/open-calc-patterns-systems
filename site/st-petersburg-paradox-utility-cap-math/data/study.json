@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "num": 495,
+    "slug": "st-petersburg-paradox-utility-cap-math",
+    "title": "St. Petersburg Paradox: Why Infinite EV Buys $11",
+    "question": "A fair coin game has INFINITE expected payout — so why wouldn't any sane person pay $25 to play?",
+    "parent": "FinanceAtlas",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "caps": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "wealths": [
+    100,
+    1000,
+    10000,
+    1000000
+  ]
+}

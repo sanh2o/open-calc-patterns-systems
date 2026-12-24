@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "num": 793,
+    "slug": "galton-board-binomial-peg-bell-curve",
+    "title": "Galton Board Math: Turning Peg Bounces Into a Bell",
+    "question": "Drop 2,000 tiny beads through rows of dumb 50/50 pegs — how does pure coin-flip chaos self-assemble into a razor-smooth Gaussian bell?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rows": 12,
+  "bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

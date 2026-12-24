@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>One-Time Pad: Why Unbreakable Needs Equal Key</title>
+<meta name="description" content="Why is the ONLY mathematically unbreakable cipher on Earth almost never used on the modern internet?">
+<meta property="og:title" content="One-Time Pad: Why Unbreakable Needs Equal Key">
+<meta property="og:description" content="Why is the ONLY mathematically unbreakable cipher on Earth almost never used on the modern internet?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #641 · Wild cryptography, compression, coding &amp; info-theory puzzles · Meta · GLOBAL</div>
+  <h1>Why is the ONLY mathematically unbreakable cipher on Earth almost never used on the modern internet?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Key size required (log₁₀ bytes) for OTP vs fixed 32-byte AES-256</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Reuse of an OTP key leaks M₁ ⊕ M₂ directly (two-time pad crib-dragging attack).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">OTP key overhead across message sizes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every ciphertext encrypted with a true random OTP can decrypt to ANY English sentence of the same length — even an infinitely powerful quantum computer gains zero clues!</p><p>The catch is logistics: you still have to physically deliver a 1 TB hard drive of random bits BEFORE sending a 1 TB movie.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never XOR two plaintexts with the same stream-cipher nonce (the classic &#x27;two-time pad&#x27; disaster!).</li><li>Modern TLS swaps Shannon&#x27;s perfect secrecy for computational secrecy (AES-256: 32 bytes protects petabytes!).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { otpRatioVsAes } from './js/model.js';
+renderChrome({"brandMain": "H(K) ≥ H(M)", "brandSub": "Shannon OTP", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.sizes_kb.map(kb => ({ kb, b: kb * 1000, r: otpRatioVsAes(kb * 1000) }));
+document.getElementById('thesis').innerHTML = `Sending just <strong>1 GB</strong> with a one-time pad burns <strong>1 GB of fresh random key</strong> — <strong>${fmt.n(rows[4].r / 1e6, 1)} MILLION×</strong> larger than a single 32-byte AES-256 key!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>32 B</b><span>AES-256 key</span></div><div class="kpi warn"><b>31×</b><span>1 KB OTP</span></div><div class="kpi bad"><b>31,250×</b><span>1 MB OTP</span></div><div class="kpi bad"><b>31.3M×</b><span>1 GB OTP</span></div>`;
+const W = 680, H = 205, sx = scale(0, 9.5, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 122, y + 16, r.kb >= 1000 ? `${r.kb / 1000} MB` : `${r.kb} KB`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 130, y, width: sx(Math.log10(r.b)) - 130, height: 22, rx: 3, fill: COL.terra }, g);
+  text(g, sx(Math.log10(r.b)) + 6, y + 16, `${fmt.n(r.r, 0)}× AES`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Message</th><th class="n">OTP Key Needed</th><th class="n">AES-256 Key</th><th class="n">Overhead</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.kb >= 1000 ? r.kb / 1000 + ' MB' : r.kb + ' KB'}</td><td class="n">${r.kb >= 1000 ? r.kb / 1000 + ' MB' : r.kb + ' KB'}</td><td class="n">32 B</td><td class="n">${fmt.n(r.r, 0)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

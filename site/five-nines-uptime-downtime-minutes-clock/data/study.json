@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 581,
+    "slug": "five-nines-uptime-downtime-minutes-clock",
+    "title": "Five Nines Uptime Downtime Clock",
+    "question": "How many minutes of downtime per year are you actually allowed when a vendor promises 'four nines' vs 'five nines'?",
+    "parent": "Meta",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tiers": [
+    {
+      "label": "99% (Two nines)",
+      "a": 0.99
+    },
+    {
+      "label": "99.9% (Three nines)",
+      "a": 0.999
+    },
+    {
+      "label": "99.95%",
+      "a": 0.9995
+    },
+    {
+      "label": "99.99% (Four nines)",
+      "a": 0.9999
+    },
+    {
+      "label": "99.999% (Five nines)",
+      "a": 0.99999
+    },
+    {
+      "label": "99.9999% (Six nines)",
+      "a": 0.999999
+    }
+  ]
+}

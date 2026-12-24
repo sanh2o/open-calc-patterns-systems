@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 765,
+    "slug": "dennard-scaling-death-dark-silicon-watts",
+    "title": "Why CPUs Stuck at 5 GHz: Death of Dennard Scaling",
+    "question": "CPU clocks rocketed 100× from 1985 to 2005 — so why did GHz suddenly slam into a wall right around 4–5 GHz for 20 straight years?",
+    "parent": "ManufacturingEnergy",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "presets": [
+    {
+      "name": "Eco 2.0 GHz @ 0.65V",
+      "v": 0.65,
+      "f": 2.0
+    },
+    {
+      "name": "Base 3.0 GHz @ 0.80V",
+      "v": 0.8,
+      "f": 3.0
+    },
+    {
+      "name": "Boost 4.0 GHz @ 1.00V",
+      "v": 1.0,
+      "f": 4.0
+    },
+    {
+      "name": "Turbo 5.0 GHz @ 1.20V",
+      "v": 1.2,
+      "f": 5.0
+    },
+    {
+      "name": "OC 5.8 GHz @ 1.40V",
+      "v": 1.4,
+      "f": 5.8
+    }
+  ]
+}

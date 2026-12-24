@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>String Around Earth + 1 m: Why a Cat Crawls Under!</title>
+<meta name="description" content="Wrap a tight rope around the entire 40,075 km Earth, then splice in just 1 measly meter of slack — how high does it lift off the ground?">
+<meta property="og:title" content="String Around Earth + 1 m: Why a Cat Crawls Under!">
+<meta property="og:description" content="Wrap a tight rope around the entire 40,075 km Earth, then splice in just 1 measly meter of slack — how high does it lift off the ground?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #697 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III · KnowledgeAtlas · GLOBAL</div>
+  <h1>Wrap a tight rope around the entire 40,075 km Earth, then splice in just 1 measly meter of slack — how high does it lift off the ground?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Uniform hover gap (cm) when adding 1.0 m of extra rope</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact Euclidean geometry: R cancels algebraically in (C + ΔC)/(2π) − C/(2π).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Same +1 m slack around wildly different spheres</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Your intuition screams &#x27;a meter across 40,000 kilometers is a microscopic hair!&#x27; — yet 2π ≈ 6.28 converts circumference linearly straight into radius!</p><p>A cat or hedgehog could comfortably stroll right underneath the lifted equator cable all the way around Earth!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Thermal expansion of steel rings, barrel hoops, and bicycle rims obeys the exact same Δr = ΔC / (2π) law.</li><li>Remember: if you instead pull the slack upward at ONE single point (like a tent pole), Earth&#x27;s huge radius <em>does</em> matter (~121 m peak!).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { uniformGapM, tentPoleHeightM } from './js/model.js';
+renderChrome({"brandMain": "Δr = ΔC / 2π", "brandSub": "Earth Rope Gap", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const gap = uniformGapM(1) * 100;
+const rows = data.spheres.map(s => ({ ...s, gap, pole: tentPoleHeightM(s.r_m, 1) }));
+document.getElementById('thesis').innerHTML = `Add <strong>+1.0 m of slack</strong>: every sphere from a tennis ball to the Sun lifts by the exact same <strong>${fmt.n(gap, 1)} cm</strong> — yet yank that 1 m upward at ONE spot on Earth and it peaks at <strong>${fmt.n(rows[2].pole, 0)} m tall</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(gap, 1)} cm</b><span>Tennis ball gap</span></div><div class="kpi good"><b>${fmt.n(gap, 1)} cm</b><span>Earth gap</span></div><div class="kpi good"><b>${fmt.n(gap, 1)} cm</b><span>Sun gap</span></div><div class="kpi bad"><b>${fmt.n(rows[2].pole, 0)} m</b><span>Earth tent pole!</span></div>`;
+const W = 680, H = 205, sx = scale(0, 22, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 108, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 115, y, width: sx(r.gap) - 115, height: 22, rx: 3, fill: COL.teal }, g);
+  text(g, sx(r.gap) + 6, y + 16, `${fmt.n(r.gap, 2)} cm (exact!)`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Sphere</th><th class="n">Uniform Gap (+1m)</th><th class="n">Single-Point Peak</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.gap, 2)} cm</td><td class="n">${fmt.n(r.pole, 2)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

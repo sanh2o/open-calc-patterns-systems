@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "num": 492,
+    "slug": "secretary-problem-37-percent-stopping",
+    "title": "Secretary Problem: The 37% Optimal Stopping Rule",
+    "question": "If you interview N candidates one-by-one and can't backtrack, when should you stop looking and leap?",
+    "parent": "OperationsStudio",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes": [
+    5,
+    10,
+    20,
+    50,
+    100
+  ]
+}

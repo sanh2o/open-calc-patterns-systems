@@ -1,0 +1,7 @@
+label,kbps,kind
+"CD PCM (44.1k/16b)",1411.2,"raw"
+"FLAC (avg lossless)",850,"lossless"
+"MP3 320 kbps",320,"lossy"
+"AAC 256 kbps",256,"lossy"
+"MP3 128 kbps",128,"lossy"
+"Opus 64 kbps",64,"lossy"

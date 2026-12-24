@@ -1,0 +1,6 @@
+name,v,f
+"Eco 2.0 GHz @ 0.65V",0.65,2
+"Base 3.0 GHz @ 0.80V",0.8,3
+"Boost 4.0 GHz @ 1.00V",1,4
+"Turbo 5.0 GHz @ 1.20V",1.2,5
+"OC 5.8 GHz @ 1.40V",1.4,5.8

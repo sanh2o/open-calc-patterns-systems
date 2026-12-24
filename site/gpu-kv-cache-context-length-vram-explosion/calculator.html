@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · LLM Context Length Tax: KV-Cache VRAM Explosion</title>
+<meta name="description" content="Dial context length (K tokens), concurrent users (batch), and KV heads">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #764 · AI, Chips, Silicon, Memory &amp; Computing Walls</div>
+  <h1>Dial context length (K tokens), concurrent users (batch), and KV heads</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Context length (K) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="4" max="256" step="4" value="64"></div>
+<div class="ctl"><label>Concurrent batch <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="1" max="16" step="1" value="4"></div>
+<div class="ctl"><label>KV heads (8=GQA, 64=MHA) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="8" max="64" step="8" value="8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">KV VRAM vs 80 GB H100 memory bar</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kvCacheGB } from './js/model.js';
+renderChrome({"brandMain": "KV = 2·L·H_kv·d·S·B", "brandSub": "KV Cache VRAM", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), rb = document.getElementById('r-b'), rh = document.getElementById('r-h');
+function render() {
+  const k = +rs.value, b = +rb.value, h = +rh.value, gb = kvCacheGB(k * 1024, 80, h, 128, 2, b);
+  document.getElementById('l-s').textContent = `${k}K`;
+  document.getElementById('l-b').textContent = `${b} users`;
+  document.getElementById('l-h').textContent = `${h} heads`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${gb > 160 ? 'bad' : gb > 80 ? 'warn' : 'good'}"><b>${fmt.n(gb, 1)} GB</b><span>KV cache VRAM</span></div><div class="kpi"><b>${fmt.n(gb / 80, 2)}×</b><span>80 GB H100s</span></div><div class="kpi warn"><b>${fmt.n(gb / 2, 1)} GB</b><span>If FP8 KV</span></div><div class="kpi"><b>${fmt.n(gb / b, 1)} GB</b><span>Per user</span></div>`;
+  document.getElementById('cc-note').textContent = `That's KV cache alone — add ~140 GB for FP16 70B weights before serving!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, sx = scale(0, Math.max(200, gb * 1.15), 40, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 40, y: 45, width: sx(gb) - 40, height: 34, rx: 4, fill: gb > 160 ? COL.terra : COL.teal }, g);
+  svg('line', { x1: sx(80), y1: 28, x2: sx(80), y2: 96, stroke: COL.ink, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, g);
+}
+[rs, rb, rh].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

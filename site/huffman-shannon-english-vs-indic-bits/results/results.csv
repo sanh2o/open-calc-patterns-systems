@@ -1,0 +1,6 @@
+label,alphabet,h1,utf8_bytes
+"DNA (ACGT)",4,1.98,1
+"English (a–z + space)",27,4.07,1
+"German (a–z, äöüß + sp)",31,4.1,1.04
+"Devanagari (common BMP)",64,4.9,3
+"Japanese kana (BMP)",50,4.65,3

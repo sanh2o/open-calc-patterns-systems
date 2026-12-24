@@ -1,0 +1,9 @@
+index,study_num,slug,param,value
+1,762,roofline-model-memory-bound-vs-compute-ai,ais,1
+2,762,roofline-model-memory-bound-vs-compute-ai,ais,4
+3,762,roofline-model-memory-bound-vs-compute-ai,ais,16
+4,762,roofline-model-memory-bound-vs-compute-ai,ais,64
+5,762,roofline-model-memory-bound-vs-compute-ai,ais,128
+6,762,roofline-model-memory-bound-vs-compute-ai,ais,295
+7,762,roofline-model-memory-bound-vs-compute-ai,ais,512
+8,762,roofline-model-memory-bound-vs-compute-ai,ais,1024

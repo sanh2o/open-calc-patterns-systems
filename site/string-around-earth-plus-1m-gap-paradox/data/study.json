@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 697,
+    "slug": "string-around-earth-plus-1m-gap-paradox",
+    "title": "String Around Earth + 1 m: Why a Cat Crawls Under!",
+    "question": "Wrap a tight rope around the entire 40,075 km Earth, then splice in just 1 measly meter of slack — how high does it lift off the ground?",
+    "parent": "KnowledgeAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spheres": [
+    {
+      "name": "Tennis ball",
+      "r_m": 0.033
+    },
+    {
+      "name": "Basketball",
+      "r_m": 0.12
+    },
+    {
+      "name": "Earth",
+      "r_m": 6371000
+    },
+    {
+      "name": "Jupiter",
+      "r_m": 69911000
+    },
+    {
+      "name": "Sun",
+      "r_m": 696340000
+    }
+  ]
+}

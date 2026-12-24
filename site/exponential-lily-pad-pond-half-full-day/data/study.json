@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 600,
+    "slug": "exponential-lily-pad-pond-half-full-day",
+    "title": "Lily-Pad Pond: Half Full on Day 29",
+    "question": "If a lily pad doubles daily and covers the entire pond on Day 30, on what day was it HALF full — and how empty did it look a week earlier?",
+    "parent": "PowerLawAtlas",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "days": [
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ]
+}

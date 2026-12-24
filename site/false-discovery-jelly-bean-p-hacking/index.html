@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Jelly-Bean P-Hacking: 20 Tests = 64% False Alarm</title>
+<meta name="description" content="If you test 20 jelly-bean colors for acne at p &lt; 0.05 with zero real effect, what are the odds you publish a &#x27;statistically significant&#x27; breakthrough?">
+<meta property="og:title" content="Jelly-Bean P-Hacking: 20 Tests = 64% False Alarm">
+<meta property="og:description" content="If you test 20 jelly-bean colors for acne at p &lt; 0.05 with zero real effect, what are the odds you publish a &#x27;statistically significant&#x27; breakthrough?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #596 · Wild statistics, combinatorics &amp; mind-bending paradoxes II · TrialWatch · GLOBAL</div>
+  <h1>If you test 20 jelly-bean colors for acne at p &lt; 0.05 with zero real effect, what are the odds you publish a &#x27;statistically significant&#x27; breakthrough?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Chance of ≥1 false positive (%) across m independent tests (α = 0.05)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Famous xkcd #882 green jelly-bean demonstration of multiple-hypothesis testing.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">False-positive explosion &amp; Bonferroni threshold (α = 0.05)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time someone slices an A/B test by 20 countries, 5 browsers, or 10 outcomes, they are secretly testing 20 jelly-bean colors — and green WILL light up!</p><p>Even Bonferroni&#x27;s brutal fix (α/m) is a gift: it immediately makes your sample-size cost visible before fishing expeditions start.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Pre-register ONE primary hypothesis before running any experiment.</li><li>Apply Benjamini–Hochberg (FDR) or Bonferroni (α/m) whenever testing families of metrics.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fwer, bonferroni } from './js/model.js';
+renderChrome({"brandMain": "FWER = 1−(1−α)^m", "brandSub": "Multiple Testing", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.tests.map(m => ({ m, f: fwer(m, 0.05), b: bonferroni(m, 0.05) }));
+document.getElementById('thesis').innerHTML = `Run <strong>20 independent tests</strong> of pure noise at <em>p &lt; 0.05</em> and you have a <strong>${fmt.pct(fwer(20, 0.05), 1)} chance</strong> of publishing a fake miracle — Bonferroni forces <em>p &lt; 0.0025</em>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>5.0%</b><span>1 test</span></div><div class="kpi warn"><b>40.1%</b><span>10 tests</span></div><div class="kpi bad"><b>64.2%</b><span>20 jelly beans</span></div><div class="kpi bad"><b>92.3%</b><span>50 tests</span></div>`;
+const W = 680, H = 205, sx = scale(0, 104, 56, W - 26), sy = scale(0, 102, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.m)},${sy(r.f * 100)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.m), cy: sy(r.f * 100), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Tests (m)</th><th class="n">FWER (α=0.05)</th><th class="n">Bonferroni α/m</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.m}</td><td class="n">${fmt.pct(r.f, 1)}</td><td class="n">${r.b.toFixed(4)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sub-Bit Compression: Beating Huffman 12×</title>
+<meta name="description" content="If a file is 99% zeros and 1% ones, Huffman still spends 1 FULL bit per zero — how does arithmetic coding crush it to 0.08 bits?">
+<meta property="og:title" content="Sub-Bit Compression: Beating Huffman 12×">
+<meta property="og:description" content="If a file is 99% zeros and 1% ones, Huffman still spends 1 FULL bit per zero — how does arithmetic coding crush it to 0.08 bits?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #643 · Wild cryptography, compression, coding &amp; info-theory puzzles · Meta · GLOBAL</div>
+  <h1>If a file is 99% zeros and 1% ones, Huffman still spends 1 FULL bit per zero — how does arithmetic coding crush it to 0.08 bits?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Shannon entropy H(p) bits/symbol vs 1-bit Huffman ceiling</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Binary stream with symbol probability p; modern zstd/JPEG XL use Asymmetric Numeral Systems (ANS) to achieve H(p).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Compression gain of arithmetic/ANS vs 1-bit Huffman</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a symbol happens 99% of the time, its true information content is only −log₂(0.99) = 0.0145 bits — spending an entire 1-bit coin flip is absurdly wasteful!</p><p>Arithmetic coding packs the ENTIRE message into one ultra-precise fraction inside [0, 1), smoothly spending fractional bits per symbol.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Whenever a single symbol dominates (&gt; 75%), switch from symbol-by-symbol Huffman to run-length, arithmetic, or ANS coding.</li><li>Symmetric coin flips (p = 0.50) maximize entropy at exact 1.00 bit/symbol — totally incompressible.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { binEntropy, huffmanWaste } from './js/model.js';
+renderChrome({"brandMain": "H = −Σ p·log₂(p)", "brandSub": "Sub-Bit Entropy", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.probs.map(p => ({ p, h: binEntropy(p), w: huffmanWaste(p) }));
+document.getElementById('thesis').innerHTML = `At <strong>99% zeros</strong>, true entropy is just <strong>${fmt.n(rows[5].h, 4)} bits/sym</strong> — integer Huffman’s 1-bit floor burns <strong>${fmt.n(rows[5].w, 1)}× more space</strong> than arithmetic/ANS coding!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>1.000 b</b><span>p=50% (random)</span></div><div class="kpi warn"><b>0.469 b</b><span>p=90% zeros</span></div><div class="kpi good"><b>0.081 b</b><span>p=99% (12.4×!)</span></div><div class="kpi good"><b>0.011 b</b><span>p=99.9% (88×!)</span></div>`;
+const W = 680, H = 205, sx = scale(0.48, 1.02, 56, W - 26), sy = scale(0, 1.12, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(1), x2: W - 26, y2: sy(1), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 2 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.p)},${sy(r.h)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.p), cy: sy(r.h), r: 5, fill: COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">P(zero)</th><th class="n">Entropy H(p)</th><th class="n">Huffman Min</th><th class="n">ANS Savings</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${(r.p * 100).toFixed(r.p > 0.99 ? 1 : 0)}%</td><td class="n">${r.h.toFixed(4)} b</td><td class="n">1.000 b</td><td class="n">${fmt.n(r.w, 1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "num": 591,
+    "slug": "simpsons-paradox-berkeley-admission-flip",
+    "title": "Simpson’s Paradox: Winning Both, Losing Total",
+    "question": "How can Group Y beat Group X in every single department — yet still lose the university-wide admission rate by 10 percentage points?",
+    "parent": "ScienceLedger",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rows": [
+    {
+      "dept": "Dept A (Easy)",
+      "xa": 80,
+      "xn": 100,
+      "ya": 45,
+      "yn": 50
+    },
+    {
+      "dept": "Dept B (Hard)",
+      "xa": 10,
+      "xn": 50,
+      "ya": 30,
+      "yn": 100
+    }
+  ]
+}

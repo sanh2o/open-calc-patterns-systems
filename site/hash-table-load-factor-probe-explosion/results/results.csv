@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,588,hash-table-load-factor-probe-explosion,loads,0.25
+2,588,hash-table-load-factor-probe-explosion,loads,0.5
+3,588,hash-table-load-factor-probe-explosion,loads,0.7
+4,588,hash-table-load-factor-probe-explosion,loads,0.75
+5,588,hash-table-load-factor-probe-explosion,loads,0.85
+6,588,hash-table-load-factor-probe-explosion,loads,0.9
+7,588,hash-table-load-factor-probe-explosion,loads,0.95

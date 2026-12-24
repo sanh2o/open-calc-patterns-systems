@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "num": 594,
+    "slug": "buffons-needle-dropping-sticks-for-pi",
+    "title": "Buffon’s Needle: Dropping Sticks to Measure π",
+    "question": "If you drop 1,000 matchsticks onto floorboards spaced one matchstick apart, how many cross a crack — and why does π fall straight out?",
+    "parent": "KnowledgeAtlas",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "drops": [
+    100,
+    1000,
+    10000,
+    100000,
+    1000000
+  ]
+}

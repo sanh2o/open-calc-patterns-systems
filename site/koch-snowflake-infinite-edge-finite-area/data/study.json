@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 691,
+    "slug": "koch-snowflake-infinite-edge-finite-area",
+    "title": "Koch Snowflake: Infinite Perimeter, Finite Area",
+    "question": "How can a tidy snowflake draw an INFINITELY LONG coastline yet fit completely inside a postage stamp?",
+    "parent": "KnowledgeAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "iters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10
+  ]
+}

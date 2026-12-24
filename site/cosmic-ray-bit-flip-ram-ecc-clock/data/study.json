@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 482,
+    "slug": "cosmic-ray-bit-flip-ram-ecc-clock",
+    "title": "Cosmic Ray Bit-Flip RAM Clock",
+    "question": "How often does a stray neutron from an exploding star quietly flip a 0 into a 1 inside your RAM?",
+    "parent": "Meta",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rate_per_gb_mo": 0.002,
+  "ecc_factor": 0.0001,
+  "profiles": [
+    {
+      "label": "Laptop (16 GB)",
+      "gb": 16,
+      "alt": 1
+    },
+    {
+      "label": "Workstation (64 GB)",
+      "gb": 64,
+      "alt": 1
+    },
+    {
+      "label": "Mountain server (128 GB, 3×)",
+      "gb": 128,
+      "alt": 3
+    },
+    {
+      "label": "Rack node (512 GB)",
+      "gb": 512,
+      "alt": 1
+    },
+    {
+      "label": "10 TB cluster (10,240 GB)",
+      "gb": 10240,
+      "alt": 1
+    }
+  ]
+}

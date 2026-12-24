@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 696,
+    "slug": "bertrand-box-paradox-gold-coin-two-thirds",
+    "title": "Bertrand’s Box Paradox: Why the Other Coin Is 2/3 Gold",
+    "question": "Three boxes hold (GG), (GS), and (SS). You pull one random coin — it’s GOLD! Why is the other coin 2/3 likely to be gold, not 1/2?",
+    "parent": "KnowledgeAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "gs_counts": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    10
+  ]
+}

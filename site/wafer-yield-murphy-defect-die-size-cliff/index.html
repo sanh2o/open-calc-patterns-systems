@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Huge AI Chips Cost Fortunes: Murphy Yield</title>
+<meta name="description" content="A monolithic 800 mm² AI GPU is only 4× larger than a 200 mm² chiplet — why does it cost ~8–10× more per good silicon chip?">
+<meta property="og:title" content="Why Huge AI Chips Cost Fortunes: Murphy Yield">
+<meta property="og:description" content="A monolithic 800 mm² AI GPU is only 4× larger than a 200 mm² chiplet — why does it cost ~8–10× more per good silicon chip?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #766 · AI, Chips, Silicon, Memory &amp; Computing Walls · ManufacturingAtlas · GLOBAL · US · JP</div>
+  <h1>A monolithic 800 mm² AI GPU is only 4× larger than a 200 mm² chiplet — why does it cost ~8–10× more per good silicon chip?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Murphy good-die yield (%) vs die area (mm²) at D₀ = 0.20 / cm²</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard semiconductor defect-density metric D₀ (defects per cm²; mature nodes ≈ 0.08–0.15, leading-edge ≈ 0.20–0.40).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Die area → Poisson &amp; Murphy yield and relative cost per good mm²</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That exponential yield cliff is the exact reason AMD, Apple, and NVIDIA broke giant monolithic slabs into stitched &#x27;chiplets&#x27; (Zen, M2 Ultra, Blackwell)!</p><p>Even a tiny jump in cleanroom defect density D₀ hits monster dies exponentially harder than small smartphone chips.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Cutting a 800 mm² slab into 4 × 200 mm² chiplets multiplies good silicon yield nearly <strong>2×</strong> at identical fab defects!</li><li>Always compare chip cost per <strong>GOOD die</strong> (`wafer_cost / (total_dies × Y)`), never raw die area.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { poissonYield, murphyYield } from './js/model.js';
+renderChrome({"brandMain": "Y = ((1−e^(−DA))/DA)²", "brandSub": "Wafer Yield", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.areas_mm2.map(a => { const pm = poissonYield(a, 0.25), mm = murphyYield(a, 0.25); return { a, pm, mm, cost: 1 / mm }; });
+document.getElementById('thesis').innerHTML = `At <strong>D₀ = 0.25/cm²</strong>, tiny <strong>100 mm² chiplets</strong> yield <strong>${fmt.pct(rows[1].mm, 1)}</strong> — monolithic <strong>800 mm² GPUs</strong> crash to <strong>${fmt.pct(rows[5].mm, 1)}</strong>, inflating cost per good mm² by <strong>${fmt.n(rows[5].cost / rows[1].cost, 2)}×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(rows[0].mm, 0)}</b><span>50 mm² yield</span></div><div class="kpi good"><b>${fmt.pct(rows[2].mm, 0)}</b><span>200 mm² chiplet</span></div><div class="kpi warn"><b>${fmt.pct(rows[3].mm, 0)}</b><span>400 mm² die</span></div><div class="kpi bad"><b>${fmt.pct(rows[5].mm, 0)}</b><span>800 mm² monster</span></div>`;
+const W = 680, H = 205, sx = scale(0, 840, 56, W - 26), sy = scale(0, 1.05, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.a)},${sy(r.mm)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.a)},${sy(r.pm)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Die mm²</th><th class="n">Murphy %</th><th class="n">Poisson %</th><th class="n">Cost / Good mm²</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.a}</td><td class="n">${fmt.pct(r.mm, 1)}</td><td class="n">${fmt.pct(r.pm, 1)}</td><td class="n">${fmt.n(r.cost, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

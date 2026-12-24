@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Logistic Map Chaos: One Tiny Equation Breaks Predictability</title>
+<meta name="description" content="Slide parameter r across stability, bifurcation &amp; chaos">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #792 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV</div>
+  <h1>Slide parameter r across stability, bifurcation &amp; chaos</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Growth parameter r <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="2.5" max="4" step="0.02" value="3.8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">40-step deterministic trajectory x_n</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { logisticIter, lyapunov } from './js/model.js';
+renderChrome({"brandMain": "x′ = r·x(1−x)", "brandSub": "Logistic Chaos", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r');
+function render() {
+  const r = +rr.value, seq = logisticIter(r, 0.2, 40), lam = lyapunov(r);
+  document.getElementById('l-r').textContent = `r = ${r.toFixed(2)}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${lam > 0 ? 'bad' : 'good'}"><b>${lam >= 0 ? '+' : ''}${fmt.n(lam, 3)}</b><span>Lyapunov λ</span></div><div class="kpi"><b>${lam > 0 ? 'CHAOS!' : 'ORDER'}</b><span>Attractor</span></div><div class="kpi"><b>${fmt.n(seq.at(-1), 3)}</b><span>Step 40 val</span></div><div class="kpi"><b>3.57</b><span>Feigenbaum r</span></div>`;
+  document.getElementById('cc-note').textContent = lam > 0 ? `Chaotic! Even a 0.000001 nudge completely scrambles future steps!` : `Ordered! Converges cleanly to a fixed point or repeating cycle.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 40, 40, W - 20), sy = scale(-0.05, 1.05, 150, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: seq.map((v, i) => `${i === 0 ? 'M' : 'L'}${sx(i)},${sy(v)}`).join(' '), fill: 'none', stroke: lam > 0 ? COL.terra : COL.teal, 'stroke-width': 2.2 }, g);
+}
+[rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

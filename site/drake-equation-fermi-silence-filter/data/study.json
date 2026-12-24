@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 496,
+    "slug": "drake-equation-fermi-silence-filter",
+    "title": "Drake Equation & Fermi Silence Filter",
+    "question": "How many talking civilizations share our Milky Way — and why does the night sky still feel eerily quiet?",
+    "parent": "ANS",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "mw_vol_ly3": 7853980000000.0,
+  "regimes": [
+    {
+      "label": "Rare Earth",
+      "R": 1.5,
+      "fp": 0.8,
+      "ne": 0.2,
+      "fl": 0.001,
+      "fi": 0.001,
+      "fc": 0.1,
+      "L": 500
+    },
+    {
+      "label": "Moderate",
+      "R": 1.5,
+      "fp": 1.0,
+      "ne": 0.4,
+      "fl": 0.1,
+      "fi": 0.1,
+      "fc": 0.1,
+      "L": 1000
+    },
+    {
+      "label": "Drake 1961 (mid)",
+      "R": 1.0,
+      "fp": 0.5,
+      "ne": 2.0,
+      "fl": 1.0,
+      "fi": 0.01,
+      "fc": 0.01,
+      "L": 10000
+    },
+    {
+      "label": "Optimistic",
+      "R": 3.0,
+      "fp": 1.0,
+      "ne": 1.0,
+      "fl": 0.5,
+      "fi": 0.5,
+      "fc": 0.5,
+      "L": 100000
+    }
+  ]
+}

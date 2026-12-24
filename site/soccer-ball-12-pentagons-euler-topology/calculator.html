@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Every Soccer Ball Has Exact 12 Pentagons</title>
+<meta name="description" content="Slide hexagon count h (0 → 300) and watch P stay locked at 12!">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #796 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV</div>
+  <h1>Slide hexagon count h (0 → 300) and watch P stay locked at 12!</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Hexagons h <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="0" max="300" step="5" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Composition share: 12 pentagons vs h hexagons</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fullerene } from './js/model.js';
+renderChrome({"brandMain": "V−E+F=2 ⇒ P=12", "brandSub": "Euler 12 Pent", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h');
+function render() {
+  const f = fullerene(+rh.value);
+  document.getElementById('l-h').textContent = `${f.h} hexagons`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>12</b><span>Pentagons (fixed!)</span></div><div class="kpi"><b>${f.F}</b><span>Total faces</span></div><div class="kpi warn"><b>${f.V}</b><span>Vertices (C_${f.V})</span></div><div class="kpi"><b>${f.euler}</b><span>V − E + F</span></div>`;
+  document.getElementById('cc-note').textContent = `3×${f.V} = 2×${f.E} = ${3 * f.V} exact! Pentagons supply 100% of the curvature needed to close the sphere.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, wp = ((W - 80) * 12) / f.F;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 40, y: 45, width: Math.max(8, wp), height: 34, rx: 4, fill: COL.terra }, g);
+  svg('rect', { x: 40 + Math.max(8, wp), y: 45, width: Math.max(2, W - 80 - Math.max(8, wp)), height: 34, rx: 4, fill: COL.teal }, g);
+}
+[rh].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

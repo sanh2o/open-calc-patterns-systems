@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Sorting Algorithm Cliff: O(n²) vs O(n log n)</title>
+<meta name="description" content="Slide array size (log₁₀ n) and CPU throughput">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #486 · Wacky computing, cryptography, AI &amp; information theory</div>
+  <h1>Slide array size (log₁₀ n) and CPU throughput</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Array size log₁₀(n) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="2" max="7" step="0.25" value="6"></div>
+<div class="ctl"><label>Throughput (ops/sec) <span class="v" id="l-s"></span></label><select id="r-s"><option value="1e7">Interpreted script (10 M/s)</option><option value="1e9" selected>Compiled CPU (1 G/s)</option><option value="1e11">Parallel cluster (100 G/s)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Wall-clock comparison (log₁₀ seconds)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bubbleOps, insertionAvgOps, mergeOps, quickAvgOps, speedupRatio } from './js/model.js';
+renderChrome({"brandMain": "n² vs n log₂n", "brandSub": "Complexity Cliff Lab", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rs = document.getElementById('r-s');
+function render() {
+  const n = Math.round(Math.pow(10, +rn.value)), ops = +rs.value;
+  const bub = bubbleOps(n) / ops, ins = insertionAvgOps(n) / ops, qck = quickAvgOps(n) / ops, mrg = mergeOps(n) / ops;
+  document.getElementById('l-n').textContent = n.toLocaleString();
+  document.getElementById('l-s').textContent = `${ops.toExponential(0)}/s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${bub < 1 ? (bub * 1000).toFixed(1) + ' ms' : bub.toFixed(1) + ' s'}</b><span>Bubble O(n²)</span></div><div class="kpi good"><b>${mrg < 1 ? (mrg * 1000).toFixed(2) + ' ms' : mrg.toFixed(2) + ' s'}</b><span>Merge O(n log n)</span></div><div class="kpi warn"><b>${fmt.n(speedupRatio(n), 0)}×</b><span>Speedup ratio</span></div><div class="kpi"><b>${(qck * 1000).toFixed(2)} ms</b><span>Quick avg</span></div>`;
+  document.getElementById('cc-note').textContent = `At n=${n.toLocaleString()}, O(n log n) beats O(n²) by ${fmt.n(speedupRatio(n), 0)}×.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(-6, 5, 130, W - 40);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Bubble', bub, COL.terra], ['Insertion avg', ins, COL.ochre], ['Quick avg', qck, COL.teal], ['Merge', mrg, COL.sage]].forEach(([lbl, sec, col], i) => {
+    const y = 26 + i * 36, ls = Math.max(-6, Math.min(5, Math.log10(Math.max(1e-7, sec))));
+    text(g, 122, y + 15, lbl, { 'text-anchor': 'end', 'font-size': 10.5 });
+    svg('rect', { x: 130, y, width: Math.max(4, sx(ls) - 130), height: 22, rx: 3, fill: col }, g);
+    text(g, sx(ls) + 5, y + 15, `${sec < 1 ? (sec * 1000).toFixed(2) + ' ms' : sec.toFixed(1) + ' s'}`, { 'font-size': 9.8, fill: COL.ink });
+  });
+}
+[rn, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

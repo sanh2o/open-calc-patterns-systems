@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why 99% → 95% Cache Hit Rate Triples Latency</title>
+<meta name="description" content="A 4-percentage-point dip in cache hit rate (99% → 95%) sounds harmless — why does it triple your database load and average latency?">
+<meta property="og:title" content="Why 99% → 95% Cache Hit Rate Triples Latency">
+<meta property="og:description" content="A 4-percentage-point dip in cache hit rate (99% → 95%) sounds harmless — why does it triple your database load and average latency?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #587 · Wacky software, networks, queues &amp; probability traps · Meta · GLOBAL</div>
+  <h1>A 4-percentage-point dip in cache hit rate (99% → 95%) sounds harmless — why does it triple your database load and average latency?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Average latency (ms) as cache hit rate drops (1 ms hit, 100 ms miss)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Never track hit rate — track MISS RATE (1 − h)!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Latency &amp; DB miss multiplier vs hit rate</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Cache hit rate is a psychological optical illusion: your brain sees &#x27;99% vs 95%&#x27; as a 4% change, while your poor database sees a <strong>500% surge</strong> in raw traffic!</p><p>That&#x27;s the exact same law driving L1/L2/L3 CPU caches, CDNs, and DNS resolvers: every missing nine near 100% multiplies tail pain.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Put dashboards on <strong>cache miss rate</strong> (1% → 5%) instead of hit rate (99% → 95%).</li><li>Size cache eviction guards so sudden traffic shifts can&#x27;t trigger a thundering-herd DB meltdown.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ematMs, missMult } from './js/model.js';
+renderChrome({"brandMain": "EMAT=h·t₁+(1−h)·t₂", "brandSub": "Cache Cliff", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.hits.map(h => ({ h, lat: ematMs(h, 1, 100), dbx: missMult(h, 0.99) }));
+document.getElementById('thesis').innerHTML = `A 'tiny' drop from <strong>99% → 95% hit rate</strong> sends <strong>5.0× more requests</strong> straight to your slow DB — exploding average latency from <strong>1.99 ms → 5.95 ms</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.10 ms</b><span>99.9% hit</span></div><div class="kpi good"><b>1.99 ms</b><span>99.0% hit</span></div><div class="kpi warn"><b>5.95 ms</b><span>95.0% (5× DB)</span></div><div class="kpi bad"><b>20.8 ms</b><span>80.0% (20× DB)</span></div>`;
+const W = 680, H = 210, sx = scale(0, 22, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 31;
+  text(g, 108, y + 15, `${(r.h * 100).toFixed(1)}% hit`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 115, y, width: Math.max(4, sx(r.lat) - 115), height: 22, rx: 3, fill: r.lat > 10 ? COL.terra : r.lat > 3 ? COL.ochre : COL.sage }, g);
+  text(g, sx(r.lat) + 6, y + 15, `${fmt.n(r.lat, 2)} ms (${fmt.n(r.dbx, 1)}× DB)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Hit Rate</th><th class="n">Miss Rate</th><th class="n">Avg Latency</th><th class="n">DB Load vs 99%</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${(r.h * 100).toFixed(1)}%</td><td class="n">${((1 - r.h) * 100).toFixed(1)}%</td><td class="n">${fmt.n(r.lat, 2)} ms</td><td class="n">${fmt.n(r.dbx, 1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

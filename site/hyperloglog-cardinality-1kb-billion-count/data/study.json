@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 644,
+    "slug": "hyperloglog-cardinality-1kb-billion-count",
+    "title": "HyperLogLog: Count 1 Billion Users in 12 KB",
+    "question": "How does Redis count 1 BILLION unique IP addresses within 0.8% accuracy using just 12 kilobytes of RAM instead of 16 gigabytes?",
+    "parent": "Meta",
+    "section": "AS",
+    "section_name": "Wild cryptography, compression, coding & info-theory puzzles",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ps": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ]
+}

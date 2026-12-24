@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 589,
+    "slug": "shannon-hartley-wifi-snr-capacity-wall",
+    "title": "Shannon–Hartley Wi-Fi Power-vs-Bandwidth Wall",
+    "question": "Why does doubling router transmit power barely speed up Wi-Fi — while doubling channel width (20 → 40 → 80 MHz) doubles it instantly?",
+    "parent": "Meta",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "snrs_db": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ]
+}

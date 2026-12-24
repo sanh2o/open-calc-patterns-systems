@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,698,zipf-law-word-rank-frequency-1-over-r,top_ks,10
+2,698,zipf-law-word-rank-frequency-1-over-r,top_ks,50
+3,698,zipf-law-word-rank-frequency-1-over-r,top_ks,100
+4,698,zipf-law-word-rank-frequency-1-over-r,top_ks,500
+5,698,zipf-law-word-rank-frequency-1-over-r,top_ks,1000
+6,698,zipf-law-word-rank-frequency-1-over-r,top_ks,3000
+7,698,zipf-law-word-rank-frequency-1-over-r,top_ks,10000

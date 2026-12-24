@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 599,
+    "slug": "fermi-piano-tuners-chicago-error-cancel",
+    "title": "Fermi’s Piano Tuners: Why Factor Errors Cancel",
+    "question": "How could Enrico Fermi nail the number of piano tuners in Chicago within a factor of 2 using five wild guesses?",
+    "parent": "ScienceLedger",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "factors": [
+    {
+      "step": "City population",
+      "val": 2700000
+    },
+    {
+      "step": "Households (÷2.5)",
+      "val": 1080000
+    },
+    {
+      "step": "Pianos (×5%)",
+      "val": 54000
+    },
+    {
+      "step": "Tunings / yr (×1)",
+      "val": 54000
+    },
+    {
+      "step": "Tuners (÷500/yr)",
+      "val": 108
+    }
+  ]
+}

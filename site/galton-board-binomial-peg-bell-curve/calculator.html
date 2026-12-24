@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Galton Board Math: Turning Peg Bounces Into a Bell</title>
+<meta name="description" content="Dial peg rows (n) and right-bounce probability p (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #793 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV</div>
+  <h1>Dial peg rows (n) and right-bounce probability p (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Peg rows n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="4" max="20" step="2" value="12"></div>
+<div class="ctl"><label>Right-bounce p (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="20" max="80" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Exact binomial bell curve (bars) across bins 0..n</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { binomDist } from './js/model.js';
+renderChrome({"brandMain": "C(n,k)p^k(1−p)^n−k", "brandSub": "Galton Bell", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rp = document.getElementById('r-p');
+function render() {
+  const n = +rn.value, p = +rp.value / 100, d = binomDist(n, p), mx = Math.max(...d);
+  document.getElementById('l-n').textContent = `${n} rows`;
+  document.getElementById('l-p').textContent = `${rp.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(n * p, 1)}</b><span>Mean μ = np</span></div><div class="kpi"><b>${fmt.n(Math.sqrt(n * p * (1 - p)), 2)}</b><span>Std dev σ</span></div><div class="kpi warn"><b>${fmt.pct(mx, 1)}</b><span>Peak bin %</span></div><div class="kpi"><b>${Math.pow(2, n).toLocaleString()}</b><span>Total paths</span></div>`;
+  document.getElementById('cc-note').textContent = `Slide p off 50% to shift the entire bell across the board!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, n, 36, W - 36), sy = scale(0, mx * 1.15, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const bw = Math.max(6, (W - 88) / (n + 1) - 3);
+  d.forEach((v, k) => svg('rect', { x: sx(k) - bw / 2, y: sy(v), width: bw, height: Math.max(2, 148 - sy(v)), rx: 2, fill: COL.teal }, g));
+}
+[rn, rp].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

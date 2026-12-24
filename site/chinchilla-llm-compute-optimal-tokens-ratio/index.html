@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Chinchilla Scaling: The 20-Tokens-Per-Parameter Rule</title>
+<meta name="description" content="Given a fixed supercomputer budget, should you train a giant model briefly or a smaller model on 20× more text?">
+<meta property="og:title" content="Chinchilla Scaling: The 20-Tokens-Per-Parameter Rule">
+<meta property="og:description" content="Given a fixed supercomputer budget, should you train a giant model briefly or a smaller model on 20× more text?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #763 · AI, Chips, Silicon, Memory &amp; Computing Walls · Meta · GLOBAL</div>
+  <h1>Given a fixed supercomputer budget, should you train a giant model briefly or a smaller model on 20× more text?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Compute-optimal training tokens (trillions) &amp; H100-days (40% MFU) by model size</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard H100 dense BF16 peak = 989 TFLOPS; realistic distributed training MFU ≈ 40% (~395 TFLOPS sustained).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Chinchilla-optimal budgets from 1B to 405B parameters</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Before Chinchilla (2022), labs starved massive 280B–540B models on barely ~300B tokens — burning colossal compute for under-trained weights!</p><p>Modern open-weight labs intentionally OVER-train small 8B models far past Chinchilla (15T tokens!) to slash inference serving cost forever.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Fast mental training check: `H100_GPU_days ≈ 0.175 · N_B · D_T` (at 40% MFU)!</li><li>To double optimal parameter count N* under Chinchilla, compute budget C must <strong>quadruple</strong> (`C = 120·N²`).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { chinchillaTokensT, trainFlops, h100GpuDays } from './js/model.js';
+renderChrome({"brandMain": "C=6ND | D*=20N", "brandSub": "Chinchilla LLM", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.params_b.map(n => { const dt = chinchillaTokensT(n); return { n, dt, fl: trainFlops(n, dt), gd: h100GpuDays(n, dt) }; });
+document.getElementById('thesis').innerHTML = `Training a <strong>Chinchilla-optimal 70B LLM</strong> requires <strong>${rows[5].dt.toFixed(1)}T tokens</strong> (<strong>${rows[5].fl.toExponential(2)} FLOPs</strong>) — about <strong>${fmt.n(rows[5].gd / 1024, 1)} days on 1,024 H100 GPUs</strong> (40% MFU)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[2].dt * 1000, 0)}B tok</b><span>7B optimal</span></div><div class="kpi warn"><b>${rows[5].dt.toFixed(1)}T tok</b><span>70B optimal</span></div><div class="kpi bad"><b>${rows[6].dt.toFixed(1)}T tok</b><span>405B optimal</span></div><div class="kpi"><b>${fmt.n(rows[5].gd / 1024, 1)} d</b><span>70B / 1k H100</span></div>`;
+const W = 680, H = 225, sx = scale(0, 6.0, 100, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 18 + i * 29;
+  text(g, 92, y + 14, `${r.n}B`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 100, y, width: Math.max(6, sx(Math.log10(Math.max(1, r.gd))) - 100), height: 19, rx: 3, fill: r.n <= 13 ? COL.sage : r.n <= 70 ? COL.ochre : COL.terra }, g);
+  text(g, sx(Math.log10(Math.max(1, r.gd))) + 6, y + 14, `${r.gd < 1000 ? fmt.n(r.gd, 0) : fmt.n(r.gd / 1000, 1) + 'k'} H100-d`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Params</th><th class="n">Tokens D*</th><th class="n">FLOPs</th><th class="n">H100-days</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}B</td><td class="n">${r.dt < 1 ? fmt.n(r.dt * 1000, 0) + 'B' : fmt.n(r.dt, 2) + 'T'}</td><td class="n">${r.fl.toExponential(1)}</td><td class="n">${fmt.n(r.gd, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

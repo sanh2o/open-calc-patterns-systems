@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Coastline Paradox: Fractal Ruler Length</title>
+<meta name="description" content="How long is Britain&#x27;s or Norway&#x27;s coastline? Depends entirely on how short your yardstick is!">
+<meta property="og:title" content="Coastline Paradox: Fractal Ruler Length">
+<meta property="og:description" content="How long is Britain&#x27;s or Norway&#x27;s coastline? Depends entirely on how short your yardstick is!">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #493 · Mind-bending paradoxes, deep math &amp; civilizational oddities · IndiaGeoHarness · NO · GB · IN · AU · CA</div>
+  <h1>How long is Britain&#x27;s or Norway&#x27;s coastline? Depends entirely on how short your yardstick is!</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Apparent coastline index (100 km ruler = 1.0×)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">South Africa (1.02), Britain (1.25), and Norway (1.52) follow classic Richardson/Mandelbrot textbook values; India (1.15) is illustrative.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Ruler sensitivity by fractal dimension D</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Two honest encyclopedias can disagree on Spain vs Portugal&#x27;s shared border by 20% simply because one map was traced with a finer nib. Coastlines aren&#x27;t 1-dimensional curves — they&#x27;re fractured edges tucked inside bays inside coves.</p><p>That&#x27;s why &#x27;how long is the coast of India?&#x27; is technically an incomplete question unless you state the ruler scale!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never compare published coastline totals from two countries unless both used the same map resolution / yardstick.</li><li>Area (2D) converges quickly as resolution sharpens; perimeter (fractal 1 &lt; D &lt; 2) diverges.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lengthMultiplier, halvingGainPct } from './js/model.js';
+renderChrome({"brandMain": "L(G) ∝ G^(1−D)", "brandSub": "Fractal Ruler Lab", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.coasts.map(c => ({ ...c, x10: lengthMultiplier(10, c.d), x1: lengthMultiplier(1, c.d), h: halvingGainPct(c.d) })).sort((a, b) => a.d - b.d);
+document.getElementById('thesis').innerHTML = `Shrink your map ruler from <strong>100 km to 10 km</strong> and smooth South Africa barely moves (<strong>+4.7%</strong>). Great Britain swells <strong>+77.8%</strong> — and fjord-sliced Norway explodes <strong>+231%</strong> (<strong>3.31×</strong> longer)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.05×</b><span>South Africa @ 10 km</span></div><div class="kpi"><b>1.41×</b><span>India (D=1.15) @ 10 km</span></div><div class="kpi warn"><b>1.78×</b><span>Britain @ 10 km</span></div><div class="kpi bad"><b>3.31×</b><span>Norway @ 10 km</span></div>`;
+const W = 680, H = 220, sx = scale(1, 100, 56, W - 26), sy = scale(0.8, 12, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const cols = [COL.sage, COL.teal, COL.ink, COL.ochre, COL.terra];
+rows.forEach((r, idx) => {
+  const pts = []; for (let gr = 1; gr <= 100; gr += 3) pts.push(`${gr === 1 ? 'M' : 'L'}${sx(gr)},${sy(Math.min(12, lengthMultiplier(gr, r.d)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: cols[idx], 'stroke-width': 2.2 }, g);
+  text(g, sx(1) + 6, sy(Math.min(12, r.x1)) + 3, r.label.split(' (')[0], { 'font-size': 9.2, fill: cols[idx] });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Coastline</th><th class="n">Fractal D</th><th class="n">Per Halving</th><th class="n">10 km Ruler</th><th class="n">1 km Ruler</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.d.toFixed(2)}</td><td class="n">+${fmt.n(r.h, 1)}%</td><td class="n">${fmt.n(r.x10, 2)}×</td><td class="n">${fmt.n(r.x1, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

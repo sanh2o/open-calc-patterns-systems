@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>TCP Bandwidth-Delay Product Pipe Wall</title>
+<meta name="description" content="Why does a 1 Gbps fiber line from New York to Mumbai stall at 5 Mbps if TCP’s receive window is stuck at 64 KB?">
+<meta property="og:title" content="TCP Bandwidth-Delay Product Pipe Wall">
+<meta property="og:description" content="Why does a 1 Gbps fiber line from New York to Mumbai stall at 5 Mbps if TCP’s receive window is stuck at 64 KB?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #585 · Wacky software, networks, queues &amp; probability traps · Meta · GLOBAL · US · IN · EU</div>
+  <h1>Why does a 1 Gbps fiber line from New York to Mumbai stall at 5 Mbps if TCP’s receive window is stuck at 64 KB?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required TCP window size (MB) to saturate a 1 Gbps link</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Speed of light in fiber ≈ 200,000 km/s (~5 ms per 1,000 km one-way, ~10 ms RTT).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">BDP bytes in flight on a 1 Gbps link across RTTs</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Bandwidth is the diameter of a garden hose; latency is its length. Filling a transoceanic 10 Gbps hose takes 125 MB of packets physically flying inside glass fiber simultaneously!</p><p>That&#x27;s why TCP window scaling (RFC 7323) and parallel transfers exist — otherwise fast long-distance links sit almost empty waiting for ACKs.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always tune socket buffers (rmem_max / wmem_max) to ≥ 2× BDP for cross-region backups and replication.</li><li>Move chatty protocols closer — reducing RTT beats upgrading link speed every single time.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bdpMB, tcpCapMbps } from './js/model.js';
+renderChrome({"brandMain": "BDP = BW · RTT", "brandSub": "Long-Fat Pipe", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rtts_ms.map(r => ({ r, bdp: bdpMB(1000, r), cap64: tcpCapMbps(1000, 64, r) }));
+document.getElementById('thesis').innerHTML = `At <strong>100 ms RTT</strong>, a 1 Gbps fiber pipe holds <strong>12.5 MB</strong> in flight — so a default <strong>64 KB window</strong> chokes it down to <strong>${fmt.n(tcpCapMbps(1000, 64, 100), 2)} Mbps</strong> (0.5% utilization)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>5.24 Mbps</b><span>64 KB @ 100 ms</span></div><div class="kpi warn"><b>12.5 MB</b><span>1G BDP @ 100 ms</span></div><div class="kpi warn"><b>125 MB</b><span>10G BDP @ 100 ms</span></div><div class="kpi good"><b>25.0 MB</b><span>1G BDP @ 200 ms</span></div>`;
+const W = 680, H = 205, sx = scale(0, 260, 56, W - 26), sy = scale(0, 35, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.r)},${sy(r.bdp)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.r), cy: sy(r.bdp), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">RTT (ms)</th><th class="n">1 Gbps BDP (MB)</th><th class="n">64 KB Cap (Mbps)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.r} ms</td><td class="n">${fmt.n(r.bdp, 2)} MB</td><td class="n">${fmt.n(r.cap64, 2)} Mbps</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

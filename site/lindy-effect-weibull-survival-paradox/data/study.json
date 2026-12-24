@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "num": 500,
+    "slug": "lindy-effect-weibull-survival-paradox",
+    "title": "Lindy Effect: Why Old Ideas Outlive New Ones",
+    "question": "When does surviving 100 years mean you'll probably survive 100 MORE — instead of dying tomorrow?",
+    "parent": "ScienceLedger",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "CN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ages": [
+    5,
+    20,
+    50,
+    100,
+    500
+  ],
+  "alpha": 1.0,
+  "exp_lambda": 0.02,
+  "weibull_scale": 50,
+  "weibull_beta": 2.5
+}

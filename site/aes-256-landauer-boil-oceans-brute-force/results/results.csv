@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,647,aes-256-landauer-boil-oceans-brute-force,bits,64
+2,647,aes-256-landauer-boil-oceans-brute-force,bits,80
+3,647,aes-256-landauer-boil-oceans-brute-force,bits,96
+4,647,aes-256-landauer-boil-oceans-brute-force,bits,128
+5,647,aes-256-landauer-boil-oceans-brute-force,bits,192
+6,647,aes-256-landauer-boil-oceans-brute-force,bits,256

@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,0
+2,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,5
+3,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,10
+4,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,15
+5,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,20
+6,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,25
+7,589,shannon-hartley-wifi-snr-capacity-wall,snrs_db,30

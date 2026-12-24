@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Inspection Paradox: Why Your Bus Wait Doubles</title>
+<meta name="description" content="Dial mean bus spacing μ (min) and irregularity CV = σ/μ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #694 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III</div>
+  <h1>Dial mean bus spacing μ (min) and irregularity CV = σ/μ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Mean headway μ (min) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="2" max="30" step="1" value="10"></div>
+<div class="ctl"><label>Irregularity CV (σ/μ) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="1.8" step="0.05" value="0.8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Expected passenger wait vs irregularity CV</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { avgWaitMin, waitPenaltyPct } from './js/model.js';
+renderChrome({"brandMain": "E[W] = (μ+σ²/μ)/2", "brandSub": "Bus Wait Trap", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rc = document.getElementById('r-c');
+function render() {
+  const m = +rm.value, c = +rc.value, w = avgWaitMin(m, c);
+  document.getElementById('l-m').textContent = `${m} min`;
+  document.getElementById('l-c').textContent = c.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${c >= 0.9 ? 'bad' : c >= 0.4 ? 'warn' : 'good'}"><b>${fmt.n(w, 1)} min</b><span>Avg rider wait</span></div><div class="kpi good"><b>${fmt.n(m / 2, 1)} min</b><span>Ideal clockwork</span></div><div class="kpi warn"><b>+${fmt.n(waitPenaltyPct(c), 0)}%</b><span>Bunching tax</span></div><div class="kpi"><b>${fmt.n(m * c, 1)} min</b><span>Std dev σ</span></div>`;
+  document.getElementById('cc-note').textContent = `Cutting CV from 1.0 → 0.5 slashes average wait by 38% without buying a single extra bus!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0, 1.8, 48, W - 24), sy = scale(0, avgWaitMin(m, 1.8) * 1.1, 152, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 0; k <= 1.81; k += 0.1) pts.push(`${k === 0 ? 'M' : 'L'}${sx(k)},${sy(avgWaitMin(m, k))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(c), cy: sy(w), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rm, rc].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

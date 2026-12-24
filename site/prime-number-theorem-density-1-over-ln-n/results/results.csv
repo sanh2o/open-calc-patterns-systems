@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,798,prime-number-theorem-density-1-over-ln-n,xs,100
+2,798,prime-number-theorem-density-1-over-ln-n,xs,500
+3,798,prime-number-theorem-density-1-over-ln-n,xs,1000
+4,798,prime-number-theorem-density-1-over-ln-n,xs,5000
+5,798,prime-number-theorem-density-1-over-ln-n,xs,10000
+6,798,prime-number-theorem-density-1-over-ln-n,xs,50000
+7,798,prime-number-theorem-density-1-over-ln-n,xs,100000

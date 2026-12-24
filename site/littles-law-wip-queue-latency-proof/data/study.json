@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 582,
+    "slug": "littles-law-wip-queue-latency-proof",
+    "title": "Little’s Law: Cut WIP, Slash Lead Time",
+    "question": "If your team keeps finishing the same 10 tickets a day, why does halving 'in-progress' work instantaneously halve delivery time?",
+    "parent": "OperationsStudio",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lambda_day": 10,
+  "wips": [
+    10,
+    20,
+    30,
+    50,
+    80,
+    120
+  ]
+}

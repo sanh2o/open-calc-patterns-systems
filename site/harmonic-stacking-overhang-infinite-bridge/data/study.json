@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 795,
+    "slug": "harmonic-stacking-overhang-infinite-bridge",
+    "title": "Book-Stacking Paradox: An Infinite Unbalanced Bridge",
+    "question": "With ZERO glue, how far past the edge of a table can you stack identical books — can the top book float completely clear of the table?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ns": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    31,
+    100,
+    1000
+  ]
+}

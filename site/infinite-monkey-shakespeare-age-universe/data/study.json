@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 497,
+    "slug": "infinite-monkey-shakespeare-age-universe",
+    "title": "Infinite Monkeys vs Age of the Universe",
+    "question": "If every atom in the observable universe became a monkey hammering 10¹⁵ keys/s, could they type Hamlet before heat death?",
+    "parent": "BharataBhashaAtlas",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "alphabet": 27,
+  "t_univ_s": 4.355e+17,
+  "targets": [
+    {
+      "label": "'hi' (2 chars)",
+      "len": 2
+    },
+    {
+      "label": "'hamlet' (6 chars)",
+      "len": 6
+    },
+    {
+      "label": "'to be or not' (12)",
+      "len": 12
+    },
+    {
+      "label": "'to be or not to be' (18)",
+      "len": 18
+    },
+    {
+      "label": "1 tweet (140 chars)",
+      "len": 140
+    },
+    {
+      "label": "Short scene (1,000 chars)",
+      "len": 1000
+    }
+  ]
+}

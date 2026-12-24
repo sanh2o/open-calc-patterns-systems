@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Shannon Entropy: English vs Indic &amp; UTF-8 Tax</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #484</div>
+  <h1>How Shannon Entropy: English vs Indic &amp; UTF-8 Tax is computed</h1>
+  <p class="thesis">Shannon uniform bound H_max = log₂(M), illustrative unigram entropy H₁, and exact UTF-8 byte-width (8 × bytes/codepoint).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">H_max = log₂(M)   (uniform M-symbol alphabet)<br>UTF-8 Tax = (8 · b_UTF8) / H₁</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Shannon, C. E. (1951), Prediction and Entropy of Printed English:</strong> Classic unigram (~4.0–4.1 bits) and contextual (~1.3 bits) entropy estimates.</li><li><strong>RFC 3629 (2003), UTF-8 Transformation Format:</strong> Defines 1-byte ASCII (U+0000–007F) and 3-byte BMP (U+0800–FFFF) widths.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Unigram entropy presets are illustrative approximations; Devanagari/Japanese syllable density alters bits-per-word comparisons.</li><li>Comparing per codepoint omits combining marks (matras) and multi-codepoint grapheme clusters.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "H = −Σ p log₂p", "brandSub": "Script Encoding Tax", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

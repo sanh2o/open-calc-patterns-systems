@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · QR Code Reed-Solomon Damage Survival</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #485</div>
+  <h1>How QR Code Reed-Solomon Damage Survival is computed</h1>
+  <p class="thesis">Reed-Solomon unknown-error threshold t = floor((n − k)/2) and known-erasure threshold e = n − k, mapped to ISO 18004 L/M/Q/H tiers.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">t_errors = ⌊(n − k) / 2⌋   (unknown locations)<br>e_erasures = n − k          (known masked locations)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>ISO/IEC 18004 (2015), QR Code bar code symbology specification:</strong> Defines error correction levels L (~7%), M (~15%), Q (~25%), and H (~30%).</li><li><strong>Reed, I. S. &amp; Solomon, G. (1960), Polynomial Codes over Certain Finite Fields:</strong> Foundational algebraic error-correction theorem.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Damaging the 3 corner finder patterns breaks scanner alignment before Reed-Solomon decoding even begins.</li><li>Block count n = 100 is an illustrative normalized benchmark; real QR versions interleave multiple RS blocks.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "t = ⌊(n−k)/2⌋", "brandSub": "Error-Correction Cliff", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Shannon–Hartley Wi-Fi Power-vs-Bandwidth Wall</title>
+<meta name="description" content="Why does doubling router transmit power barely speed up Wi-Fi — while doubling channel width (20 → 40 → 80 MHz) doubles it instantly?">
+<meta property="og:title" content="Shannon–Hartley Wi-Fi Power-vs-Bandwidth Wall">
+<meta property="og:description" content="Why does doubling router transmit power barely speed up Wi-Fi — while doubling channel width (20 → 40 → 80 MHz) doubles it instantly?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #589 · Wacky software, networks, queues &amp; probability traps · Meta · GLOBAL</div>
+  <h1>Why does doubling router transmit power barely speed up Wi-Fi — while doubling channel width (20 → 40 → 80 MHz) doubles it instantly?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Channel capacity (Mbps) across SNR (dB) for 20 / 40 / 80 MHz</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Theoretical ceiling ignoring protocol framing, MIMO streams, and interference.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Shannon capacity (Mbps) at 20 MHz channel width</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time someone cranks up Wi-Fi power trying to brute-force faster speeds, Shannon’s logarithm eats almost all of it — doubling power buys only ~1 bit/s/Hz!</p><p>That&#x27;s why modern Wi-Fi 6E/7 went hunting for wide 160/320 MHz highways in 6 GHz spectrum instead of blasting megawatts.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>When range is fine, widening channel bandwidth (if clean) beats boosting tx power every time.</li><li>Adding +10 dB of signal (10× power!) only buys ~3.3 extra bits/s/Hz.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { shannonMbps } from './js/model.js';
+renderChrome({"brandMain": "C = B·log₂(1+S/N)", "brandSub": "Shannon Limit", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.snrs_db.map(s => ({ s, c20: shannonMbps(20, s), c40: shannonMbps(40, s), c80: shannonMbps(80, s) }));
+document.getElementById('thesis').innerHTML = `At <strong>20 MHz / 20 dB SNR</strong> (<strong>133.2 Mbps</strong> ceiling), doubling power (+3 dB) gains just <strong>+20 Mbps</strong> — while doubling bandwidth to <strong>40 MHz</strong> rockets straight to <strong>266.3 Mbps</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>20.0 Mbps</b><span>20 MHz @ 0 dB</span></div><div class="kpi warn"><b>69.2 Mbps</b><span>20 MHz @ 10 dB</span></div><div class="kpi good"><b>133.2 Mbps</b><span>20 MHz @ 20 dB</span></div><div class="kpi good"><b>532.7 Mbps</b><span>80 MHz @ 20 dB</span></div>`;
+const W = 680, H = 205, sx = scale(-1, 31, 56, W - 26), sy = scale(0, 820, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.s)},${sy(r.c80)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.s)},${sy(r.c40)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.3 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.s)},${sy(r.c20)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.2 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">SNR (dB)</th><th class="n">20 MHz</th><th class="n">40 MHz</th><th class="n">80 MHz</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.s} dB</td><td class="n">${fmt.n(r.c20, 1)} Mbps</td><td class="n">${fmt.n(r.c40, 1)} Mbps</td><td class="n">${fmt.n(r.c80, 1)} Mbps</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

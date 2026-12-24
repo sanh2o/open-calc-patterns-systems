@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 486,
+    "slug": "sorting-algorithm-operations-nlogn-cliff",
+    "title": "Sorting Algorithm Cliff: O(n²) vs O(n log n)",
+    "question": "How fast does 'good enough for 100 items' bubble sort turn into an 8-minute freeze at 1 million?",
+    "parent": "Meta",
+    "section": "AC",
+    "section_name": "Wacky computing, cryptography, AI & information theory",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ops_per_sec": 1000000000.0,
+  "sizes": [
+    100,
+    1000,
+    10000,
+    100000,
+    1000000
+  ]
+}

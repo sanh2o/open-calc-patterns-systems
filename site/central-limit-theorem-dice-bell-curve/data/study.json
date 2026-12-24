@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 597,
+    "slug": "central-limit-theorem-dice-bell-curve",
+    "title": "Central Limit Theorem: Flat Dice → Bell Curve",
+    "question": "How can adding just 3 completely FLAT dice together magically conjure nature’s iconic Gaussian bell curve out of thin air?",
+    "parent": "KnowledgeAtlas",
+    "section": "AN",
+    "section_name": "Wild statistics, combinatorics & mind-bending paradoxes II",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}

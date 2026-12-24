@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,1
+2,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,3
+3,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,7
+4,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,13
+5,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,30
+6,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,70
+7,763,chinchilla-llm-compute-optimal-tokens-ratio,params_b,405

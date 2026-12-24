@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,646,pigeonhole-lossless-compression-impossible,bits_saved,1
+2,646,pigeonhole-lossless-compression-impossible,bits_saved,2
+3,646,pigeonhole-lossless-compression-impossible,bits_saved,4
+4,646,pigeonhole-lossless-compression-impossible,bits_saved,8
+5,646,pigeonhole-lossless-compression-impossible,bits_saved,16
+6,646,pigeonhole-lossless-compression-impossible,bits_saved,32

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 792,
+    "slug": "logistic-map-feigenbaum-chaos-bifurcation",
+    "title": "Logistic Map Chaos: One Tiny Equation Breaks Predictability",
+    "question": "How can a single one-line formula with ZERO randomness swing from calm stability to wild unpredictable chaos?",
+    "parent": "KnowledgeAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rs": [
+    2.5,
+    2.8,
+    3.2,
+    3.5,
+    3.57,
+    3.7,
+    3.83,
+    3.9,
+    4.0
+  ]
+}

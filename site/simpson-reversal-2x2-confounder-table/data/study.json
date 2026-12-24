@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "num": 797,
+    "slug": "simpson-reversal-2x2-confounder-table",
+    "title": "Simpson’s Paradox: Better in BOTH Groups, Worse Overall",
+    "question": "How can Treatment A beat Treatment B on SMALL kidney stones AND on LARGE kidney stones — yet lose in the hospital’s pooled total?",
+    "parent": "PlaceboAtlas",
+    "section": "BH",
+    "section_name": "Deep Math, Number Weirdness, Chaos & Paradoxes IV",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "strata": [
+    {
+      "name": "Small stones",
+      "a_ok": 81,
+      "a_n": 87,
+      "b_ok": 234,
+      "b_n": 270
+    },
+    {
+      "name": "Large stones",
+      "a_ok": 192,
+      "a_n": 263,
+      "b_ok": 55,
+      "b_n": 80
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>LLM Context Length Tax: KV-Cache VRAM Explosion</title>
+<meta name="description" content="A 70B model already fills 140 GB of GPU VRAM — how much extra memory does cranking context length to 128K or 1M tokens eat?">
+<meta property="og:title" content="LLM Context Length Tax: KV-Cache VRAM Explosion">
+<meta property="og:description" content="A 70B model already fills 140 GB of GPU VRAM — how much extra memory does cranking context length to 128K or 1M tokens eat?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #764 · AI, Chips, Silicon, Memory &amp; Computing Walls · Meta · GLOBAL</div>
+  <h1>A 70B model already fills 140 GB of GPU VRAM — how much extra memory does cranking context length to 128K or 1M tokens eat?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>KV-cache VRAM (GB, FP16, batch=1) for 70B-class model: MHA vs GQA (8× smaller)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative Llama-3-70B shape: 80 layers, d_head = 128, FP16 (2 bytes); GQA uses 8 KV heads vs 64 query heads.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Context window length → single-user KV cache (GB, FP16)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every single extra token in a long chat stays cached in blazing-fast HBM3 VRAM until the conversation ends — that&#x27;s why 1M-token prompts cost fortunes even when weights don&#x27;t grow!</p><p>Grouped-Query Attention (GQA) and KV quantization (FP8/INT4) were invented explicitly to rescue GPUs from choking on KV cache.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Serving multi-user LLMs? Check `KV_GB × batch_size` BEFORE buying GPUs — KV cache often dwarfs model weights at long contexts!</li><li>Switching KV cache from FP16 → FP8 halves long-context VRAM immediately with tiny quality loss.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kvCacheGB } from './js/model.js';
+renderChrome({"brandMain": "KV = 2·L·H_kv·d·S·B", "brandSub": "KV Cache VRAM", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ctxs_k.map(k => ({ k, gqa: kvCacheGB(k * 1024, 80, 8), mha: kvCacheGB(k * 1024, 80, 64) }));
+document.getElementById('thesis').innerHTML = `At <strong>128K context</strong>, a single 70B user eats <strong>${fmt.n(rows[5].mha, 0)} GB</strong> under classic MHA vs <strong>${fmt.n(rows[5].gqa, 1)} GB</strong> with 8-head GQA — push to <strong>256K</strong> and even GQA bursts a single <strong>80 GB H100</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].gqa, 1)} GB</b><span>4K (GQA)</span></div><div class="kpi warn"><b>${fmt.n(rows[5].gqa, 1)} GB</b><span>128K (GQA)</span></div><div class="kpi bad"><b>${fmt.n(rows[5].mha, 0)} GB</b><span>128K (MHA!)</span></div><div class="kpi bad"><b>${fmt.n(rows[6].gqa, 1)} GB</b><span>256K (GQA)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 270, 56, W - 26), sy = scale(0, 720, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(80), x2: W - 26, y2: sy(80), stroke: COL.muted, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.k)},${sy(r.mha)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.k)},${sy(r.gqa)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Context</th><th class="n">GQA (8 KV)</th><th class="n">MHA (64 KV)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.k}K</td><td class="n">${fmt.n(r.gqa, 1)} GB</td><td class="n">${fmt.n(r.mha, 1)} GB</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

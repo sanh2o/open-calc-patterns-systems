@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Coupon Collector: Why the Last Card Hurts</title>
+<meta name="description" content="If there are 100 equally likely collectible cards, why do you have to buy 519 packs just to finish the set?">
+<meta property="og:title" content="Coupon Collector: Why the Last Card Hurts">
+<meta property="og:description" content="If there are 100 equally likely collectible cards, why do you have to buy 519 packs just to finish the set?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #498 · Mind-bending paradoxes, deep math &amp; civilizational oddities · KnowledgeAtlas · GLOBAL · JP · US · IN</div>
+  <h1>If there are 100 equally likely collectible cards, why do you have to buy 519 packs just to finish the set?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cumulative expected draws to collect k of n=100 cards</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes every card is equally likely (rare/SSR tiers multiply the tail penalty dramatically further!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected pulls and final-10% share across set sizes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Your first card costs 1 draw. Your 100th card costs 100 draws on average. That single cruel reversal powers cereal-box promos, sticker albums, and gacha games worldwide.</p><p>More than half the money spent chasing a 100-card set goes purely toward duplicates while hunting the last 10 missing slots.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Trading duplicates or buying singles saves ~40–50% vs blindly ripping random packs to 100% completion.</li><li>Stopping at 90% completion costs barely HALF the draws of finishing 100%!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { harmonic, expectedDrawsToReach, expectedFullSet } from './js/model.js';
+renderChrome({"brandMain": "E[T] = n · Hₙ", "brandSub": "Duplicate Fatigue Curve", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.sets.map(n => { const tot = expectedFullSet(n), to90 = expectedDrawsToReach(Math.floor(n * 0.9), n); return { n, tot, mult: harmonic(n), last10: (tot - to90) / tot }; });
+document.getElementById('thesis').innerHTML = `Collecting <strong>100 equally likely cards</strong> averages <strong>${fmt.n(rows[3].tot, 0)} random pulls</strong> (<strong>${fmt.n(rows[3].mult, 2)}×</strong> duplicates!). The final 10 missing cards alone burn <strong>${fmt.pct(rows[3].last10, 0)}</strong> of the whole hunt!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>29 pulls</b><span>10-card set</span></div><div class="kpi warn"><b>519 pulls</b><span>100-card set</span></div><div class="kpi bad"><b>845 pulls</b><span>151-card set</span></div><div class="kpi bad"><b>${fmt.pct(rows[3].last10, 0)}</b><span>Final-10% cost share</span></div>`;
+const W = 680, H = 220, sx = scale(0, 100, 56, W - 26), sy = scale(0, 550, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let k = 0; k <= 100; k += 2) pts.push(`${k === 0 ? 'M' : 'L'}${sx(k)},${sy(expectedDrawsToReach(k, 100))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('line', { x1: sx(90), x2: sx(90), y1: 22, y2: 184, stroke: COL.ochre, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, sx(90) - 5, 36, '90% done (~226 pulls)', { 'text-anchor': 'end', fill: COL.ochre, 'font-size': 9.8 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Set Size n</th><th class="n">Expected Pulls</th><th class="n">Multiplier Hₙ</th><th class="n">Last-10% Share</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.n} items</td><td class="n">${fmt.n(r.tot, 1)}</td><td class="n">${fmt.n(r.mult, 2)}×</td><td class="n">${fmt.pct(r.last10, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

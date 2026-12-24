@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 768,
+    "slug": "sha256-mining-difficulty-hashrate-energy-j",
+    "title": "Proof-of-Work Power: From J/TH Chips to TWh Grids",
+    "question": "How fast did ASIC chip efficiency improve — and how many terawatt-hours does a 700 EH/s SHA-256 network burn today?",
+    "parent": "GridAtlas",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rigs": [
+    {
+      "name": "2014 S5",
+      "jth": 510
+    },
+    {
+      "name": "2016 S9",
+      "jth": 98
+    },
+    {
+      "name": "2020 S19",
+      "jth": 34.5
+    },
+    {
+      "name": "2022 S19 XP",
+      "jth": 21.5
+    },
+    {
+      "name": "2024 S21 Pro",
+      "jth": 15.0
+    }
+  ]
+}

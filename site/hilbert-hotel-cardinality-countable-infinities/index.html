@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hilbert’s Grand Hotel: Room Keys for Endless Rooms</title>
+<meta name="description" content="A hotel with infinitely many rooms is 100% FULL — how do you hand unique room keys to infinitely many buses packed with infinitely many guests?">
+<meta property="og:title" content="Hilbert’s Grand Hotel: Room Keys for Endless Rooms">
+<meta property="og:description" content="A hotel with infinitely many rooms is 100% FULL — how do you hand unique room keys to infinitely many buses packed with infinitely many guests?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #799 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV · KnowledgeAtlas · GLOBAL</div>
+  <h1>A hotel with infinitely many rooms is 100% FULL — how do you hand unique room keys to infinitely many buses packed with infinitely many guests?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Sample Cantor pairing room assignments across Bus b = 0..4, Seat s = 0..4</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Every single (b, s) pair maps to a UNIQUE natural-number room index with zero collisions (ℵ₀ × ℵ₀ = ℵ₀).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">First 6 diagonal room assignments under Cantor pairing</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every guest gets a brand-new room key instantly without ever leaving anyone in the lobby — yet try accommodating REAL numbers (0.14159…) and Cantor’s diagonalization breaks Hilbert’s Hotel permanently!</p><p>Notice the stunning symmetry: `f(0, 0) = 0`, `f(1, 0) = 1`, `f(0, 1) = 2`, filling diagonals layer by layer forever!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Cantor pairing hashes any pair of non-negative integers `(x, y)` reversibly into a single integer key with ZERO collisions!</li><li>Same math lets databases serialize 2D grid coordinates cleanly into 1D B-tree indexes.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cantorPair } from './js/model.js';
+renderChrome({"brandMain": "(b+s)(b+s+1)/2+s", "brandSub": "Hilbert Hotel", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.pairs.map(p => ({ ...p, r: cantorPair(p.b, p.s) }));
+document.getElementById('thesis').innerHTML = `Under <strong>Cantor’s pairing bijection</strong>, every single passenger across ∞ buses gets a unique key: <strong>Bus 5, Seat 7 → Room #${rows[4].r}</strong> and <strong>Bus 10, Seat 15 → Room #${rows[5].r}!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>Room 0</b><span>(0, 0)</span></div><div class="kpi good"><b>Room 12</b><span>(2, 2)</span></div><div class="kpi warn"><b>Room ${rows[4].r}</b><span>Bus 5, Seat 7</span></div><div class="kpi"><b>ℵ₀ × ℵ₀ = ℵ₀</b><span>Cardinality</span></div>`;
+const W = 680, H = 205, sx = scale(0, 4, 150, W - 150), sy = scale(0, 4, 170, 26);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+for (let b = 0; b <= 4; b++) for (let s = 0; s <= 4; s++) {
+  svg('rect', { x: sx(b) - 22, y: sy(s) - 14, width: 44, height: 28, rx: 4, fill: (b + s) % 2 === 0 ? COL.teal : COL.sage }, g);
+  text(g, sx(b), sy(s) + 4, `#${cantorPair(b, s)}`, { 'text-anchor': 'middle', 'font-size': 10.5, fill: '#F2EFE8' });
+}
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Bus b</th><th class="n">Seat s</th><th class="n">Unique Room #</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.b}</td><td class="n">${r.s}</td><td class="n">#${r.r}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

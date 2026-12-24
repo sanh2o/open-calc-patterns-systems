@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 766,
+    "slug": "wafer-yield-murphy-defect-die-size-cliff",
+    "title": "Why Huge AI Chips Cost Fortunes: Murphy Yield",
+    "question": "A monolithic 800 mm² AI GPU is only 4× larger than a 200 mm² chiplet — why does it cost ~8–10× more per good silicon chip?",
+    "parent": "ManufacturingAtlas",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "areas_mm2": [
+    50,
+    100,
+    200,
+    400,
+    600,
+    800
+  ]
+}

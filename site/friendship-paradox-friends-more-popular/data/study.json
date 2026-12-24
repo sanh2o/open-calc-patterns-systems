@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 692,
+    "slug": "friendship-paradox-friends-more-popular",
+    "title": "Friendship Paradox: Why Your Friends Beat You",
+    "question": "How is it mathematically GUARANTEED that, on average, your friends have more friends than you do?",
+    "parent": "PowerLawAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sigmas": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+  ]
+}

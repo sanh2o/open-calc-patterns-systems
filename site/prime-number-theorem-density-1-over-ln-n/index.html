@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Prime Number Theorem: Primes Thin Out as 1 / ln(n)</title>
+<meta name="description" content="Primes pop up wildly unpredictably — how accurately can Gauss’s 1793 one-line formula predict how many live below 100,000?">
+<meta property="og:title" content="Prime Number Theorem: Primes Thin Out as 1 / ln(n)">
+<meta property="og:description" content="Primes pop up wildly unpredictably — how accurately can Gauss’s 1793 one-line formula predict how many live below 100,000?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #798 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV · KnowledgeAtlas · GLOBAL</div>
+  <h1>Primes pop up wildly unpredictably — how accurately can Gauss’s 1793 one-line formula predict how many live below 100,000?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative error (%) of x/ln(x) vs x/(ln(x)−1) compared to exact sieve count π(x)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact prime counts computed deterministically inside the browser via Sieve of Eratosthenes.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact π(x) vs Gauss x/ln(x) &amp; Legendre x/(ln(x)−1)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Teenage Carl Friedrich Gauss spotted the prime density ~1 / ln(x) in 1793 just staring at log tables — a full 103 years before Hadamard &amp; de la Vallée Poussin proved it!</p><p>Primes never run out, yet the average gap between them grows gently by exact +2.30 per 10× jump in size (`ln(10) ≈ 2.303`).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Finding a random 200-digit prime for RSA cryptography? Test roughly `ln(10²⁰⁰) ≈ 460` odd/random candidates (~230 odd checks!).</li><li>Legendre’s `x / (ln(x) − 1)` outperforms plain `x / ln(x)` dramatically at practical ranges.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sieveCount, gaussPi, legendrePi } from './js/model.js';
+renderChrome({"brandMain": "π(x) ~ x / ln(x)", "brandSub": "Prime Density", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.xs.map(x => { const ex = sieveCount(x), g0 = gaussPi(x), l0 = legendrePi(x); return { x, ex, g0, l0, eg: ((g0 - ex) / ex) * 100, el: ((l0 - ex) / ex) * 100 }; });
+document.getElementById('thesis').innerHTML = `Up to <strong>100,000</strong>, exact sieve finds <strong>9,592 primes</strong> — Gauss <strong>x/ln(x)</strong> gets <strong>${fmt.n(rows[6].g0, 0)} (${fmt.n(rows[6].eg, 1)}%)</strong> while Legendre <strong>x/(ln(x)−1)</strong> nails <strong>${fmt.n(rows[6].l0, 0)} (${fmt.n(rows[6].el, 2)}%!)</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>168</b><span>π(1,000) exact</span></div><div class="kpi good"><b>1,229</b><span>π(10,000) exact</span></div><div class="kpi good"><b>9,592</b><span>π(100,000) exact</span></div><div class="kpi warn"><b>${fmt.n(rows[6].el, 2)}%</b><span>Legendre error</span></div>`;
+const W = 680, H = 205, sx = scale(1.9, 5.1, 56, W - 26), sy = scale(-16, 4, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(0), x2: W - 26, y2: sy(0), stroke: COL.muted, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(Math.log10(r.x))},${sy(r.eg)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(Math.log10(r.x))},${sy(r.el)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">x</th><th class="n">Exact π(x)</th><th class="n">x/ln(x)</th><th class="n">x/(ln−1)</th><th class="n">Leg Err</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.x.toLocaleString()}</td><td class="n">${r.ex.toLocaleString()}</td><td class="n">${fmt.n(r.g0, 0)}</td><td class="n">${fmt.n(r.l0, 0)}</td><td class="n">${fmt.n(r.el, 2)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

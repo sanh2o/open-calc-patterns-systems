@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 587,
+    "slug": "cache-hit-rate-99-vs-95-latency-cliff",
+    "title": "Why 99% → 95% Cache Hit Rate Triples Latency",
+    "question": "A 4-percentage-point dip in cache hit rate (99% → 95%) sounds harmless — why does it triple your database load and average latency?",
+    "parent": "Meta",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "hits": [
+    0.999,
+    0.99,
+    0.97,
+    0.95,
+    0.9,
+    0.8
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Landauer Limit: Minimum Energy to Erase a Bit</title>
+<meta name="description" content="How close are modern chips to the hard thermodynamic floor for erasing a single bit?">
+<meta property="og:title" content="Landauer Limit: Minimum Energy to Erase a Bit">
+<meta property="og:description" content="How close are modern chips to the hard thermodynamic floor for erasing a single bit?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #483 · Wacky computing, cryptography, AI &amp; information theory · ManufacturingEnergy · GLOBAL</div>
+  <h1>How close are modern chips to the hard thermodynamic floor for erasing a single bit?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ energy per bit-operation (Joules): Landauer vs real hardware</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard physical constants k_B = 1.380649×10⁻²³ J/K; CMOS switching energies are representative textbook orders of magnitude.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Landauer floor &amp; real hardware headroom</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Information is physical! Resetting a 1 or 0 to a known 0 compresses two states into one, cutting entropy by k_B·ln(2) — the universe demands that entropy leave as heat.</p><p>Yet modern AI datacenters aren&#x27;t nowhere near Landauer&#x27;s wall; they&#x27;re paying a ~10⁵×–10⁶× engineering tax moving electrons through resistive copper wires and leaky gates.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Don&#x27;t blame thermodynamics for hot laptops yet — memory movement, voltage overhead, and leak current dominate by 5+ orders of magnitude.</li><li>Cryogenic reversible computing only buys meaningful margin if interconnect dissipation drops first.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { landauerJ, overheadRatio, eraseBytesJ } from './js/model.js';
+renderChrome({"brandMain": "k_B T ln 2", "brandSub": "Thermodynamic Floor Audit", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const l300 = landauerJ(300), cmosOv = overheadRatio(1e-15, 300);
+document.getElementById('thesis').innerHTML = `At room temperature (300 K), physics demands just <strong>${l300.toExponential(2)} J</strong> to erase one bit — <strong>${fmt.n(eraseBytesJ(1e9, 300) * 1e12, 1)} picojoules</strong> per gigabyte. Today's 1 fJ CMOS gate burns <strong>${fmt.n(cmosOv / 1000, 0)},000×</strong> more!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${l300.toExponential(2)} J</b><span>Landauer @ 300 K</span></div><div class="kpi"><b>${fmt.n(eraseBytesJ(1e9, 300) * 1e12, 1)} pJ</b><span>1 GB wipe floor</span></div><div class="kpi warn"><b>~${fmt.n(cmosOv / 1e5, 1)}×10⁵×</b><span>1 fJ CMOS overhead</span></div><div class="kpi bad"><b>~3.5×10⁷×</b><span>DRAM + bus overhead</span></div>`;
+const W = 680, H = 225, sx = scale(-24, -12, 225, W - 30);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.benchmarks.forEach((b, i) => {
+  const y = 26 + i * 31, lj = Math.log10(b.joules);
+  text(g, 218, y + 13, b.label, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 225, y, width: Math.max(4, sx(lj) - 225), height: 18, rx: 3, fill: b.kind === 'floor' ? COL.sage : COL.terra }, g);
+  text(g, sx(lj) + 5, y + 13, `${b.joules.toExponential(1)} J`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Benchmark</th><th class="n">Temp (K)</th><th class="n">Energy / bit (J)</th><th class="n">× vs 300 K Floor</th></tr></thead><tbody>` + data.benchmarks.map(b => `<tr><td>${b.label}</td><td class="n">${b.temp_k}</td><td class="n">${b.joules.toExponential(2)}</td><td class="n">${(b.joules / l300).toExponential(1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

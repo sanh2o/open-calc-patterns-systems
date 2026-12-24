@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,1
+2,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,2
+3,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,3
+4,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,4
+5,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,5
+6,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,6
+7,586,quorum-raft-3-vs-5-nodes-split-brain,sizes,7

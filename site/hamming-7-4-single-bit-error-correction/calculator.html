@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Hamming Codes: Pinpoint Any Flipped Bit</title>
+<meta name="description" content="Slide parity bit count (r = 3..12)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #642 · Wild cryptography, compression, coding &amp; info-theory puzzles</div>
+  <h1>Slide parity bit count (r = 3..12)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Parity bits (r) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="3" max="12" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Data efficiency (%) climbing toward 100%</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hamming } from './js/model.js';
+renderChrome({"brandMain": "n = 2ʳ − 1, k = n − r", "brandSub": "Hamming ECC", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r');
+function render() {
+  const r = +rr.value, h = hamming(r);
+  document.getElementById('l-r').textContent = `r = ${r} bits`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>(${h.n}, ${h.k})</b><span>Hamming code</span></div><div class="kpi warn"><b>${fmt.n(h.ohPct, 2)}%</b><span>Overhead</span></div><div class="kpi good"><b>${fmt.n(h.effPct, 2)}%</b><span>Efficiency</span></div><div class="kpi"><b>1 bit</b><span>Fixed/block</span></div>`;
+  document.getElementById('cc-note').textContent = `Just ${r} parity bits uniquely address all ${h.n} positions via binary syndrome!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(3, 12, 48, W - 24), sy = scale(50, 102, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 3; k <= 12; k++) pts.push(`${k === 3 ? 'M' : 'L'}${sx(k)},${sy(hamming(k).effPct)}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(r), cy: sy(h.effPct), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

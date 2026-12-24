@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>GPS Relativity Drift: 11.5 km Per Day Clock</title>
+<meta name="description" content="If engineers had ignored Einstein, how many kilometers off would Google Maps drift every single day?">
+<meta property="og:title" content="GPS Relativity Drift: 11.5 km Per Day Clock">
+<meta property="og:description" content="If engineers had ignored Einstein, how many kilometers off would Google Maps drift every single day?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #488 · Wacky computing, cryptography, AI &amp; information theory · SamratYantraAudit · GLOBAL · US · EU · IN</div>
+  <h1>If engineers had ignored Einstein, how many kilometers off would Google Maps drift every single day?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relativistic clock offset (µs/day) vs orbital altitude</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero-crossover happens near 3,160 km altitude where SR slowing and GR speeding cancel exactly!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">SR, GR, and daily range drift across satellite orbits</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every turn-by-turn instruction in your pocket is a live daily verification of Einstein. At 400 km (ISS), speed wins and clocks run slow; up at 20,200 km (GPS), weaker gravity wins and atomic clocks race ahead.</p><p>Engineers actually detuned GPS rubidium/cesium oscillators from 10.23 MHz down to 10.22999999543 MHz on the ground so they tick right on time in orbit!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Rule of thumb: 1 nanosecond of clock error = 30 cm of radio light-travel error; 38.5 µs = 11.5 km!</li><li>That&#x27;s why GNSS sync locks time to ~10 ns for sub-3-meter consumer accuracy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { relOffsetsUsPerDay } from './js/model.js';
+renderChrome({"brandMain": "+38.5 µs/d", "brandSub": "Einstein Error Clock", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.orbits.map(o => ({ ...o, ...relOffsetsUsPerDay(o.alt_km) })).sort((a, b) => a.alt_km - b.alt_km);
+const gps = rows.find(r => r.label.startsWith('GPS'));
+document.getElementById('thesis').innerHTML = `At GPS altitude (20,200 km), speed slows clocks by <strong>${fmt.n(gps.srUs, 1)} µs/d</strong> while weaker gravity speeds them up by <strong>+${fmt.n(gps.grUs, 1)} µs/d</strong> — net <strong>+${fmt.n(gps.netUs, 1)} µs/d</strong>, drifting maps by <strong>${fmt.n(gps.driftKm, 1)} km every day</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${fmt.n(gps.srUs, 1)} µs/d</b><span>Special Relativity</span></div><div class="kpi warn"><b>+${fmt.n(gps.grUs, 1)} µs/d</b><span>General Relativity</span></div><div class="kpi bad"><b>+${fmt.n(gps.netUs, 1)} µs/d</b><span>Net GPS clock bias</span></div><div class="kpi bad"><b>${fmt.n(gps.driftKm, 1)} km/d</b><span>Uncorrected map drift</span></div>`;
+const W = 680, H = 220, sx = scale(0, 38000, 56, W - 26), sy = scale(-30, 50, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(0), y2: sy(0), stroke: COL.ink, 'stroke-dasharray': '3,3', 'stroke-width': 1 }, g);
+const pts = []; for (let a = 400; a <= 38000; a += 500) pts.push(`${a === 400 ? 'M' : 'L'}${sx(a)},${sy(relOffsetsUsPerDay(a).netUs)}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+svg('circle', { cx: sx(20200), cy: sy(gps.netUs), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+text(g, sx(20200), sy(gps.netUs) - 10, 'GPS', { 'text-anchor': 'middle', 'font-size': 10, fill: COL.terra });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Orbit</th><th class="n">Alt (km)</th><th class="n">SR (µs/d)</th><th class="n">GR (µs/d)</th><th class="n">Net (µs/d)</th><th class="n">Drift (km/d)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.alt_km.toLocaleString()}</td><td class="n">${fmt.n(r.srUs, 1)}</td><td class="n">+${fmt.n(r.grUs, 1)}</td><td class="n">${r.netUs >= 0 ? '+' : ''}${fmt.n(r.netUs, 1)}</td><td class="n">${fmt.n(r.driftKm, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

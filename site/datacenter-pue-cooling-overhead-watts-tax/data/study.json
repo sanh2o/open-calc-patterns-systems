@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 767,
+    "slug": "datacenter-pue-cooling-overhead-watts-tax",
+    "title": "Data Center PUE Tax: Paying Double to Chill GPUs",
+    "question": "When a cloud hall burns 100 MW of servers, how much extra power disappears purely into chillers, fans, and UPS losses?",
+    "parent": "GridAtlas",
+    "section": "BE",
+    "section_name": "AI, Chips, Silicon, Memory & Computing Walls",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pues": [
+    1.08,
+    1.2,
+    1.4,
+    1.58,
+    1.8,
+    2.0
+  ]
+}

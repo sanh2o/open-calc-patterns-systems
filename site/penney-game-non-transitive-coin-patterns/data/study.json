@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 700,
+    "slug": "penney-game-non-transitive-coin-patterns",
+    "title": "Penney’s Game: Non-Transitive Coin-Pattern Loop",
+    "question": "If I pick ANY 3-flip coin pattern (like HHH), can you ALWAYS pick a counter-pattern that beats mine 2-to-1 or even 7-to-1?",
+    "parent": "KnowledgeAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "matchups": [
+    {
+      "p1": "HHH",
+      "p2": "THH"
+    },
+    {
+      "p1": "HHT",
+      "p2": "THH"
+    },
+    {
+      "p1": "HTH",
+      "p2": "HHT"
+    },
+    {
+      "p1": "HTT",
+      "p2": "HHT"
+    },
+    {
+      "p1": "THH",
+      "p2": "TTH"
+    },
+    {
+      "p1": "THT",
+      "p2": "TTH"
+    },
+    {
+      "p1": "TTH",
+      "p2": "HTT"
+    },
+    {
+      "p1": "TTT",
+      "p2": "HTT"
+    }
+  ]
+}

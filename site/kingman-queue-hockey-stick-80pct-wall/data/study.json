@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 583,
+    "slug": "kingman-queue-hockey-stick-80pct-wall",
+    "title": "Kingman’s Queue Hockey Stick (80% Wall)",
+    "question": "Why does pushing a server, runway, or hospital from 80% → 95% utilization explode wait times by almost 5×?",
+    "parent": "OperationsStudio",
+    "section": "AM",
+    "section_name": "Wacky software, networks, queues & probability traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "utils": [
+    0.3,
+    0.5,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.98
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 498,
+    "slug": "coupon-collector-last-card-pain-curve",
+    "title": "Coupon Collector: Why the Last Card Hurts",
+    "question": "If there are 100 equally likely collectible cards, why do you have to buy 519 packs just to finish the set?",
+    "parent": "KnowledgeAtlas",
+    "section": "AD",
+    "section_name": "Mind-bending paradoxes, deep math & civilizational oddities",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sets": [
+    10,
+    25,
+    50,
+    100,
+    151
+  ]
+}

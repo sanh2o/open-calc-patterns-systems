@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Zipf’s Law: Why &#x27;the&#x27; Rules Half of Human Language</title>
+<meta name="description" content="In English, Hindi, Japanese, and even whale clicks, why does the #1 word appear TWICE as often as #2 and 100× as often as #100?">
+<meta property="og:title" content="Zipf’s Law: Why &#x27;the&#x27; Rules Half of Human Language">
+<meta property="og:description" content="In English, Hindi, Japanese, and even whale clicks, why does the #1 word appear TWICE as often as #2 and 100× as often as #100?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #698 · Mind-bending geometry, networks, fractals &amp; everyday paradoxes III · BharataBhashaAtlas · GLOBAL · IN</div>
+  <h1>In English, Hindi, Japanese, and even whale clicks, why does the #1 word appear TWICE as often as #2 and 100× as often as #100?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cumulative share (%) of running text covered by top-K words (V = 10,000, s = 1.0)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact finite harmonic sum H(V, s) = Σ_{r=1..V} r^(−s).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Top-K vocabulary coverage under exact Zipf s = 1.0 (V = 10,000)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even city populations, website traffic, and word frequencies in novels across centuries obey roughly the same 1/r curve!</p><p>That&#x27;s why flashcards targeting the top 1,000 words unlock ~76% of everyday reading comprehension in a brand-new language!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Learning Hindi, Tamil, Spanish, or Mandarin? Master the top 100–500 high-frequency words FIRST — huge coverage payoff per hour!</li><li>Caching systems (CDNs, DBs) get massive hit rates for the exact same reason: Zipf keys dominate traffic.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { zipfCoverage } from './js/model.js';
+renderChrome({"brandMain": "f(r) ∝ 1 / r^s", "brandSub": "Zipf Law", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.top_ks.map(k => ({ k, c: zipfCoverage(k, 10000, 1.0) }));
+document.getElementById('thesis').innerHTML = `In a <strong>10,000-word Zipf vocabulary (s = 1.0)</strong>, just the <strong>top 100 words (1%)</strong> carry <strong>${fmt.pct(rows[2].c, 1)}</strong> of running text — and the <strong>top 1,000 (10%)</strong> hit <strong>${fmt.pct(rows[4].c, 1)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(rows[0].c, 1)}</b><span>Top 10 words</span></div><div class="kpi good"><b>${fmt.pct(rows[2].c, 1)}</b><span>Top 100 (1%)</span></div><div class="kpi warn"><b>${fmt.pct(rows[4].c, 1)}</b><span>Top 1,000 (10%)</span></div><div class="kpi"><b>10.2%</b><span>Rank #1 alone</span></div>`;
+const W = 680, H = 205, sx = scale(0, 4.1, 56, W - 26), sy = scale(0, 1.06, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(Math.log10(r.k))},${sy(r.c)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(Math.log10(r.k)), cy: sy(r.c), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Top K Words</th><th class="n">% of Vocab</th><th class="n">Text Coverage</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.k.toLocaleString()}</td><td class="n">${fmt.n(r.k / 100, 1)}%</td><td class="n">${fmt.pct(r.c, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

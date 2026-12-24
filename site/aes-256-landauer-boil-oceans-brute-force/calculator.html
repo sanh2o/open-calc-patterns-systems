@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · AES-256 Brute Force vs Boiling the Oceans</title>
+<meta name="description" content="Dial key length (bits) and computer temperature (K)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #647 · Wild cryptography, compression, coding &amp; info-theory puzzles</div>
+  <h1>Dial key length (bits) and computer temperature (K)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Key length (bits) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="48" max="256" step="8" value="128"></div>
+<div class="ctl"><label>Temperature (K) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="3" max="300" step="3" value="300"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Minimum Joules (log₁₀) vs oceans (26.7) &amp; Sun/yr (34.1)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { log10LandauerJ } from './js/model.js';
+renderChrome({"brandMain": "E_bit = k_B·T·ln(2)", "brandSub": "Landauer Wall", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb = document.getElementById('r-b'), rt = document.getElementById('r-t');
+function render() {
+  const b = +rb.value, t = +rt.value, lg = log10LandauerJ(b, t);
+  document.getElementById('l-b').textContent = `${b}-bit`;
+  document.getElementById('l-t').textContent = `${t} K`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${lg > 26 ? 'bad' : lg > 10 ? 'warn' : 'good'}"><b>10^${fmt.n(lg, 1)} J</b><span>Min energy</span></div><div class="kpi"><b>${fmt.n(lg - 26.7, 1)} dex</b><span>vs Oceans</span></div><div class="kpi"><b>${fmt.n(lg - 34.1, 1)} dex</b><span>vs Sun / yr</span></div><div class="kpi"><b>${b >= 128 ? 'Safe' : 'Weak!'}</b><span>Verdict</span></div>`;
+  document.getElementById('cc-note').textContent = `Even cooling to cosmic microwave temperature (3 K) buys only +6.6 extra bits of attack reach!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(48, 256, 48, W - 24), sy = scale(-10, 60, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(26.7), x2: W - 24, y2: sy(26.7), stroke: COL.ochre, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  svg('path', { d: `M${sx(48)},${sy(log10LandauerJ(48, t))} L${sx(256)},${sy(log10LandauerJ(256, t))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(b), cy: sy(lg), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rb, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

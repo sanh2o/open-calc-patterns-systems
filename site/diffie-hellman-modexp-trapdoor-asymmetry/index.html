@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Diffie–Hellman: 3,000 Steps vs Heat Death</title>
+<meta name="description" content="How can two strangers shout numbers across a public room and agree on a secret key nobody else can compute?">
+<meta property="og:title" content="Diffie–Hellman: 3,000 Steps vs Heat Death">
+<meta property="og:description" content="How can two strangers shout numbers across a public room and agree on a secret key nobody else can compute?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #648 · Wild cryptography, compression, coding &amp; info-theory puzzles · Meta · GLOBAL</div>
+  <h1>How can two strangers shout numbers across a public room and agree on a secret key nobody else can compute?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>log₁₀(Operations): Fast modexp (1.5·b) vs naive discrete log (2^b)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Real attacks use GNFS sub-exponential algorithms — why DH uses 2,048–3,072 bits instead of 256 bits (ECC uses 256!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Asymmetry gap across exponent bit lengths b</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mixing yellow and blue paint to get green takes 1 second; un-mixing green back into pure yellow and blue is basically impossible. Modular exponentiation is digital paint-mixing!</p><p>Every time you add +10 bits to the secret exponent, YOUR phone does only +15 more multiplications — while an attacker&#x27;s naive job multiplies <strong>1,024× harder</strong>.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Modern HTTPS prefers Elliptic-Curve Diffie–Hellman (ECDH-256) which reaches ~128-bit security with tiny 32-byte keys!</li><li>Never confuse naive 2^b with GNFS — classic DH needs ≥ 2,048-bit primes.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { modexpOps, log10NaiveSearch } from './js/model.js';
+renderChrome({"brandMain": "O(log e) vs O(2^b)", "brandSub": "Trapdoor Gap", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bits.map(b => ({ b, fwd: modexpOps(b), lgRev: log10NaiveSearch(b) }));
+document.getElementById('thesis').innerHTML = `At <strong>256 bits</strong>, computing g^e mod p takes just <strong>384 multiplications</strong> — while naive discrete-log reversal demands <strong>10^${fmt.n(rows[4].lgRev, 1)} steps</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>24 ops</b><span>16-bit fwd</span></div><div class="kpi good"><b>384 ops</b><span>256-bit fwd</span></div><div class="kpi bad"><b>10^${fmt.n(rows[4].lgRev, 0)}</b><span>256-bit naive</span></div><div class="kpi bad"><b>10^${fmt.n(rows[5].lgRev, 0)}</b><span>512-bit naive</span></div>`;
+const W = 680, H = 205, sx = scale(0, 530, 56, W - 26), sy = scale(0, 162, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.b)},${sy(r.lgRev)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.b)},${sy(Math.log10(r.fwd))}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Bits (b)</th><th class="n">Forward Ops</th><th class="n">Naive Search</th><th class="n">Gap (dex)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.b}</td><td class="n">${fmt.n(r.fwd, 0)}</td><td class="n">10^${fmt.n(r.lgRev, 1)}</td><td class="n">+${fmt.n(r.lgRev - Math.log10(r.fwd), 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

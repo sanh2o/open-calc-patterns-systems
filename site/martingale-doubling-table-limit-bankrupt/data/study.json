@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 695,
+    "slug": "martingale-doubling-table-limit-bankrupt",
+    "title": "Martingale Doubling: Why 'Sure-Win' Bets Blow Up",
+    "question": "If you double your bet after every loss to win back $1 every time, why do casinos LOVE martingale players?",
+    "parent": "FinanceAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "streaks": [
+    3,
+    5,
+    7,
+    8,
+    10,
+    12
+  ]
+}

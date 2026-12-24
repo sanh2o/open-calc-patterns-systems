@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Password Entropy: Diceware vs GPU Crack Cliff</title>
+<meta name="description" content="Compare password length, alphabet size, and attacker hash rate">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #481 · Wacky computing, cryptography, AI &amp; information theory</div>
+  <h1>Compare password length, alphabet size, and attacker hash rate</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Character / word pool <span class="v" id="l-a"></span></label><select id="r-a"><option value="10">Digits only (10)</option><option value="26">Lowercase (26)</option><option value="62">Alphanumeric (62)</option><option value="95">Full ASCII (95)</option><option value="7776" selected>Diceware words (7,776)</option></select></div>
+<div class="ctl"><label>Length (chars or words) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="3" max="20" step="1" value="6"></div>
+<div class="ctl"><label>Attacker speed <span class="v" id="l-r"></span></label><select id="r-r"><option value="1e4">Slow KDF / Argon2id (10 k/s)</option><option value="1e9">1 consumer GPU (1 GH/s)</option><option value="1e11" selected>GPU rig (100 GH/s)</option><option value="1e14">Nation-scale cluster (100 TH/s)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Entropy vs cracking threshold (log₁₀ years)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { entropyBits, medianCrackSeconds, SEC_PER_YEAR, formatDuration } from './js/model.js';
+renderChrome({"brandMain": "H = L log₂N", "brandSub": "Keyspace & Crack Clock", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rn = document.getElementById('r-n'), rr = document.getElementById('r-r');
+function render() {
+  const a = +ra.value, n = +rn.value, r = +rr.value;
+  const h = entropyBits(n, a), sec = medianCrackSeconds(h, r), yr = sec / SEC_PER_YEAR;
+  document.getElementById('l-a').textContent = `${a.toLocaleString()} choices`;
+  document.getElementById('l-n').textContent = `${n} symbols`;
+  document.getElementById('l-r').textContent = `${r.toExponential(0)}/s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${fmt.n(h, 1)} bits</b><span>Total entropy</span></div><div class="kpi ${yr < 1 ? 'bad' : yr < 1000 ? 'warn' : 'good'}"><b>${formatDuration(sec)}</b><span>Median crack time</span></div><div class="kpi"><b>2^${fmt.n(h, 0)}</b><span>Keyspace size</span></div><div class="kpi"><b>${h >= 75 ? 'Fortress' : h >= 55 ? 'Moderate' : 'Toast'}</b><span>Verdict</span></div>`;
+  document.getElementById('cc-note').textContent = h >= 75 ? 'Exceeds brute-force horizon for offline GPU rigs.' : 'Add more length (or a slower KDF) to cross the 75-bit fortress line.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, sx = scale(1, 20, 48, W - 24), sy = scale(-10, 12, 162, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, x2: W - 24, y1: sy(0), y2: sy(0), stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+  text(g, 52, sy(0) - 4, '1 year threshold', { fill: COL.terra, 'font-size': 9.5 });
+  const pts = []; for (let k = 1; k <= 20; k++) { const ly = Math.max(-10, Math.min(12, Math.log10(Math.max(1e-12, medianCrackSeconds(entropyBits(k, a), r) / SEC_PER_YEAR)))); pts.push(`${k === 1 ? 'M' : 'L'}${sx(k)},${sy(ly)}`); }
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  const cy = Math.max(-10, Math.min(12, Math.log10(Math.max(1e-12, yr))));
+  svg('circle', { cx: sx(n), cy: sy(cy), r: 6, fill: yr < 1 ? COL.terra : COL.sage, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ra, rn, rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kaprekar’s 6174: The 4-Digit Gravity Well</title>
+<meta name="description" content="Pick ANY 4-digit number (not all equal), sort digits high-to-low minus low-to-high — why does every single number crash into 6174 within 7 steps?">
+<meta property="og:title" content="Kaprekar’s 6174: The 4-Digit Gravity Well">
+<meta property="og:description" content="Pick ANY 4-digit number (not all equal), sort digits high-to-low minus low-to-high — why does every single number crash into 6174 within 7 steps?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #800 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV · KnowledgeAtlas · GLOBAL · IN</div>
+  <h1>Pick ANY 4-digit number (not all equal), sort digits high-to-low minus low-to-high — why does every single number crash into 6174 within 7 steps?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Distribution of steps needed for ALL 9,990 valid 4-digit numbers to reach 6174</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Excludes the 10 repdigits (0000, 1111, …, 9999) which collapse immediately to 0000.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact full-universe histogram: steps (0 → 7) to hit 6174</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>D. R. Kaprekar was an Indian schoolteacher in Devlali who loved playing with numbers purely for joy — his 1949 discovery stunned global mathematicians!</p><p>Notice 3-digit numbers converge identically to <strong>495</strong> in ≤ 6 steps — whereas 5-digit numbers shatter into loops with NO single constant!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Great classroom math trick: ask anyone to hide a 4-digit PIN (not all same digit), repeat `desc − asc` silently, and predict <strong>6174</strong> in ≤ 7 rounds!</li><li>Zero-padding matters (`0999 → 9990 − 0999 = 8991 → 9981 − 1899 = 8082 → … → 6174`)!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kaprekarSeq, kaprekarHist } from './js/model.js';
+renderChrome({"brandMain": "desc(n)−asc(n)→6174", "brandSub": "Kaprekar 6174", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const hist = kaprekarHist();
+document.getElementById('thesis').innerHTML = `Sweep ALL <strong>9,990 valid 4-digit numbers</strong>: exact <strong>100.0% crash into 6174 in ≤ 7 steps</strong> (mean <strong>${fmt.n(hist.avg, 2)} steps</strong>, <strong>0 exceptions!</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>6174</b><span>Fixed point</span></div><div class="kpi good"><b>9,990 / 9,990</b><span>Converge 100%</span></div><div class="kpi warn"><b>${fmt.n(hist.avg, 2)}</b><span>Mean steps</span></div><div class="kpi"><b>7 max</b><span>Hard ceiling</span></div>`;
+const W = 680, H = 205, mx = Math.max(...hist.counts), sx = scale(0, 7, 56, W - 36), sy = scale(0, mx * 1.15, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+hist.counts.forEach((c, st) => {
+  svg('rect', { x: sx(st) - 22, y: sy(c), width: 44, height: Math.max(2, 175 - sy(c)), rx: 4, fill: st === 7 ? COL.terra : COL.teal }, g);
+  text(g, sx(st), 192, `${st} st`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Steps</th><th class="n">Numbers</th><th class="n">Share %</th></tr></thead><tbody>` + hist.counts.map((c, st) => `<tr><td class="n">${st}</td><td class="n">${c.toLocaleString()}</td><td class="n">${fmt.pct(c / hist.total, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

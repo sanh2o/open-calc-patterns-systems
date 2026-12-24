@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 693,
+    "slug": "erdos-renyi-giant-component-k-equals-1",
+    "title": "Random Networks: The Sharp ⟨k⟩ = 1 Giant Cliff",
+    "question": "Sprinkle random friendships across 1,000 strangers — why does the world suddenly fuse into one giant connected web at EXACTLY 1 friend each?",
+    "parent": "PowerLawAtlas",
+    "section": "AX",
+    "section_name": "Mind-bending geometry, networks, fractals & everyday paradoxes III",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ks": [
+    0.5,
+    0.9,
+    1.0,
+    1.2,
+    1.5,
+    2.0,
+    3.0,
+    5.0
+  ]
+}

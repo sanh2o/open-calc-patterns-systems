@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Galton Board Math: Turning Peg Bounces Into a Bell</title>
+<meta name="description" content="Drop 2,000 tiny beads through rows of dumb 50/50 pegs — how does pure coin-flip chaos self-assemble into a razor-smooth Gaussian bell?">
+<meta property="og:title" content="Galton Board Math: Turning Peg Bounces Into a Bell">
+<meta property="og:description" content="Drop 2,000 tiny beads through rows of dumb 50/50 pegs — how does pure coin-flip chaos self-assemble into a razor-smooth Gaussian bell?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #793 · Deep Math, Number Weirdness, Chaos &amp; Paradoxes IV · KnowledgeAtlas · GLOBAL</div>
+  <h1>Drop 2,000 tiny beads through rows of dumb 50/50 pegs — how does pure coin-flip chaos self-assemble into a razor-smooth Gaussian bell?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact binomial bin shares (%) for 12-row fair Galton board (p = 0.50)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact center peak C(12, 6) / 4096 = 924 / 4096 = 22.56%; edges = 1 / 4096 = 0.024%.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">12-row Galton board: exact probabilities vs 2,000 simulated beads</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every single bead forgets where it came from — yet aggregate variance shrinks cleanly relative to mean (`σ / μ = 1 / √n`), sculpting the Central Limit Theorem in brass and glass!</p><p>Tilt the pegs slightly to p = 0.60 and the entire bell glides smoothly rightward, showing how tiny systemic biases warp populations.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Compare real-world test scores, measurement noise, or manufacturing errors against `√(n·p·(1−p))` to spot non-random anomalies!</li><li>Doubling peg rows widens spread by only `√2 ≈ 1.41×`, NOT 2×.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { binomDist, simGalton } from './js/model.js';
+renderChrome({"brandMain": "C(n,k)p^k(1−p)^n−k", "brandSub": "Galton Bell", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const ex = binomDist(data.rows, 0.5), sim = simGalton(data.rows, 0.5, 2000);
+document.getElementById('thesis').innerHTML = `Drop 2,000 beads down <strong>12 fair peg rows (4,096 paths)</strong>: the center bin grabs <strong>${fmt.pct(ex[6], 1)} exact</strong> (sim: <strong>${fmt.pct(sim[6], 1)}</strong>) — <strong>924× more crowded</strong> than either edge (0.024%)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(ex[6], 2)}</b><span>Exact bin 6</span></div><div class="kpi good"><b>${fmt.pct(sim[6], 1)}</b><span>Sim (2k beads)</span></div><div class="kpi bad"><b>0.024%</b><span>Edge (1/4096)</span></div><div class="kpi"><b>924×</b><span>Center / edge</span></div>`;
+const W = 680, H = 205, sx = scale(0, 12, 48, W - 48), sy = scale(0, 0.27, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+ex.forEach((v, k) => {
+  svg('rect', { x: sx(k) - 16, y: sy(sim[k]), width: 32, height: Math.max(1, 175 - sy(sim[k])), rx: 3, fill: COL.teal }, g);
+  svg('circle', { cx: sx(k), cy: sy(v), r: 4.5, fill: COL.terra }, g);
+  text(g, sx(k), 192, `${k}`, { 'text-anchor': 'middle', 'font-size': 9.8 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Bin k</th><th class="n">Exact %</th><th class="n">Sim (2k) %</th></tr></thead><tbody>` + ex.map((v, k) => `<tr><td class="n">${k}</td><td class="n">${fmt.pct(v, 2)}</td><td class="n">${fmt.pct(sim[k], 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

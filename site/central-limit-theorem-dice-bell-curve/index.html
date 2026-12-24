@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Central Limit Theorem: Flat Dice → Bell Curve</title>
+<meta name="description" content="How can adding just 3 completely FLAT dice together magically conjure nature’s iconic Gaussian bell curve out of thin air?">
+<meta property="og:title" content="Central Limit Theorem: Flat Dice → Bell Curve">
+<meta property="og:description" content="How can adding just 3 completely FLAT dice together magically conjure nature’s iconic Gaussian bell curve out of thin air?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #597 · Wild statistics, combinatorics &amp; mind-bending paradoxes II · KnowledgeAtlas · GLOBAL</div>
+  <h1>How can adding just 3 completely FLAT dice together magically conjure nature’s iconic Gaussian bell curve out of thin air?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact probability distribution of sum of 4 fair dice (4..24)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero simulation noise — exact combinatorial counts divided by 6ⁿ.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact mean, standard deviation &amp; peak probability for 1–6 dice</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Any finite-variance chaos you average — coin flips, heights, sensor noise, dice rolls — collapses toward the exact same smooth Gaussian curve!</p><p>Why does nature obey it? Because there are vastly more ways for errors to cancel near the middle than to all conspire in the same direction.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Averaging 4 independent noisy measurements cuts standard error cleanly in half (√4 = 2).</li><li>Watch out for fat-tailed distributions (wealth, crashes, earthquakes) where infinite variance breaks CLT!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { diceDist, diceStats } from './js/model.js';
+renderChrome({"brandMain": "σ(X̄) = σ / √n", "brandSub": "Dice Bell Curve", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.counts.map(n => ({ n, ...diceStats(n), peak: Math.max(...diceDist(n)) }));
+const d4 = diceDist(4), max4 = Math.max(...d4);
+document.getElementById('thesis').innerHTML = `From a completely <strong>flat 1-die bar</strong> to a crisp <strong>bell curve in just 4 dice</strong> — while the standard error of the average shrinks strictly as <strong>σ/√n</strong> (4 dice halves the error)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>1.71</b><span>1-die mean SE</span></div><div class="kpi warn"><b>0.85</b><span>4-dice mean SE</span></div><div class="kpi good"><b>14.0</b><span>4-dice mean</span></div><div class="kpi good"><b>${fmt.pct(max4, 1)}</b><span>Peak P(sum=14)</span></div>`;
+const W = 680, H = 205, sx = scale(3, 25, 48, W - 26), sy = scale(0, max4 * 1.15, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+d4.forEach((p, i) => svg('rect', { x: sx(i + 4) - 9, y: sy(p), width: 18, height: sy(0) - sy(p), rx: 2, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Dice (n)</th><th class="n">Mean</th><th class="n">Sum SD</th><th class="n">Mean SE</th><th class="n">Peak Prob</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${fmt.n(r.mean, 1)}</td><td class="n">${fmt.n(r.sd, 2)}</td><td class="n">${fmt.n(r.meanSd, 2)}</td><td class="n">${fmt.pct(r.peak, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

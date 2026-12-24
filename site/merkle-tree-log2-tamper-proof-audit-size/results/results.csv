@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,645,merkle-tree-log2-tamper-proof-audit-size,counts,100
+2,645,merkle-tree-log2-tamper-proof-audit-size,counts,1000
+3,645,merkle-tree-log2-tamper-proof-audit-size,counts,10000
+4,645,merkle-tree-log2-tamper-proof-audit-size,counts,100000
+5,645,merkle-tree-log2-tamper-proof-audit-size,counts,1000000
+6,645,merkle-tree-log2-tamper-proof-audit-size,counts,1000000000

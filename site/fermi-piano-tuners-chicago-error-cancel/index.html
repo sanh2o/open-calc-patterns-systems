@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fermi’s Piano Tuners: Why Factor Errors Cancel</title>
+<meta name="description" content="How could Enrico Fermi nail the number of piano tuners in Chicago within a factor of 2 using five wild guesses?">
+<meta property="og:title" content="Fermi’s Piano Tuners: Why Factor Errors Cancel">
+<meta property="og:description" content="How could Enrico Fermi nail the number of piano tuners in Chicago within a factor of 2 using five wild guesses?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #599 · Wild statistics, combinatorics &amp; mind-bending paradoxes II · ScienceLedger · US · IN · GLOBAL</div>
+  <h1>How could Enrico Fermi nail the number of piano tuners in Chicago within a factor of 2 using five wild guesses?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Chicago piano-tuner chain (2.7M → 108 tuners) vs naive error</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative Fermi chain: 2.7M pop ÷ 2.5/hh × 5% pianos × 1 tune/yr ÷ 500 tunes/yr/tuner.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Step-by-step Fermi factor breakdown</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Worst-case intuition multiplies EVERY error in the same direction (2⁵ = 32×). Real independent guesses scatter up AND down, cancelling in log space!</p><p>That&#x27;s why Fermi estimation dominates first-pass engineering, climate checks, and market sizing — before spending a week opening Excel.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Decompose any unknown quantity into 4–6 independent multiplicative factors you can bracket within 2×.</li><li>Compare random-walk error factor f^√K against naive worst-case f^K to judge estimate reliability.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fermiTuners, errorFactorRSS, errorFactorWorst } from './js/model.js';
+renderChrome({"brandMain": "σ_log = σ · √K", "brandSub": "Fermi Estimate", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `Classic Chicago lands on exact <strong>${fmt.n(fermiTuners(), 0)} piano tuners</strong> — and even if every one of 5 guesses is off by <strong>2×</strong>, log-space cancellation cuts spread from <strong>32× down to ${fmt.n(errorFactorRSS(2, 5), 1)}×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>108</b><span>Chicago estimate</span></div><div class="kpi good"><b>${fmt.n(errorFactorRSS(2, 5), 1)}×</b><span>RSS spread (2^√5)</span></div><div class="kpi bad"><b>32.0×</b><span>Worst case (2⁵)</span></div><div class="kpi"><b>5 steps</b><span>Orders span 10⁴×</span></div>`;
+const W = 680, H = 205, sx = scale(1.8, 6.7, 145, W - 48);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.factors.forEach((f, i) => {
+  const y = 22 + i * 34;
+  text(g, 138, y + 16, f.step, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 145, y, width: Math.max(8, sx(Math.log10(f.val)) - 145), height: 22, rx: 3, fill: i === 4 ? COL.sage : COL.teal }, g);
+  text(g, Math.max(155, sx(Math.log10(f.val))) + 6, y + 16, fmt.n(f.val, 0), { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Step</th><th class="n">Value</th><th class="n">log₁₀</th></tr></thead><tbody>` + data.factors.map(f => `<tr><td>${f.step}</td><td class="n">${fmt.n(f.val, 0)}</td><td class="n">${fmt.n(Math.log10(f.val), 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>
