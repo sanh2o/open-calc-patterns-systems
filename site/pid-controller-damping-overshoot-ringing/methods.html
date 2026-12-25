@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · PID Damping Ratio: Overshoot vs. Sluggish Settling</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #900</div>
+  <h1>How PID Damping Ratio: Overshoot vs. Sluggish Settling is computed</h1>
+  <p class="thesis">Exact analytical unit-step solutions for underdamped (ζ&lt;1), critically damped (ζ=1), and overdamped (ζ&gt;1) second-order linear systems.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">ÿ + 2ζω_n·ẏ + ω_n²·y = ω_n²<br>M_p = exp(−πζ / √(1 − ζ²))</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Ogata, K., Modern Control Engineering:</strong> Standard canonical 2nd-order step-response and percent overshoot formulas.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Linear ideal model; real actuators saturate (windup!), suffer transport delay, and amplify sensor noise under derivative gain.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "M_p = exp(−πζ/√(1−ζ²))", "brandSub": "PID Damping #900", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

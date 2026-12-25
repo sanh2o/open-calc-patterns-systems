@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Laplace’s Rule of Succession: Betting on Tomorrow’s Sunrise</title>
+<meta name="description" content="If a restaurant gets 5 out of 5 five-star reviews, is it really better than one with 95 out of 100?">
+<meta property="og:title" content="Laplace’s Rule of Succession: Betting on Tomorrow’s Sunrise">
+<meta property="og:description" content="If a restaurant gets 5 out of 5 five-star reviews, is it really better than one with 95 out of 100?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #898 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V · KnowledgeAtlas · GLOBAL</div>
+  <h1>If a restaurant gets 5 out of 5 five-star reviews, is it really better than one with 95 out of 100?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Raw score k/n (gray) vs. Laplace-smoothed Bayesian score (k+1)/(n+2) (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Notice 95/100 (94.1% Bayesian) cleanly beats 5/5 (85.7% Bayesian) — no ad-hoc review minimum needed!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Raw vs. Laplace Rule of Succession posterior mean across 6 streaks</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a naive marketplace sorts products by 'average star rating', a brand-new seller with <strong>one 5-star review from their cousin</strong> beats an established legend with 4,900 happy buyers! Laplace's Rule of Succession fixes it in literally 6 characters: <code>(k+1)/(n+2)</code>.</p><p>In machine learning, it's also called <strong>add-one Laplace smoothing</strong> — stopping unseen words from triggering zero probabilities!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Ranking fix in 6 characters: <strong>(k + 1) / (n + 2)</strong> beats naive 5/5 sorting instantly!</li><li>Identical math powers Naive Bayes spam filters (add-one smoothing).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { laplaceProb, rawProb } from './js/model.js';
+renderChrome({"brandMain": "P = (k + 1) / (n + 2)", "brandSub": "Laplace Succession", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s5 = laplaceProb(5, 5), s95 = laplaceProb(95, 100);
+document.getElementById('thesis').innerHTML = `A <strong>5/5 streak</strong> drops to <strong>${fmt.pct(s5, 1)}</strong> under Laplace’s rule <strong>(k+1)/(n+2)</strong> — beaten squarely by a proven <strong>95/100 shop (${fmt.pct(s95, 1)}!)</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>50.0%</b><span>No data (0/0)</span></div><div class="kpi warn"><b>${fmt.pct(laplaceProb(1, 1), 1)}</b><span>1/1 lucky click</span></div><div class="kpi warn"><b>${fmt.pct(s5, 1)}</b><span>5/5 reviews</span></div><div class="kpi good"><b>${fmt.pct(s95, 1)}</b><span>95/100 reviews!</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.08, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.streaks.forEach((st, i) => {
+  const x = 58 + i * 100;
+  svg('rect', { x, y: sy(rawProb(st.k, st.n)), width: 26, height: Math.max(2, 180 - sy(rawProb(st.k, st.n))), fill: COL.line2 }, g);
+  svg('rect', { x: x + 30, y: sy(laplaceProb(st.k, st.n)), width: 26, height: Math.max(2, 180 - sy(laplaceProb(st.k, st.n))), fill: COL.teal }, g);
+  text(g, x + 28, 198, `${st.k}/${st.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Case</th><th class="n">Raw k/n</th><th class="n">Laplace (k+1)/(n+2)</th><th class="n">Shrinkage</th></tr></thead><tbody>` + data.streaks.map(st => {
+  const rw = rawProb(st.k, st.n), lp = laplaceProb(st.k, st.n);
+  return `<tr><td>${st.name}</td><td class="n">${fmt.pct(rw, 1)}</td><td class="n">${fmt.pct(lp, 2)}</td><td class="n">${((lp - rw) * 100).toFixed(1)} pp</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

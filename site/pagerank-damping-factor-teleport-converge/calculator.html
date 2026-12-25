@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · PageRank Convergence: Why d = 0.85 Fixes Dead Ends</title>
+<meta name="description" content="Dial damping factor d (0.10 → 0.98) to redistribute rank across the 5-node web">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #892 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V</div>
+  <h1>Dial damping factor d (0.10 → 0.98) to redistribute rank across the 5-node web</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Damping factor (d) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.10" max="0.98" step="0.02" value="0.85"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Stationary PageRank share across Pages A, B, C (hub), D (source), E</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pagerank, itersForTol } from './js/model.js';
+renderChrome({"brandMain": "r = (1−d)/N + d·A·r", "brandSub": "PageRank Random Surfer", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d');
+function render() {
+  const d = +rd.value, r = pagerank(d, 120), it = itersForTol(d, 1e-3);
+  document.getElementById('l-d').textContent = d.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(r[2], 1)}</b><span>Hub C rank</span></div><div class="kpi"><b>${fmt.pct(r[3], 1)}</b><span>Source D (0 in!)</span></div><div class="kpi warn"><b>${it}</b><span>Steps to 0.1%</span></div><div class="kpi"><b>${fmt.pct(1 - d, 0)}</b><span>Teleport chance</span></div>`;
+  document.getElementById('cc-note').textContent = `Even Page D (zero inbound links!) keeps ${(1 - d) / 5 * 100}% guaranteed floor thanks to random teleportation!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sy = scale(0, 0.55, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  ['Page A', 'Page B', 'Hub C', 'Source D', 'Page E'].forEach((lbl, i) => {
+    const x = 68 + i * 94;
+    svg('rect', { x, y: sy(r[i]), width: 58, height: Math.max(2, 145 - sy(r[i])), rx: 4, fill: i === 2 ? COL.terra : COL.teal }, g);
+    text(g, x + 29, 162, lbl, { 'text-anchor': 'middle', 'font-size': 10 });
+    text(g, x + 29, sy(r[i]) - 5, fmt.pct(r[i], 1), { 'text-anchor': 'middle', 'font-size': 10 });
+  });
+}
+[rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

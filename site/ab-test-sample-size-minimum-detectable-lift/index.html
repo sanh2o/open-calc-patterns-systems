@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>A/B Test Sample Size: Why Small Lifts Need Millions</title>
+<meta name="description" content="If a checkout button converts at 4.0% and you want to detect a genuine +5% relative lift (4.0% → 4.2%), how many visitors do you REALLY need?">
+<meta property="og:title" content="A/B Test Sample Size: Why Small Lifts Need Millions">
+<meta property="og:description" content="If a checkout button converts at 4.0% and you want to detect a genuine +5% relative lift (4.0% → 4.2%), how many visitors do you REALLY need?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #894 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V · Meta · GLOBAL · US · IN</div>
+  <h1>If a checkout button converts at 4.0% and you want to detect a genuine +5% relative lift (4.0% → 4.2%), how many visitors do you REALLY need?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total visitors needed (both arms!) to detect a true lift from 4.0% baseline (80% power, α = 5%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Halving your minimum detectable lift (e.g. 10% → 5%) quadruples the required visitors immediately!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Sample size per arm and total across 6 minimum detectable lifts (4% baseline)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why do 80% of small startup A/B tests return 'inconclusive' — or fake wins? Because with 5,000 visitors/week, they are statistically blind to anything smaller than a +30% lift! Stopping early whenever p < 0.05 creates a massive false-positive factory.</p><p>Remember the golden shortcut: <strong>n per arm ≈ 16 × variance ÷ effect²</strong>!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Pocket formula: <strong>n per arm ≈ 16 · p(1−p) / δ²</strong> (80% power, 95% confidence)!</li><li>Chasing +2% lifts on a 4% funnel requires <strong>millions of visitors</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { abSamplePerArm, evanMillerRule } from './js/model.js';
+renderChrome({"brandMain": "n ≈ 16 · p(1−p) / δ²", "brandSub": "A/B Sample Cliff", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const n25 = abSamplePerArm(0.04, 0.25), n5 = abSamplePerArm(0.04, 0.05);
+document.getElementById('thesis').innerHTML = `From a <strong>4% baseline</strong>: catching a <strong>+25% lift</strong> needs <strong>${(n25 * 2).toLocaleString()} visitors</strong>. Catching a realistic <strong>+5% lift</strong> explodes <strong>${Math.round(n5 / n25)}×</strong> to <strong>${(n5 * 2).toLocaleString()} visitors!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${(abSamplePerArm(0.04, 0.5) * 2).toLocaleString()}</b><span>Total (+50% lift)</span></div><div class="kpi"><b>${(n25 * 2).toLocaleString()}</b><span>Total (+25% lift)</span></div><div class="kpi warn"><b>${(n5 * 2).toLocaleString()}</b><span>Total (+5% lift)</span></div><div class="kpi bad"><b>${(abSamplePerArm(0.04, 0.02) * 2 / 1e6).toFixed(1)}M</b><span>Total (+2% lift!)</span></div>`;
+const W = 680, H = 220, sy = scale(3, 6.5, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.lifts.forEach((lf, i) => {
+  const tot = abSamplePerArm(lf.p, lf.rel) * 2, x = 58 + i * 100;
+  svg('rect', { x, y: sy(Math.log10(tot)), width: 48, height: Math.max(3, 180 - sy(Math.log10(tot))), rx: 3, fill: tot > 250000 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `+${Math.round(lf.rel * 100)}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(Math.log10(tot)) - 5, tot >= 1e6 ? `${(tot / 1e6).toFixed(1)}M` : `${Math.round(tot / 1000)}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Target Lift</th><th class="n">Per Arm</th><th class="n">Total (2 arms)</th><th class="n">16·p(1−p)/δ²</th></tr></thead><tbody>` + data.lifts.map(lf => {
+  const n = abSamplePerArm(lf.p, lf.rel);
+  return `<tr><td>${lf.name}</td><td class="n">${n.toLocaleString()}</td><td class="n">${(n * 2).toLocaleString()}</td><td class="n">${evanMillerRule(lf.p, lf.rel).toLocaleString()}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

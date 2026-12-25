@@ -1,0 +1,7 @@
+name,w
+"Dijkstra (blind, w=0)",0
+"Timid A* (w=0.5)",0.5
+"Optimal A* (w=1.0)",1
+"Fast A* (w=1.5)",1.5
+"Aggressive (w=2.0)",2
+"Greedy (w=5.0)",5

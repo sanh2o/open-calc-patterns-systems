@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 895,
+    "slug": "fourier-square-wave-gibbs-9pct-overshoot",
+    "title": "Gibbs Phenomenon: The Stubborn 9% Fourier Ringing",
+    "question": "If you stack 1,000 smooth sine waves to build a razor-sharp square wave, why does an 8.95% spike NEVER go away?",
+    "parent": "ScienceLedger",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "terms": [
+    {
+      "name": "1 harmonic (pure sine)",
+      "k": 1
+    },
+    {
+      "name": "3 harmonics",
+      "k": 3
+    },
+    {
+      "name": "5 harmonics",
+      "k": 5
+    },
+    {
+      "name": "15 harmonics",
+      "k": 15
+    },
+    {
+      "name": "40 harmonics",
+      "k": 40
+    },
+    {
+      "name": "100 harmonics",
+      "k": 100
+    }
+  ]
+}

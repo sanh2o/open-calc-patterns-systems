@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 893,
+    "slug": "kalman-filter-two-noisy-sensors-variance",
+    "title": "Kalman Sensor Fusion: Better Than Either Sensor Alone",
+    "question": "If you fuse a noisy ±10 m GPS with a ±10 m radar, how accurate is the optimal Kalman blend — and what if one is ±2 m and the other ±20 m?",
+    "parent": "RobotAtlas",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Equal (±10 & ±10 m)",
+      "s1": 10,
+      "s2": 10
+    },
+    {
+      "name": "Close (±6 & ±10 m)",
+      "s1": 6,
+      "s2": 10
+    },
+    {
+      "name": "GPS + Lidar (±5 & ±1)",
+      "s1": 5,
+      "s2": 1
+    },
+    {
+      "name": "10:1 gap (±20 & ±2 m)",
+      "s1": 20,
+      "s2": 2
+    },
+    {
+      "name": "3 equal (±10 each)",
+      "s1": 10,
+      "s2": 7.071
+    },
+    {
+      "name": "Bad second (±3 & ±30)",
+      "s1": 3,
+      "s2": 30
+    }
+  ]
+}

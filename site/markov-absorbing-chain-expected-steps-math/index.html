@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Waiting for &#x27;HH&#x27; vs &#x27;HT&#x27;: The Markov Chain Surprise</title>
+<meta name="description" content="If you flip a fair coin until you see &#x27;HH&#x27; vs. &#x27;HT&#x27;, both look equally likely — so why does &#x27;HH&#x27; take 6 flips while &#x27;HT&#x27; takes only 4?">
+<meta property="og:title" content="Waiting for &#x27;HH&#x27; vs &#x27;HT&#x27;: The Markov Chain Surprise">
+<meta property="og:description" content="If you flip a fair coin until you see &#x27;HH&#x27; vs. &#x27;HT&#x27;, both look equally likely — so why does &#x27;HH&#x27; take 6 flips while &#x27;HT&#x27; takes only 4?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #899 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V · KnowledgeAtlas · GLOBAL</div>
+  <h1>If you flip a fair coin until you see &#x27;HH&#x27; vs. &#x27;HT&#x27;, both look equally likely — so why does &#x27;HH&#x27; take 6 flips while &#x27;HT&#x27; takes only 4?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact average flips needed on a fair coin (Conway’s overlap formula!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">HT averages 4 flips vs HH = 6 (+50% longer!). HTH averages 10 vs HHH = 14 (+40% longer!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected waiting times across 6 classic coin patterns (fair p = 0.5)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a pattern shares its own prefix as a suffix (like <strong>HH</strong> or <strong>HTH</strong>), John Conway's brilliant martingale formula adds extra powers of 2! You can even turn this into a subtle bar bet where HH and HT <em>appear</em> identical yet differ by 50% in waiting time!</p><p>Notice for a single die, waiting for '666' averages 6³ + 6² + 6 = 258 rolls — while '123' averages just 216!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>HT = 4 flips</strong> vs. <strong>HH = 6 flips</strong> — same fair coin, +50% longer wait!</li><li>10 fair Heads in a row averages <strong>2,046 flips</strong> (2¹¹ − 2)!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { expectedFlipsFair } from './js/model.js';
+renderChrome({"brandMain": "E[T] = 2^(k+1) − 2", "brandSub": "Coin Pattern Wait", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const eHT = expectedFlipsFair('HT'), eHH = expectedFlipsFair('HH'), eHHH = expectedFlipsFair('HHH'), eHTH = expectedFlipsFair('HTH');
+document.getElementById('thesis').innerHTML = `Same fair coin, same length-2 pattern — yet <strong>HT</strong> arrives in <strong>${eHT} flips</strong> while <strong>HH</strong> takes <strong>${eHH} flips (+50% longer!)</strong>. For length 3: <strong>HTH = ${eHTH}</strong> vs. <strong>HHH = ${eHHH}!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${eHT} flips</b><span>Wait for HT</span></div><div class="kpi bad"><b>${eHH} flips</b><span>Wait for HH (+50%!)</span></div><div class="kpi warn"><b>${eHTH} flips</b><span>Wait for HTH</span></div><div class="kpi bad"><b>${eHHH} flips</b><span>Wait for HHH!</span></div>`;
+const W = 680, H = 220, sy = scale(0, 34, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.patterns.forEach((pt, i) => {
+  const e = expectedFlipsFair(pt.pat), x = 58 + i * 100;
+  svg('rect', { x, y: sy(e), width: 48, height: Math.max(2, 180 - sy(e)), rx: 3, fill: pt.pat === 'HH' || pt.pat === 'HHH' || pt.pat === 'HHHH' ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, pt.pat, { 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700 });
+  text(g, x + 24, sy(e) - 5, `${e}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pattern</th><th class="n">Length</th><th class="n">Expected Flips</th><th class="n">Binary Overlap Sum</th></tr></thead><tbody>` + data.patterns.map(pt => `<tr><td>${pt.name}</td><td class="n">${pt.pat.length}</td><td class="n">${expectedFlipsFair(pt.pat)}</td><td class="n mono">E[T]=${expectedFlipsFair(pt.pat)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

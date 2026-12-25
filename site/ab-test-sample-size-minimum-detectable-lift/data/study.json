@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 894,
+    "slug": "ab-test-sample-size-minimum-detectable-lift",
+    "title": "A/B Test Sample Size: Why Small Lifts Need Millions",
+    "question": "If a checkout button converts at 4.0% and you want to detect a genuine +5% relative lift (4.0% → 4.2%), how many visitors do you REALLY need?",
+    "parent": "Meta",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lifts": [
+    {
+      "name": "Huge (+50% rel: 4→6%)",
+      "p": 0.04,
+      "rel": 0.5
+    },
+    {
+      "name": "Big (+25% rel: 4→5%)",
+      "p": 0.04,
+      "rel": 0.25
+    },
+    {
+      "name": "Solid (+15% rel: 4→4.6%)",
+      "p": 0.04,
+      "rel": 0.15
+    },
+    {
+      "name": "Modest (+10% rel: 4→4.4%)",
+      "p": 0.04,
+      "rel": 0.1
+    },
+    {
+      "name": "Tiny (+5% rel: 4→4.2%)",
+      "p": 0.04,
+      "rel": 0.05
+    },
+    {
+      "name": "Micro (+2% rel: 4→4.08%)",
+      "p": 0.04,
+      "rel": 0.02
+    }
+  ]
+}

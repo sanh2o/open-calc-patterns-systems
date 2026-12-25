@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 891,
+    "slug": "fft-nlogn-vs-dft-n-squared-audio-speedup",
+    "title": "FFT vs. Naive DFT: The Algorithm That Built Modern Audio",
+    "question": "If you run a 1-second 44,100 Hz audio clip through a spectrum analyzer, how many TIMES faster is Cooley–Tukey FFT than textbook DFT?",
+    "parent": "Meta",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes": [
+    {
+      "name": "N = 64 (tiny)",
+      "n": 64
+    },
+    {
+      "name": "N = 256 (voice)",
+      "n": 256
+    },
+    {
+      "name": "N = 1,024 (block)",
+      "n": 1024
+    },
+    {
+      "name": "N = 4,096 (audio)",
+      "n": 4096
+    },
+    {
+      "name": "N = 65,536 (CD 1.5s)",
+      "n": 65536
+    },
+    {
+      "name": "N = 1,048,576 (1M)",
+      "n": 1048576
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 900,
+    "slug": "pid-controller-damping-overshoot-ringing",
+    "title": "PID Damping Ratio: Overshoot vs. Sluggish Settling",
+    "question": "If you crank up the proportional gain on a drone or thermostat too hard, how wildly does it overshoot and ring past its target?",
+    "parent": "RobotAtlas",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "regimes": [
+    {
+      "name": "Wild bounce (ζ=0.15)",
+      "zeta": 0.15
+    },
+    {
+      "name": "Underdamped (ζ=0.30)",
+      "zeta": 0.3
+    },
+    {
+      "name": "Sporty (ζ=0.50)",
+      "zeta": 0.5
+    },
+    {
+      "name": "Butterworth (ζ=0.707)",
+      "zeta": 0.707
+    },
+    {
+      "name": "Critical (ζ=1.00)",
+      "zeta": 1.0
+    },
+    {
+      "name": "Overdamped (ζ=1.50)",
+      "zeta": 1.5
+    }
+  ]
+}

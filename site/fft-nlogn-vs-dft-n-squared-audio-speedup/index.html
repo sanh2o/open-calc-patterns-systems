@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>FFT vs. Naive DFT: The Algorithm That Built Modern Audio</title>
+<meta name="description" content="If you run a 1-second 44,100 Hz audio clip through a spectrum analyzer, how many TIMES faster is Cooley–Tukey FFT than textbook DFT?">
+<meta property="og:title" content="FFT vs. Naive DFT: The Algorithm That Built Modern Audio">
+<meta property="og:description" content="If you run a 1-second 44,100 Hz audio clip through a spectrum analyzer, how many TIMES faster is Cooley–Tukey FFT than textbook DFT?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #891 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V · Meta · GLOBAL</div>
+  <h1>If you run a 1-second 44,100 Hz audio clip through a spectrum analyzer, how many TIMES faster is Cooley–Tukey FFT than textbook DFT?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>FFT speedup multiple (DFT ops ÷ FFT ops) across transform lengths (64 → 1M)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">At 1 million samples, Cooley–Tukey FFT is 10,486× faster — beating decades of Moore&#x27;s Law hardware upgrades!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Operation counts and speedup across 6 power-of-two sizes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Cooley & Tukey's 1965 rediscovery (Gauss sketched it in 1805!) is arguably the <strong>most important algorithm in all of modern engineering</strong> — turning impossible spectrum math into instant real-time Wi-Fi, LTE, JPEG, MP3, CT/MRI, and seismic imaging!</p><p>Even better: real-valued optimized FFTs shave another ~2× off the classic 5·N·log₂(N) estimate.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>At 1M samples, FFT runs <strong>~10,500× faster</strong> than naive DFT!</li><li>Algorithmic breakthroughs outpace hardware Moore’s Law on large inputs.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dftOps, fftOps, fftSpeedup } from './js/model.js';
+renderChrome({"brandMain": "N² vs. 5N·log₂N", "brandSub": "FFT Speedup", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s65 = fftSpeedup(65536), s1m = fftSpeedup(1048576);
+document.getElementById('thesis').innerHTML = `At <strong>N = 65,536 samples</strong>, FFT cuts <strong>4.29B → 5.24M ops (${Math.round(s65)}× faster!)</strong>. At <strong>1 million samples</strong>, it leaps to <strong>${Math.round(s1m).toLocaleString()}× faster!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(fftSpeedup(1024))}×</b><span>Speedup @ 1,024</span></div><div class="kpi warn"><b>${Math.round(s65)}×</b><span>Speedup @ 65,536</span></div><div class="kpi bad"><b>${Math.round(s1m).toLocaleString()}×</b><span>Speedup @ 1,048,576</span></div><div class="kpi"><b>N / 5log₂N</b><span>Exact ratio</span></div>`;
+const W = 680, H = 220, sy = scale(0, 11500, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.sizes.forEach((s, i) => {
+  const sp = fftSpeedup(s.n), x = 58 + i * 100;
+  svg('rect', { x, y: sy(sp), width: 48, height: Math.max(3, 180 - sy(sp)), rx: 3, fill: sp > 500 ? COL.teal : COL.ochre }, g);
+  text(g, x + 24, 198, s.n >= 1000 ? `${Math.round(s.n / 1024)}k` : `${s.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(sp) - 5, `${Math.round(sp)}×`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Transform Size</th><th class="n">Naive DFT ops</th><th class="n">FFT ops</th><th class="n">Speedup</th></tr></thead><tbody>` + data.sizes.map(s => `<tr><td>${s.name}</td><td class="n">${dftOps(s.n).toExponential(2)}</td><td class="n">${fftOps(s.n).toExponential(2)}</td><td class="n">${Math.round(fftSpeedup(s.n)).toLocaleString()}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

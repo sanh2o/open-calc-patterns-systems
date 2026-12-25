@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 899,
+    "slug": "markov-absorbing-chain-expected-steps-math",
+    "title": "Waiting for 'HH' vs 'HT': The Markov Chain Surprise",
+    "question": "If you flip a fair coin until you see 'HH' vs. 'HT', both look equally likely — so why does 'HH' take 6 flips while 'HT' takes only 4?",
+    "parent": "KnowledgeAtlas",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "patterns": [
+    {
+      "name": "HT (non-overlap)",
+      "pat": "HT",
+      "p": 0.5
+    },
+    {
+      "name": "HH (self-overlap!)",
+      "pat": "HH",
+      "p": 0.5
+    },
+    {
+      "name": "HTT (len 3)",
+      "pat": "HTT",
+      "p": 0.5
+    },
+    {
+      "name": "HTH (partial overlap)",
+      "pat": "HTH",
+      "p": 0.5
+    },
+    {
+      "name": "HHH (full overlap!)",
+      "pat": "HHH",
+      "p": 0.5
+    },
+    {
+      "name": "HHHH (len 4!)",
+      "pat": "HHHH",
+      "p": 0.5
+    }
+  ]
+}

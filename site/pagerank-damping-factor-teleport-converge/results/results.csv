@@ -1,0 +1,7 @@
+name,d
+"Flat reset (d = 0.50)",0.5
+"Fast mix (d = 0.70)",0.7
+"Google classic (d = 0.85)",0.85
+"Deep walk (d = 0.90)",0.9
+"Slow mix (d = 0.95)",0.95
+"Trapped surfer (d = 0.99)",0.99

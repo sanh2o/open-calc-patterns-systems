@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Gibbs Phenomenon: The Stubborn 9% Fourier Ringing</title>
+<meta name="description" content="Dial odd sine harmonics N (1 → 60) to watch the stubborn corner horns sharpen">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #895 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V</div>
+  <h1>Dial odd sine harmonics N (1 → 60) to watch the stubborn corner horns sharpen</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Odd harmonics (N) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="60" step="1" value="9"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Fourier partial sum over [0, π] vs. ideal square wave (+1.0 dashed)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { GIBBS_LIMIT_OVERSHOOT, squarePartial, peakOvershootPct } from './js/model.js';
+renderChrome({"brandMain": "Overshoot → 8.95%", "brandSub": "Gibbs Phenomenon", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n');
+function render() {
+  const n = +rn.value, ov = peakOvershootPct(n), pk = squarePartial(Math.PI / (2 * n), n);
+  document.getElementById('l-n').textContent = `${n} term${n > 1 ? 's' : ''}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>+${fmt.pct(ov, 2)}</b><span>Corner overshoot</span></div><div class="kpi"><b>${pk.toFixed(3)}</b><span>Peak amplitude</span></div><div class="kpi warn"><b>+8.95%</b><span>∞ term limit</span></div><div class="kpi"><b>${(2 * n - 1)}×</b><span>Highest harmonic</span></div>`;
+  document.getElementById('cc-note').textContent = `Those tiny horns right next to x = 0 and x = π shrink in width yet NEVER fall below +8.95%!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0, Math.PI, 48, W - 24), sy = scale(-0.1, 1.38, 150, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(1), x2: W - 24, y2: sy(1), stroke: COL.sage, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  let d = '';
+  for (let i = 0; i <= 240; i++) {
+    const x = (i / 240) * Math.PI;
+    d += `${i === 0 ? 'M' : 'L'}${sx(x)},${sy(squarePartial(x, n))}`;
+  }
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.2 }, g);
+  text(g, W / 2, 168, 'Half-period x ∈ [0, π] — dashed line = ideal target +1.0', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

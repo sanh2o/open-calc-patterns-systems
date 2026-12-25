@@ -1,0 +1,7 @@
+name,rsaBits,secBits
+"RSA-512 (broken 1999)",512,56
+"RSA-768 (broken 2009)",768,67
+"RSA-1024 (deprecated)",1024,80
+"RSA-2048 (web std)",2048,112
+"RSA-3072 (128-bit eq)",3072,128
+"RSA-15360 (256-bit eq)",15360,256

@@ -1,0 +1,7 @@
+name,zeta
+"Wild bounce (ζ=0.15)",0.15
+"Underdamped (ζ=0.30)",0.3
+"Sporty (ζ=0.50)",0.5
+"Butterworth (ζ=0.707)",0.707
+"Critical (ζ=1.00)",1
+"Overdamped (ζ=1.50)",1.5

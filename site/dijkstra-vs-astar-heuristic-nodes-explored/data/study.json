@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 897,
+    "slug": "dijkstra-vs-astar-heuristic-nodes-explored",
+    "title": "A* vs. Dijkstra: Why a Simple Compass Cuts Search 4×",
+    "question": "If Dijkstra explores in a blind expanding circle, how many wasted tiles does A*’s Manhattan-distance heuristic skip on a city grid?",
+    "parent": "MargaGrid",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "weights": [
+    {
+      "name": "Dijkstra (blind, w=0)",
+      "w": 0.0
+    },
+    {
+      "name": "Timid A* (w=0.5)",
+      "w": 0.5
+    },
+    {
+      "name": "Optimal A* (w=1.0)",
+      "w": 1.0
+    },
+    {
+      "name": "Fast A* (w=1.5)",
+      "w": 1.5
+    },
+    {
+      "name": "Aggressive (w=2.0)",
+      "w": 2.0
+    },
+    {
+      "name": "Greedy (w=5.0)",
+      "w": 5.0
+    }
+  ]
+}

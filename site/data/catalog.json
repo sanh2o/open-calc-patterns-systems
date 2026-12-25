@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-patterns-systems",
+  "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (90)",
-  "count": 90,
+  "title": "Patterns & Digital Systems Studies (100)",
+  "count": 100,
   "studies": [
     {
       "num": 291,
@@ -2224,6 +2224,248 @@
       "tone": "plum",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 891,
+      "slug": "fft-nlogn-vs-dft-n-squared-audio-speedup",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "FFT vs. Naive DFT: The Algorithm That Built Modern Audio",
+      "question": "If you run a 1-second 44,100 Hz audio clip through a spectrum analyzer, how many TIMES faster is Cooley–Tukey FFT than textbook DFT?",
+      "hook": "Naive DFT burns ~N² complex multiply-adds while FFT needs just ~5·N·log₂(N)! At N = 65,536 (1.5",
+      "key_stat": "Naive DFT burns ~N² complex multiply-adds while FFT needs just ~5·N·log₂(N)! At N = 65,536 (1.5 s of CD audio!), FFT cuts 4.3 BILLION ops down to 5.2 million — an 819× speedup that powers MP3, Wi-Fi, MRI, and Radar!",
+      "blurb": "Compares exact operation counts and estimated CPU milliseconds between O(N²) DFT and O(N log₂ N) Cooley–Tukey FFT across audio & image sizes.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 892,
+      "slug": "pagerank-damping-factor-teleport-converge",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "PageRank Convergence: Why d = 0.85 Fixes Dead Ends",
+      "question": "How fast does a random web surfer settle into Google’s famous PageRank scores — and what happens if damping d hits 0.99?",
+      "hook": "Error shrinks by factor d every iteration (spectral gap = 1 − d)! At classic d = 0.85, 20 steps",
+      "key_stat": "Error shrinks by factor d every iteration (spectral gap = 1 − d)! At classic d = 0.85, 20 steps cut residual error to 3.9% (40 steps → 0.15%). At d = 0.99, you need ~300 steps — 15× slower convergence!",
+      "blurb": "Live 5-node directed web-graph PageRank power-iteration simulator tracking damping factor (d), stationary rank shares, and convergence iterations.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 893,
+      "slug": "kalman-filter-two-noisy-sensors-variance",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "Kalman Sensor Fusion: Better Than Either Sensor Alone",
+      "question": "If you fuse a noisy ±10 m GPS with a ±10 m radar, how accurate is the optimal Kalman blend — and what if one is ±2 m and the other ±20 m?",
+      "hook": "Inverse-variance fusion weights each sensor by 1 / σ² (Kalman gain K = σ₁² / (σ₁² + σ₂²))! Two",
+      "key_stat": "Inverse-variance fusion weights each sensor by 1 / σ² (Kalman gain K = σ₁² / (σ₁² + σ₂²))! Two equal ±10 m sensors shrink error to ±7.07 m (√2 better!); fusing ±2 m + ±20 m gives ±1.99 m — strictly beating the best sensor!",
+      "blurb": "Exact 1D Gaussian Kalman update fusing two independent sensors by inverse-variance weighting to compute optimal gain K, mean estimate, and fused σ.",
+      "parent": "RobotAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 894,
+      "slug": "ab-test-sample-size-minimum-detectable-lift",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "A/B Test Sample Size: Why Small Lifts Need Millions",
+      "question": "If a checkout button converts at 4.0% and you want to detect a genuine +5% relative lift (4.0% → 4.2%), how many visitors do you REALLY need?",
+      "hook": "Required sample size per variant explodes as 1 / δ²! Using Evan Miller’s exact rule n ≈ 16 ·",
+      "key_stat": "Required sample size per variant explodes as 1 / δ²! Using Evan Miller’s exact rule n ≈ 16 · p(1−p) / δ² (80% power, α = 5%): detecting 4% → 5% needs 15,360/arm, while 4.0% → 4.2% explodes 25× to ~153,600/arm (307k total!)",
+      "blurb": "Exact two-proportion z-test sample-size calculator (80% power, α=0.05) exposing the brutal 1/δ² inverse-square cost of chasing tiny conversion lifts.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 895,
+      "slug": "fourier-square-wave-gibbs-9pct-overshoot",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "Gibbs Phenomenon: The Stubborn 9% Fourier Ringing",
+      "question": "If you stack 1,000 smooth sine waves to build a razor-sharp square wave, why does an 8.95% spike NEVER go away?",
+      "hook": "Adding odd harmonics (4/π) Σ sin((2k−1)x)/(2k−1) hugs the flat top ever tighter — yet right",
+      "key_stat": "Adding odd harmonics (4/π) Σ sin((2k−1)x)/(2k−1) hugs the flat top ever tighter — yet right beside every jump cliff, the Wilbraham–Gibbs overshoot converges strictly to 1.08949 (+8.95% of jump height!), NEVER shrinking to zero!",
+      "blurb": "Live Fourier partial-sum simulator revealing the exact Wilbraham–Gibbs 8.95% ringing overshoot across N = 1 → 80 odd harmonics.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 896,
+      "slug": "rsa-key-bits-vs-gnfs-factoring-cliff",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "RSA Key Size Cliff: Why 2048-Bit RSA ≈ 112-Bit AES",
+      "question": "Why does bank-grade encryption need 2,048-bit RSA keys — when 128-bit AES is ALREADY stronger?",
+      "hook": "AES brute-force grows as 2ᵇ (linear in bits!), while RSA factoring yields to the",
+      "key_stat": "AES brute-force grows as 2ᵇ (linear in bits!), while RSA factoring yields to the sub-exponential General Number Field Sieve (GNFS)! Going 1,024 → 2,048 bits jumps security only from ~80 bits → ~112 bits — requiring 15,360-bit RSA to match 256-bit AES!",
+      "blurb": "Compares NIST SP 800-57 symmetric AES bit security against RSA modulus sizes (512 → 15,360 bits) under the sub-exponential GNFS curve.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 897,
+      "slug": "dijkstra-vs-astar-heuristic-nodes-explored",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "A* vs. Dijkstra: Why a Simple Compass Cuts Search 4×",
+      "question": "If Dijkstra explores in a blind expanding circle, how many wasted tiles does A*’s Manhattan-distance heuristic skip on a city grid?",
+      "hook": "On a clear 15×15 grid from corner to opposite corner, Dijkstra expands practically ALL 225",
+      "key_stat": "On a clear 15×15 grid from corner to opposite corner, Dijkstra expands practically ALL 225 nodes blindly! Exact admissible A* (w = 1.0) steers straight along the corridor — finding the exact optimal path dramatically faster!",
+      "blurb": "Interactive 15×15 city-grid pathfinding simulator comparing Dijkstra (w = 0), exact admissible A* (w = 1), and greedy weighted A* (w > 1).",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 898,
+      "slug": "bayesian-laplace-rule-of-succession-sunrise",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "Laplace’s Rule of Succession: Betting on Tomorrow’s Sunrise",
+      "question": "If a restaurant gets 5 out of 5 five-star reviews, is it really better than one with 95 out of 100?",
+      "hook": "Adding a uniform Beta(1,1) prior yields Laplace’s rule P(next = 1) = (k + 1) / (n + 2)! So 5/5",
+      "key_stat": "Adding a uniform Beta(1,1) prior yields Laplace’s rule P(next = 1) = (k + 1) / (n + 2)! So 5/5 scores just 85.7%, while 95/100 scores 94.1% — preventing small-sample hype automatically!",
+      "blurb": "Exact Beta-Binomial Bayesian posterior mean and shrinkage calculator comparing raw k/n ratios against Laplace's Rule of Succession.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 899,
+      "slug": "markov-absorbing-chain-expected-steps-math",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "Waiting for 'HH' vs 'HT': The Markov Chain Surprise",
+      "question": "If you flip a fair coin until you see 'HH' vs. 'HT', both look equally likely — so why does 'HH' take 6 flips while 'HT' takes only 4?",
+      "hook": "An absorbing Markov chain exposes the overlap trap! Missing on 'H' resets 'HH' completely back",
+      "key_stat": "An absorbing Markov chain exposes the overlap trap! Missing on 'H' resets 'HH' completely back to zero — while missing on 'H' keeps 'HT' halfway ready! Expected wait: HT = 4.0 flips, HH = 6.0 flips, HHH = 14.0 flips, HTH = 10.0 flips!",
+      "blurb": "Exact absorbing-Markov-chain waiting-time engine proving why self-overlapping coin patterns (HH, HHH) take strictly longer than non-overlapping ones (HT, HTH).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 900,
+      "slug": "pid-controller-damping-overshoot-ringing",
+      "chunk": 80,
+      "section": "BR",
+      "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+      "title": "PID Damping Ratio: Overshoot vs. Sluggish Settling",
+      "question": "If you crank up the proportional gain on a drone or thermostat too hard, how wildly does it overshoot and ring past its target?",
+      "hook": "Classic 2nd-order step response obeys overshoot M_p = exp(−πζ / √(1−ζ²))! At ζ = 0.20 (bouncy)",
+      "key_stat": "Classic 2nd-order step response obeys overshoot M_p = exp(−πζ / √(1−ζ²))! At ζ = 0.20 (bouncy), it slams +52.7% past target! At ζ = 0.707 (Butterworth sweet spot), overshoot drops to just 4.3% — and at ζ = 1.0 (critical damping), it lands dead-on with 0% bounce!",
+      "blurb": "Exact second-order underdamped/critical/overdamped PID step-response simulator visualizing overshoot %, settling time, and ringing across damping ζ.",
+      "parent": "RobotAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

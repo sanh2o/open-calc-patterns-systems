@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 896,
+    "slug": "rsa-key-bits-vs-gnfs-factoring-cliff",
+    "title": "RSA Key Size Cliff: Why 2048-Bit RSA ≈ 112-Bit AES",
+    "question": "Why does bank-grade encryption need 2,048-bit RSA keys — when 128-bit AES is ALREADY stronger?",
+    "parent": "Meta",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "keys": [
+    {
+      "name": "RSA-512 (broken 1999)",
+      "rsaBits": 512,
+      "secBits": 56
+    },
+    {
+      "name": "RSA-768 (broken 2009)",
+      "rsaBits": 768,
+      "secBits": 67
+    },
+    {
+      "name": "RSA-1024 (deprecated)",
+      "rsaBits": 1024,
+      "secBits": 80
+    },
+    {
+      "name": "RSA-2048 (web std)",
+      "rsaBits": 2048,
+      "secBits": 112
+    },
+    {
+      "name": "RSA-3072 (128-bit eq)",
+      "rsaBits": 3072,
+      "secBits": 128
+    },
+    {
+      "name": "RSA-15360 (256-bit eq)",
+      "rsaBits": 15360,
+      "secBits": 256
+    }
+  ]
+}

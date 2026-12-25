@@ -1,0 +1,7 @@
+name,pat,p
+"HT (non-overlap)","HT",0.5
+"HH (self-overlap!)","HH",0.5
+"HTT (len 3)","HTT",0.5
+"HTH (partial overlap)","HTH",0.5
+"HHH (full overlap!)","HHH",0.5
+"HHHH (len 4!)","HHHH",0.5

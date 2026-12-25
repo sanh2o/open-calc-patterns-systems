@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 892,
+    "slug": "pagerank-damping-factor-teleport-converge",
+    "title": "PageRank Convergence: Why d = 0.85 Fixes Dead Ends",
+    "question": "How fast does a random web surfer settle into Google’s famous PageRank scores — and what happens if damping d hits 0.99?",
+    "parent": "Meta",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "damps": [
+    {
+      "name": "Flat reset (d = 0.50)",
+      "d": 0.5
+    },
+    {
+      "name": "Fast mix (d = 0.70)",
+      "d": 0.7
+    },
+    {
+      "name": "Google classic (d = 0.85)",
+      "d": 0.85
+    },
+    {
+      "name": "Deep walk (d = 0.90)",
+      "d": 0.9
+    },
+    {
+      "name": "Slow mix (d = 0.95)",
+      "d": 0.95
+    },
+    {
+      "name": "Trapped surfer (d = 0.99)",
+      "d": 0.99
+    }
+  ]
+}

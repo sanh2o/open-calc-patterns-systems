@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 898,
+    "slug": "bayesian-laplace-rule-of-succession-sunrise",
+    "title": "Laplace’s Rule of Succession: Betting on Tomorrow’s Sunrise",
+    "question": "If a restaurant gets 5 out of 5 five-star reviews, is it really better than one with 95 out of 100?",
+    "parent": "KnowledgeAtlas",
+    "section": "BR",
+    "section_name": "Signals, Graphs, Bayes, Control & Mathematical Wonders V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "streaks": [
+    {
+      "name": "Brand new (0 / 0)",
+      "k": 0,
+      "n": 0
+    },
+    {
+      "name": "Tiny hype (1 / 1)",
+      "k": 1,
+      "n": 1
+    },
+    {
+      "name": "5-for-5 shop (5 / 5)",
+      "k": 5,
+      "n": 5
+    },
+    {
+      "name": "20-for-20 streak",
+      "k": 20,
+      "n": 20
+    },
+    {
+      "name": "Proven (95 / 100)",
+      "k": 95,
+      "n": 100
+    },
+    {
+      "name": "1-year sun (365 / 365)",
+      "k": 365,
+      "n": 365
+    }
+  ]
+}

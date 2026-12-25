@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>PID Damping Ratio: Overshoot vs. Sluggish Settling</title>
+<meta name="description" content="If you crank up the proportional gain on a drone or thermostat too hard, how wildly does it overshoot and ring past its target?">
+<meta property="og:title" content="PID Damping Ratio: Overshoot vs. Sluggish Settling">
+<meta property="og:description" content="If you crank up the proportional gain on a drone or thermostat too hard, how wildly does it overshoot and ring past its target?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #900 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V · RobotAtlas · GLOBAL</div>
+  <h1>If you crank up the proportional gain on a drone or thermostat too hard, how wildly does it overshoot and ring past its target?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Percent overshoot M_p = exp(−πζ / √(1−ζ²)) across damping ratios (ζ = 0.15 → 1.50)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Note ζ = 0.707 gives only 4.3% overshoot AND fastest 2%-band settling — engineers&#x27; favorite compromise!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Overshoot %, peak amplitude, and regime across 6 damping ratios</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Same exact equation runs <strong>car shock absorbers, quadcopter stabilizers, cruise control, and chemical reactors</strong>! Too little D (ζ=0.2) bounces endlessly; too much D (ζ=1.6) crawls like cold molasses.</p><p><strong>Congratulations — Tier 3 #900 complete!</strong> From Banzhaf voting power to PID damping, that's 100 fresh first-principles models.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>ζ = 0.707</strong> is the classic sweet spot: just <strong>4.3% overshoot</strong> and blazing settle time!</li><li><strong>ζ = 1.00</strong> (critical) lands squarely on target with zero bounce.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stepResponse, overshootPct } from './js/model.js';
+renderChrome({"brandMain": "M_p = exp(−πζ/√(1−ζ²))", "brandSub": "PID Damping #900", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const o20 = overshootPct(0.20), o707 = overshootPct(0.707);
+document.getElementById('thesis').innerHTML = `At <strong>ζ = 0.20</strong>, your controller slams <strong>+${fmt.pct(o20, 1)} past the target</strong> and oscillates wildly! Dial in <strong>ζ = 0.707</strong> (classic Butterworth) and overshoot shrinks to <strong>+${fmt.pct(o707, 1)}</strong> — reaching steady state fastest!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>+${fmt.pct(overshootPct(0.15), 1)}</b><span>Overshoot @ ζ=0.15</span></div><div class="kpi warn"><b>+${fmt.pct(overshootPct(0.5), 1)}</b><span>Overshoot @ ζ=0.50</span></div><div class="kpi good"><b>+${fmt.pct(o707, 1)}</b><span>Optimal @ ζ=0.707</span></div><div class="kpi good"><b>0.0%</b><span>Critical (ζ=1.00)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.72, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.regimes.forEach((rg, i) => {
+  const ov = overshootPct(rg.zeta), x = 58 + i * 100;
+  svg('rect', { x, y: sy(ov), width: 48, height: Math.max(2, 180 - sy(ov)), rx: 3, fill: ov > 0.15 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `ζ=${rg.zeta}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(ov) - 5, `${(ov * 100).toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Damping Regime</th><th class="n">ζ</th><th class="n">Overshoot %</th><th class="n">Peak y(t)</th></tr></thead><tbody>` + data.regimes.map(rg => {
+  const ov = overshootPct(rg.zeta);
+  return `<tr><td>${rg.name}</td><td class="n">${rg.zeta}</td><td class="n">+${fmt.pct(ov, 2)}</td><td class="n">${(1 + ov).toFixed(3)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

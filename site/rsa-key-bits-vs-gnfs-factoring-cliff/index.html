@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>RSA Key Size Cliff: Why 2048-Bit RSA ≈ 112-Bit AES</title>
+<meta name="description" content="Why does bank-grade encryption need 2,048-bit RSA keys — when 128-bit AES is ALREADY stronger?">
+<meta property="og:title" content="RSA Key Size Cliff: Why 2048-Bit RSA ≈ 112-Bit AES">
+<meta property="og:description" content="Why does bank-grade encryption need 2,048-bit RSA keys — when 128-bit AES is ALREADY stronger?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #896 · Signals, Graphs, Bayes, Control &amp; Mathematical Wonders V · Meta · GLOBAL</div>
+  <h1>Why does bank-grade encryption need 2,048-bit RSA keys — when 128-bit AES is ALREADY stronger?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Key bits required to reach equivalent security: RSA (terracotta!) vs. ECC (ochre) vs. AES (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">ECC-256 matches RSA-3072! That’s why modern TLS 1.3 and mobile devices ditched giant RSA keys for elliptic curves.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">NIST SP 800-57 symmetric security equivalence vs. raw GNFS log₂(ops)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why doesn't AES-128 suffer like RSA-128? Because AES keys have zero mathematical factoring structure — every extra bit strictly doubles brute force! Factoring large integers exploits algebraic sieves that grow dramatically sub-exponentially.</p><p>Note: large fault-tolerant quantum computers (Shor's algorithm) would break classical RSA & ECC alike — driving the shift to post-quantum lattice keys (ML-KEM / ML-DSA)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>RSA-3072 = ECC-256 = AES-128</strong> (classical security, pre-quantum!).</li><li>Classical RSA bloat grows super-fast past 2,048 bits — pushing modern crypto to lattices &amp; curves.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gnfsSecurityBits, eccBitsForSecurity } from './js/model.js';
+renderChrome({"brandMain": "GNFS: exp(c·b^(1/3)ln^(2/3))", "brandSub": "RSA vs. AES Bits", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `To match <strong>128-bit AES</strong> security, elliptic curves need just <strong>256 bits</strong> — while classical RSA swells <strong>12×</strong> to <strong>3,072 bits!</strong> Matching <strong>256-bit AES</strong> forces RSA all the way to <strong>15,360 bits!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>128 bits</b><span>AES symmetric key</span></div><div class="kpi warn"><b>256 bits</b><span>ECC equiv (2×)</span></div><div class="kpi bad"><b>3,072 bits</b><span>RSA equiv (24×!)</span></div><div class="kpi bad"><b>15,360 bits</b><span>RSA for AES-256</span></div>`;
+const W = 680, H = 220, sy = scale(0, 280, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.keys.forEach((k, i) => {
+  const x = 58 + i * 100;
+  svg('rect', { x, y: sy(k.secBits), width: 48, height: Math.max(2, 180 - sy(k.secBits)), rx: 3, fill: k.secBits < 112 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `RSA-${k.rsaBits}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(k.secBits) - 5, `${k.secBits}b`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Key Size</th><th class="n">RSA Bits</th><th class="n">NIST Equiv</th><th class="n">ECC Equiv</th><th class="n">GNFS log₂</th></tr></thead><tbody>` + data.keys.map(k => `<tr><td>${k.name}</td><td class="n">${k.rsaBits}</td><td class="n">${k.secBits}-bit</td><td class="n">${eccBitsForSecurity(k.secBits)}-bit</td><td class="n">${gnfsSecurityBits(k.rsaBits).toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>
