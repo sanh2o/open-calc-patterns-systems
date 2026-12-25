@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pareto, Lorenz &amp; Gini: The Exact Bridge From 80/20 to Inequality</title>
+<meta name="description" content="If the richest 20% own 80% of wealth (the classic Pareto rule), what exact Gini coefficient drops straight out of the math?">
+<meta property="og:title" content="Pareto, Lorenz &amp; Gini: The Exact Bridge From 80/20 to Inequality">
+<meta property="og:description" content="If the richest 20% own 80% of wealth (the classic Pareto rule), what exact Gini coefficient drops straight out of the math?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #999 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI · ScienceLedger · GLOBAL</div>
+  <h1>If the richest 20% own 80% of wealth (the classic Pareto rule), what exact Gini coefficient drops straight out of the math?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Continuous Pareto Gini coefficient G = 1 / (2α − 1) across 6 tail regimes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">G = 0 is perfect equality; G = 1 is one winner holding everything.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact Pareto α, Gini G, and shares owned by Top 20% and Top 1%</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Two completely different distributions can share the exact same Gini coefficient — yet knowing the power-law tail exponent α reveals how violently the top 1% pulls away!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>G = 1 / (2α − 1)</strong> links power-law tails straight to inequality.</li><li>The <strong>80/20 law (α = 1.161)</strong> yields <strong>G = 0.756</strong> and <strong>~53%</strong> for the top 1%.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { paretoGini, paretoTopShare, lorenzY, discreteGini } from './js/model.js';
+renderChrome({"brandMain": "G = 1 / (2α − 1)", "brandSub": "Pareto & Gini", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const g8020 = paretoGini(1.161), t20 = paretoTopShare(0.2, 1.161);
+document.getElementById('thesis').innerHTML = `Plug the classic <strong>80/20 rule</strong> (<strong>α = 1.161</strong>, top 20% own <strong>${fmt.pct(t20,1)}</strong>) into the exact Pareto bridge and Gini snaps straight to <strong>${g8020.toFixed(3)}</strong> — and the top 1% alone holds <strong>${fmt.pct(paretoTopShare(0.01,1.161),1)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>G = ${g8020.toFixed(3)}</b><span>80/20 Pareto</span></div><div class="kpi warn"><b>${fmt.pct(paretoTopShare(0.01,1.161),1)}</b><span>Top 1% share</span></div><div class="kpi good"><b>G = ${paretoGini(5).toFixed(3)}</b><span>α = 5.0 mild</span></div><div class="kpi"><b>α → 1</b><span>Winner-take-all</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.0, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.regimes.forEach((rg, i) => {
+  const gv = paretoGini(rg.alpha), x = 52 + i * 102;
+  svg('rect', { x, y: sy(gv), width: 46, height: Math.max(2, 180 - sy(gv)), rx: 3, fill: gv > 0.6 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `α=${rg.alpha}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(gv) - 5, gv.toFixed(2), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Regime</th><th class="n">α</th><th class="n">Gini G</th><th class="n">Top 20%</th><th class="n">Top 1%</th></tr></thead><tbody>` + data.regimes.map(rg => `<tr><td>${rg.name}</td><td class="n">${rg.alpha}</td><td class="n">${paretoGini(rg.alpha).toFixed(3)}</td><td class="n">${fmt.pct(paretoTopShare(0.2,rg.alpha),1)}</td><td class="n">${fmt.pct(paretoTopShare(0.01,rg.alpha),1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

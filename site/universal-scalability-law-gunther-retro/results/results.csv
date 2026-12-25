@@ -1,0 +1,8 @@
+n,label,amdahl,usl
+1,"Single node",1,1
+4,"4-node team",3.48,3.44
+8,"8-node cluster",5.93,5.69
+16,"16-node cluster",9.14,8.04
+32,"32-node near peak",12.55,9.03
+64,"64-node retrograde",15.42,7.82
+96,"96-node collapse",16.7,6.46

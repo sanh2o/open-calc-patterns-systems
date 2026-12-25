@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 995,
+    "slug": "exponential-backoff-full-jitter-retry",
+    "title": "Exponential Backoff + Full Jitter: Ending Thundering-Herd Storms",
+    "question": "When 10,000 clients retry a failed API call with plain exponential backoff, why do they still slam it down together in synchronized waves?",
+    "parent": "Meta",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "attempts": [
+    {
+      "n": 0,
+      "label": "Try 1"
+    },
+    {
+      "n": 1,
+      "label": "Try 2"
+    },
+    {
+      "n": 2,
+      "label": "Try 3"
+    },
+    {
+      "n": 3,
+      "label": "Try 4"
+    },
+    {
+      "n": 4,
+      "label": "Try 5"
+    },
+    {
+      "n": 5,
+      "label": "Try 6"
+    }
+  ]
+}

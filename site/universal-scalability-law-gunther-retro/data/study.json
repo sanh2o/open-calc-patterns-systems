@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "num": 996,
+    "slug": "universal-scalability-law-gunther-retro",
+    "title": "Universal Scalability Law: Why Adding More Servers Actually Slows You Down",
+    "question": "Amdahl's law only flattens out — so why do real databases and teams suffer retrograde throughput collapse after adding too many nodes?",
+    "parent": "Meta",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "nodes": [
+    {
+      "n": 1,
+      "label": "Single node",
+      "amdahl": 1.0,
+      "usl": 1.0
+    },
+    {
+      "n": 4,
+      "label": "4-node team",
+      "amdahl": 3.48,
+      "usl": 3.44
+    },
+    {
+      "n": 8,
+      "label": "8-node cluster",
+      "amdahl": 5.93,
+      "usl": 5.69
+    },
+    {
+      "n": 16,
+      "label": "16-node cluster",
+      "amdahl": 9.14,
+      "usl": 8.04
+    },
+    {
+      "n": 32,
+      "label": "32-node near peak",
+      "amdahl": 12.55,
+      "usl": 9.03
+    },
+    {
+      "n": 64,
+      "label": "64-node retrograde",
+      "amdahl": 15.42,
+      "usl": 7.82
+    },
+    {
+      "n": 96,
+      "label": "96-node collapse",
+      "amdahl": 16.7,
+      "usl": 6.46
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Kraft&#x27;s Inequality: The Bit-Budget Law Behind Prefix-Free Codes</title>
+<meta name="description" content="Adjust four codeword lengths and test Kraft legality">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #997 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI</div>
+  <h1>Adjust four codeword lengths and test Kraft legality</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>l₁ (p=0.50) <span class="v" id="l-1"></span></label><input id="r-1" type="range" min="1" max="4" step="1" value="1"></div>
+<div class="ctl"><label>l₂ (p=0.25) <span class="v" id="l-2"></span></label><input id="r-2" type="range" min="1" max="4" step="1" value="2"></div>
+<div class="ctl"><label>l₃ (p=0.125) <span class="v" id="l-3"></span></label><input id="r-3" type="range" min="1" max="4" step="1" value="3"></div>
+<div class="ctl"><label>l₄ (p=0.125) <span class="v" id="l-4"></span></label><input id="r-4" type="range" min="1" max="4" step="1" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Budget slice 2^(−lᵢ) spent by each symbol</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kraftSum, shannonEntropy, expectedLength } from './js/model.js';
+renderChrome({"brandMain": "Σ 2^(−lᵢ) ≤ 1", "brandSub": "Kraft Inequality", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=[1,2,3,4].map(i=>document.getElementById('r-'+i));
+function render() {
+  const lens=rs.map(x=>+x.value), probs=[0.5,0.25,0.125,0.125], k=kraftSum(lens), el=expectedLength(probs,lens), ok=k<=1+1e-9;
+  rs.forEach((x,i)=>document.getElementById('l-'+(i+1)).textContent=`${lens[i]} bit`);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${ok?'good':'bad'}"><b>${k.toFixed(3)}</b><span>Kraft sum</span></div><div class="kpi ${ok?'good':'bad'}"><b>${ok?'VALID':'ILLEGAL'}</b><span>Prefix code?</span></div><div class="kpi"><b>${el.toFixed(2)} b</b><span>Expected E[L]</span></div><div class="kpi warn"><b>1.75 b</b><span>Shannon H</span></div>`;
+  document.getElementById('cc-note').textContent = ok ? `Valid prefix tree exists! Redundancy above H = ${(el-1.75).toFixed(2)} bits/symbol.` : `Impossible! Total branch probability exceeds 100% — at least one codeword collides as a prefix.`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(1.1,k),48,W-24);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let cur=0; const cols=[COL.teal,COL.indigo,COL.ochre,COL.terra];
+  lens.forEach((L,i)=>{const w=Math.pow(2,-L); svg('rect',{x:sx(cur),y:55,width:Math.max(2,sx(cur+w)-sx(cur)),height:42,fill:cols[i]},g); cur+=w;});
+  svg('line',{x1:sx(1),y1:38,x2:sx(1),y2:114,stroke:COL.terra,'stroke-width':2,'stroke-dasharray':'4 3'},g);
+  text(g,sx(1),30,'Budget = 1.00',{'text-anchor':'middle','font-size':10,fill:COL.terra});
+}
+rs.forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

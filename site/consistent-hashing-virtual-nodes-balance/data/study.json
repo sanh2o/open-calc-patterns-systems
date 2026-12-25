@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 992,
+    "slug": "consistent-hashing-virtual-nodes-balance",
+    "title": "Consistent Hashing: Why 150 Virtual Nodes Tame Hot Shards",
+    "question": "If you drop K servers onto a circular hash ring with only 1 token each, how lopsided does traffic get — and how fast do virtual nodes flatten it?",
+    "parent": "Meta",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "vnodes": [
+    {
+      "v": 1,
+      "label": "1 vnode"
+    },
+    {
+      "v": 4,
+      "label": "4 vnodes"
+    },
+    {
+      "v": 16,
+      "label": "16 vnodes"
+    },
+    {
+      "v": 64,
+      "label": "64 vnodes"
+    },
+    {
+      "v": 150,
+      "label": "150 vnodes"
+    },
+    {
+      "v": 256,
+      "label": "256 vnodes"
+    }
+  ]
+}

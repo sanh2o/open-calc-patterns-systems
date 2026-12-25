@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Euler&#x27;s Identity: Watching the Taylor Spiral Land Exactly on −1</title>
+<meta name="description" content="Animate the complex Taylor spiral for any angle θ and term count N">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1000 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI</div>
+  <h1>Animate the complex Taylor spiral for any angle θ and term count N</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Angle θ (radians, π ≈ 3.14) <span class="v" id="l-th"></span></label><input id="r-th" type="range" min="0.5" max="6.28" step="0.02" value="3.14"></div>
+<div class="ctl"><label>Taylor terms N <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="24" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Partial-sum spiral landing on the unit circle</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { eulerPartialSum, eulerPiResidual } from './js/model.js';
+renderChrome({"brandMain": "e^(iπ) + 1 = 0", "brandSub": "Study #1000", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rth=document.getElementById('r-th'), rn=document.getElementById('r-n');
+function render() {
+  const th=+rth.value, n=+rn.value, res=eulerPartialSum(th,n);
+  document.getElementById('l-th').textContent=`${th.toFixed(2)} rad`; document.getElementById('l-n').textContent=`N = ${n}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${res.re.toFixed(5)}</b><span>Real Σ</span></div><div class="kpi"><b>${res.im.toFixed(5)}</b><span>Imag Σ</span></div><div class="kpi ${res.err<0.01?'good':'warn'}"><b>${res.err.toExponential(2)}</b><span>Error to e^(iθ)</span></div><div class="kpi"><b>(${Math.cos(th).toFixed(3)}, ${Math.sin(th).toFixed(3)})</b><span>Exact target</span></div>`;
+  document.getElementById('cc-note').textContent = `Because factorials k! eventually crush θᵏ for every finite angle θ, this spiral converges everywhere in the complex plane!`;
+  const host=clear(document.getElementById('cc')), W=560, H=200;
+  const maxR = Math.max(2.5, ...res.path.map(p=>Math.max(Math.abs(p.re),Math.abs(p.im))*1.1));
+  const sx=scale(-maxR,maxR,140,W-140), sy=scale(-maxR*0.65,maxR*0.65,180,20);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:sx(-maxR),y1:sy(0),x2:sx(maxR),y2:sy(0),stroke:COL.line2},g);
+  svg('line',{x1:sx(0),y1:sy(-maxR*0.65),x2:sx(0),y2:sy(maxR*0.65),stroke:COL.line2},g);
+  let d=''; res.path.forEach((pt,i)=>{d+=`${i===0?'M':'L'}${sx(pt.re)},${sy(pt.im)}`;});
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2},g);
+  svg('circle',{cx:sx(Math.cos(th)),cy:sy(Math.sin(th)),r:5.5,fill:COL.terra},g);
+  svg('circle',{cx:sx(res.re),cy:sy(res.im),r:4,fill:COL.indigo},g);
+}
+[rth,rn].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

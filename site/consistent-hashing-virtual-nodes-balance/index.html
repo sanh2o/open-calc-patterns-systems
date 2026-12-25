@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Consistent Hashing: Why 150 Virtual Nodes Tame Hot Shards</title>
+<meta name="description" content="If you drop K servers onto a circular hash ring with only 1 token each, how lopsided does traffic get — and how fast do virtual nodes flatten it?">
+<meta property="og:title" content="Consistent Hashing: Why 150 Virtual Nodes Tame Hot Shards">
+<meta property="og:description" content="If you drop K servers onto a circular hash ring with only 1 token each, how lopsided does traffic get — and how fast do virtual nodes flatten it?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #992 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI · Meta · GLOBAL</div>
+  <h1>If you drop K servers onto a circular hash ring with only 1 token each, how lopsided does traffic get — and how fast do virtual nodes flatten it?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Measured ring load CV (σ/μ, lower = flatter) across 8 servers</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact arc-length sums on a deterministic FNV-1a ring; V=150 hits ~8% CV.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Arc-length balance metrics for K=8 servers as virtual nodes scale</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Dynamo, Cassandra, and Redis-cluster patterns all rely on this exact 1/√V trick: cheap extra metadata in the ring eliminates catastrophic hot spots without losing minimal reshuffling!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Scaling <strong>K → K+1</strong> moves just <strong>1/(K+1)</strong> keys instead of <strong>K/(K+1)</strong>.</li><li><strong>V = 150–256 virtual nodes</strong> flattens shard skew below ~8% CV.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ringLoadStats, moduloReshuffleFraction, consistentReshuffleFraction } from './js/model.js';
+renderChrome({"brandMain": "σ/μ ≈ 1/√V", "brandSub": "Hash Ring Balance", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s1 = ringLoadStats(8, 1), s150 = ringLoadStats(8, 150);
+document.getElementById('thesis').innerHTML = `With <strong>1 token per server</strong> (K=8), the hottest shard eats <strong>${s1.maxRatio.toFixed(2)}×</strong> average load! Splitting each machine into <strong>150 virtual nodes</strong> drops the coefficient of variation from <strong>${fmt.pct(s1.cv,0)}</strong> down to <strong>${fmt.pct(s150.cv,1)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${s1.maxRatio.toFixed(2)}×</b><span>Max/avg (V=1)</span></div><div class="kpi good"><b>${s150.maxRatio.toFixed(2)}×</b><span>Max/avg (V=150)</span></div><div class="kpi good"><b>${fmt.pct(consistentReshuffleFraction(8),1)}</b><span>Keys moved (+1)</span></div><div class="kpi bad"><b>${fmt.pct(moduloReshuffleFraction(8),1)}</b><span>Modulo moved</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.0, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.vnodes.forEach((vn, i) => {
+  const st = ringLoadStats(8, vn.v), x = 52 + i * 102;
+  svg('rect', { x, y: sy(Math.min(1, st.cv)), width: 46, height: Math.max(2, 180 - sy(Math.min(1, st.cv))), rx: 3, fill: st.cv < 0.15 ? COL.teal : COL.terra }, g);
+  text(g, x + 23, 198, `V=${vn.v}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(Math.min(1, st.cv)) - 5, fmt.pct(st.cv, 0), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Virtual nodes</th><th class="n">CV (σ/μ)</th><th class="n">Max / Avg</th><th class="n">Min / Avg</th></tr></thead><tbody>` + data.vnodes.map(vn => {
+  const st = ringLoadStats(8, vn.v);
+  return `<tr><td>${vn.label}</td><td class="n">${fmt.pct(st.cv,1)}</td><td class="n">${st.maxRatio.toFixed(2)}×</td><td class="n">${st.minRatio.toFixed(2)}×</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

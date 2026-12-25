@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Skip Lists: Replacing Complex Tree Rotations With Coin Flips</title>
+<meta name="description" content="How can flipping a fair coin to build express lanes match red-black tree O(log n) search speed with zero rebalancing code?">
+<meta property="og:title" content="Skip Lists: Replacing Complex Tree Rotations With Coin Flips">
+<meta property="og:description" content="How can flipping a fair coin to build express lanes match red-black tree O(log n) search speed with zero rebalancing code?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #993 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI · Meta · GLOBAL</div>
+  <h1>How can flipping a fair coin to build express lanes match red-black tree O(log n) search speed with zero rebalancing code?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected max tower height E[H] for n = 1,000,000 keys</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Redis uses p = 0.25 to trim memory to 1.33 pointers/node while keeping lookups blazingly fast.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Skip-list pointers/node, height @1M, and search-work proxy by p</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Skip lists are one of the most joyful surprises in computer science: replace tricky red-black tree rotations with independent coin flips, and the math guarantees balanced O(log n) speed forever!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>p = 1/2</strong> gives <strong>2.00 ptrs/node</strong>; Redis's <strong>p = 1/4</strong> uses just <strong>1.33</strong>.</li><li>Search work hits its theoretical minimum at <strong>p = 1/e ≈ 0.368</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { avgPointersPerNode, expectedMaxHeight, approxSearchSteps } from './js/model.js';
+renderChrome({"brandMain": "E[H] ≈ log_{1/p}(n)", "brandSub": "Skip Lists", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const hHalf = expectedMaxHeight(1e6, 0.5), hQ = expectedMaxHeight(1e6, 0.25);
+document.getElementById('thesis').innerHTML = `Flip a fair coin (<strong>p = 1/2</strong>) for <strong>1 million keys</strong> and the tallest tower averages just <strong>${hHalf.toFixed(1)} levels</strong> with <strong>2.00 pointers/node</strong>. Redis drops to <strong>p = 1/4</strong> — shrinking height to <strong>${hQ.toFixed(1)}</strong> and pointers to just <strong>1.33/node</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${hHalf.toFixed(1)}</b><span>Max height p=½</span></div><div class="kpi good"><b>${hQ.toFixed(1)}</b><span>Max height p=¼</span></div><div class="kpi warn"><b>1.33</b><span>Ptrs/node p=¼</span></div><div class="kpi"><b>p = 1/e</b><span>Min steps</span></div>`;
+const W = 680, H = 220, sy = scale(0, 24, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.probs.forEach((pr, i) => {
+  const h = expectedMaxHeight(1e6, pr.p), x = 60 + i * 120;
+  svg('rect', { x, y: sy(h), width: 52, height: Math.max(2, 180 - sy(h)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, pr.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(h) - 5, `${h.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Probability p</th><th class="n">Ptrs / node</th><th class="n">E[H] @1M</th><th class="n">Step proxy @1M</th></tr></thead><tbody>` + data.probs.map(pr => `<tr><td>${pr.name}</td><td class="n">${avgPointersPerNode(pr.p).toFixed(2)}</td><td class="n">${expectedMaxHeight(1e6,pr.p).toFixed(1)}</td><td class="n">${approxSearchSteps(1e6,pr.p).toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

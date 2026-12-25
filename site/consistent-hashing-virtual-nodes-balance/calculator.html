@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Consistent Hashing: Why 150 Virtual Nodes Tame Hot Shards</title>
+<meta name="description" content="Vary cluster size K and virtual nodes per server V">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #992 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI</div>
+  <h1>Vary cluster size K and virtual nodes per server V</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cluster servers K <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="3" max="24" step="1" value="8"></div>
+<div class="ctl"><label>Virtual nodes per server V <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="1" max="256" step="1" value="150"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Key reshuffle on +1 server: modulo hash vs. consistent ring</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ringLoadStats, moduloReshuffleFraction, consistentReshuffleFraction } from './js/model.js';
+renderChrome({"brandMain": "σ/μ ≈ 1/√V", "brandSub": "Hash Ring Balance", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rk=document.getElementById('r-k'), rv=document.getElementById('r-v');
+function render() {
+  const k=+rk.value, v=+rv.value, st=ringLoadStats(k,v);
+  const cm=consistentReshuffleFraction(k), mm=moduloReshuffleFraction(k);
+  document.getElementById('l-k').textContent=k; document.getElementById('l-v').textContent=v;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${st.cv<0.15?'good':'warn'}"><b>${fmt.pct(st.cv,1)}</b><span>Load CV</span></div><div class="kpi"><b>${st.maxRatio.toFixed(2)}×</b><span>Hottest shard</span></div><div class="kpi good"><b>${fmt.pct(cm,1)}</b><span>Ring moved</span></div><div class="kpi bad"><b>${fmt.pct(mm,1)}</b><span>Mod moved</span></div>`;
+  document.getElementById('cc-note').textContent = `Because variance averages over V independent random arcs, σ/μ shrinks cleanly like 1/√V!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,1,130,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Consistent ring',cm,COL.teal],['Naive modulo',mm,COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=42+i*52;
+    svg('rect',{x:130,y,width:Math.max(4,sx(val)-130),height:28,rx:3,fill:col},g);
+    text(g,122,y+19,nm,{'text-anchor':'end','font-size':11});
+    text(g,sx(val)+6,y+19,fmt.pct(val,1),{'font-size':10});
+  });
+}
+[rk,rv].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

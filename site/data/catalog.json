@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (100)",
-  "count": 100,
+  "title": "Patterns & Digital Systems Studies (110)",
+  "count": 110,
   "studies": [
     {
       "num": 291,
@@ -2464,6 +2464,246 @@
         "GLOBAL"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 991,
+      "slug": "b-tree-vs-binary-tree-disk-io-depth-law",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "B-Tree vs. Binary Tree: Finding 1 Record in 1 Billion in 3 Disk Reads",
+      "question": "Why do Postgres, SQLite, and MySQL store indexes in fat 1,000-way B-trees instead of simple binary search trees?",
+      "hook": "Across 1 billion rows, a balanced binary tree needs 30 random pointer hops (30 SSD/disk",
+      "key_stat": "Across 1 billion rows, a balanced binary tree needs 30 random pointer hops (30 SSD/disk seeks!). A B-tree with branching factor B = 1,000 resolves the exact same lookup in just 3 levels — a 10× I/O collapse!",
+      "blurb": "Database index depth calculator comparing integer-exact B-tree fanout height against binary tree height from 1K to 1T records.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 992,
+      "slug": "consistent-hashing-virtual-nodes-balance",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Consistent Hashing: Why 150 Virtual Nodes Tame Hot Shards",
+      "question": "If you drop K servers onto a circular hash ring with only 1 token each, how lopsided does traffic get — and how fast do virtual nodes flatten it?",
+      "hook": "Adding just 1 server to a naive modulo hash reshuffles ~89% of keys. Consistent hashing moves",
+      "key_stat": "Adding just 1 server to a naive modulo hash reshuffles ~89% of keys. Consistent hashing moves only 1/K — and placing V = 150 virtual nodes per server cuts load standard deviation from ~90% down to ~8%!",
+      "blurb": "Deterministic consistent-hash ring simulator measuring shard imbalance (CV & max/avg) as virtual nodes V grow from 1 to 256.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 993,
+      "slug": "skip-list-probabilistic-log-n-height-law",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Skip Lists: Replacing Complex Tree Rotations With Coin Flips",
+      "question": "How can flipping a fair coin to build express lanes match red-black tree O(log n) search speed with zero rebalancing code?",
+      "hook": "Across 1 million keys with coin probability p = 1/2, the expected tallest express lane is only",
+      "key_stat": "Across 1 million keys with coin probability p = 1/2, the expected tallest express lane is only ~20.3 levels high — and average pointer count per node is exact 1 / (1 − p) = 2.0!",
+      "blurb": "Exact probabilistic skip-list geometry calculator computing expected max height, average pointers/node, and search comparisons.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 994,
+      "slug": "cuckoo-hashing-two-tables-load-threshold",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Cuckoo Hashing: Two Hash Choices Unlock O(1) Worst-Case Lookups",
+      "question": "Why does jumping from k = 2 to k = 3 hash choices rocket a cuckoo table's usable capacity from 50% straight to 91.8%?",
+      "hook": "Classic 2-choice cuckoo hashing delivers exact O(1) worst-case lookups (just 2 array reads!)",
+      "key_stat": "Classic 2-choice cuckoo hashing delivers exact O(1) worst-case lookups (just 2 array reads!), hitting a hard phase cliff at 50% load. Add a 3rd hash choice and capacity leaps straight to 91.8% — 97.7% at k = 4!",
+      "blurb": "Cuckoo-hashing phase-threshold explorer comparing k-choice capacity cliffs and linear-probing average lookup probes.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 995,
+      "slug": "exponential-backoff-full-jitter-retry",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Exponential Backoff + Full Jitter: Ending Thundering-Herd Storms",
+      "question": "When 10,000 clients retry a failed API call with plain exponential backoff, why do they still slam it down together in synchronized waves?",
+      "hook": "Plain exponential backoff aligns clients into lockstep spikes (1s, 2s, 4s, 8s…). AWS's Full",
+      "key_stat": "Plain exponential backoff aligns clients into lockstep spikes (1s, 2s, 4s, 8s…). AWS's Full Jitter draws uniformly from [0, cap] — cutting average wait time by exact 50% and flattening peak server spikes dramatically!",
+      "blurb": "Retry-backoff calculator comparing deterministic exponential, Equal Jitter, and Full Jitter expected wait times across attempts.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 996,
+      "slug": "universal-scalability-law-gunther-retro",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Universal Scalability Law: Why Adding More Servers Actually Slows You Down",
+      "question": "Amdahl's law only flattens out — so why do real databases and teams suffer retrograde throughput collapse after adding too many nodes?",
+      "hook": "Gunther's Universal Scalability Law adds one quadratic term β·N·(N−1) for cross-talk coherency!",
+      "key_stat": "Gunther's Universal Scalability Law adds one quadratic term β·N·(N−1) for cross-talk coherency! With contention α = 0.05 and coherency β = 0.001, throughput peaks at N* = 30 nodes (10.3×) — adding 60 nodes actually crashes it back down!",
+      "blurb": "Gunther USL throughput model contrasting ideal linear, Amdahl contention, and quadratic coherency retrograde collapse.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 997,
+      "slug": "shannon-fano-kraft-inequality-bit-budget",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Kraft's Inequality: The Bit-Budget Law Behind Prefix-Free Codes",
+      "question": "Why can't a compression algorithm give every frequent symbol a 1-bit code without mathematically running out of room?",
+      "hook": "Every prefix-free binary code must obey Kraft's strict budget: Σ 2^(−lᵢ) ≤ 1! Spend a 1-bit",
+      "key_stat": "Every prefix-free binary code must obey Kraft's strict budget: Σ 2^(−lᵢ) ≤ 1! Spend a 1-bit code and half your entire universe (0.50) is gone forever — spend 2 bits and you spend a quarter (0.25)!",
+      "blurb": "Information-theory bit-budget calculator verifying Kraft sum, Shannon entropy H(X), and expected code length redundancy.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 998,
+      "slug": "kaplan-meier-censored-survival-estimator",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Kaplan–Meier Survival Curves: Handling Patients Who Leave Early",
+      "question": "If half of your clinical-trial patients drop out before the study ends, why do naive averages lie wildly — and how does Kaplan–Meier rescue the curve?",
+      "hook": "Kaplan–Meier updates survival probability only at observed event times by multiplying (1 −",
+      "key_stat": "Kaplan–Meier updates survival probability only at observed event times by multiplying (1 − dᵢ/nᵢ), removing censored dropouts cleanly from the at-risk denominator nᵢ — keeping every observed month strictly unbiased!",
+      "blurb": "Exact Kaplan–Meier product-limit survival estimator with Greenwood standard error handling right-censored observations.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 999,
+      "slug": "pareto-lorenz-curve-gini-coefficient-law",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Pareto, Lorenz & Gini: The Exact Bridge From 80/20 to Inequality",
+      "question": "If the richest 20% own 80% of wealth (the classic Pareto rule), what exact Gini coefficient drops straight out of the math?",
+      "hook": "For a Pareto distribution with shape α, the exact Lorenz curve is L(p) = 1 − (1−p)^(1 − 1/α)",
+      "key_stat": "For a Pareto distribution with shape α, the exact Lorenz curve is L(p) = 1 − (1−p)^(1 − 1/α) and Gini is exact G = 1 / (2α − 1)! The famous 80/20 law (α = 1.161) locks in Gini = 0.756!",
+      "blurb": "Exact Pareto-Lorenz inequality calculator bridging Pareto tail exponent α, top-20% share, and discrete/continuous Gini coefficient.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1000,
+      "slug": "euler-identity-taylor-series-convergence",
+      "chunk": 90,
+      "section": "CB",
+      "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+      "title": "Euler's Identity: Watching the Taylor Spiral Land Exactly on −1",
+      "question": "How many terms of Σ (iπ)ⁿ / n! does it take for a complex spiral to land straight on (−1, 0) to 15 decimal digits?",
+      "hook": "Study #1000 celebrates mathematics' most luminous equation: e^(iπ) + 1 = 0! By term n = 10 the",
+      "key_stat": "Study #1000 celebrates mathematics' most luminous equation: e^(iπ) + 1 = 0! By term n = 10 the spiral hits (−1, 0) within 0.009 — by term n = 22 it locks onto −1 to better than 10⁻¹⁰ precision!",
+      "blurb": "Interactive complex-plane Taylor-series spiral showing Σ (iθ)ⁿ / n! converging onto e^(iθ) = cos θ + i sin θ, starring θ = π.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

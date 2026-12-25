@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "num": 1000,
+    "slug": "euler-identity-taylor-series-convergence",
+    "title": "Euler's Identity: Watching the Taylor Spiral Land Exactly on −1",
+    "question": "How many terms of Σ (iπ)ⁿ / n! does it take for a complex spiral to land straight on (−1, 0) to 15 decimal digits?",
+    "parent": "KnowledgeAtlas",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "terms": [
+    {
+      "label": "N = 2",
+      "n": 2,
+      "re_pi": -3.9348,
+      "im_pi": 3.1416,
+      "abs_err": 4.3
+    },
+    {
+      "label": "N = 4",
+      "n": 4,
+      "re_pi": 0.1239,
+      "im_pi": -2.0261,
+      "abs_err": 2.32
+    },
+    {
+      "label": "N = 6",
+      "n": 6,
+      "re_pi": -1.2114,
+      "im_pi": 0.524,
+      "abs_err": 0.565
+    },
+    {
+      "label": "N = 8",
+      "n": 8,
+      "re_pi": -0.976,
+      "im_pi": -0.0752,
+      "abs_err": 0.0789
+    },
+    {
+      "label": "N = 10",
+      "n": 10,
+      "re_pi": -1.0018,
+      "im_pi": 0.0069,
+      "abs_err": 0.00716
+    },
+    {
+      "label": "N = 14",
+      "n": 14,
+      "re_pi": -1.0,
+      "im_pi": 0.0,
+      "abs_err": 2.15e-05
+    },
+    {
+      "label": "N = 20",
+      "n": 20,
+      "re_pi": -1.0,
+      "im_pi": 0.0,
+      "abs_err": 5.34e-10
+    }
+  ]
+}

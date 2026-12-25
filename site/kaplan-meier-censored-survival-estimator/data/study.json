@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "num": 998,
+    "slug": "kaplan-meier-censored-survival-estimator",
+    "title": "Kaplan–Meier Survival Curves: Handling Patients Who Leave Early",
+    "question": "If half of your clinical-trial patients drop out before the study ends, why do naive averages lie wildly — and how does Kaplan–Meier rescue the curve?",
+    "parent": "ScienceLedger",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cohort": [
+    {
+      "label": "Month 2",
+      "t": 2,
+      "d": 1,
+      "c": 1,
+      "note": "Early event + dropout"
+    },
+    {
+      "label": "Month 5",
+      "t": 5,
+      "d": 2,
+      "c": 2,
+      "note": "Two events, two censored"
+    },
+    {
+      "label": "Month 8",
+      "t": 8,
+      "d": 1,
+      "c": 3,
+      "note": "Heavy mid-study censoring"
+    },
+    {
+      "label": "Month 12",
+      "t": 12,
+      "d": 2,
+      "c": 2,
+      "note": "One-year checkpoint"
+    },
+    {
+      "label": "Month 18",
+      "t": 18,
+      "d": 1,
+      "c": 4,
+      "note": "Late dropouts"
+    },
+    {
+      "label": "Month 24",
+      "t": 24,
+      "d": 1,
+      "c": 0,
+      "note": "End of follow-up"
+    }
+  ]
+}

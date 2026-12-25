@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 991,
+    "slug": "b-tree-vs-binary-tree-disk-io-depth-law",
+    "title": "B-Tree vs. Binary Tree: Finding 1 Record in 1 Billion in 3 Disk Reads",
+    "question": "Why do Postgres, SQLite, and MySQL store indexes in fat 1,000-way B-trees instead of simple binary search trees?",
+    "parent": "Meta",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scales": [
+    {
+      "name": "1,000 rows",
+      "n": 1000.0
+    },
+    {
+      "name": "1 million rows",
+      "n": 1000000.0
+    },
+    {
+      "name": "100 million",
+      "n": 100000000.0
+    },
+    {
+      "name": "1 billion rows",
+      "n": 1000000000.0
+    },
+    {
+      "name": "100 billion",
+      "n": 100000000000.0
+    },
+    {
+      "name": "1 trillion rows",
+      "n": 1000000000000.0
+    }
+  ]
+}

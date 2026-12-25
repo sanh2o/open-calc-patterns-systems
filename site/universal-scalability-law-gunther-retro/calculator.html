@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Universal Scalability Law: Why Adding More Servers Actually Slows You Down</title>
+<meta name="description" content="Adjust serial contention α and quadratic coherency β">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #996 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI</div>
+  <h1>Adjust serial contention α and quadratic coherency β</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Contention α <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0.00" max="0.20" step="0.01" value="0.05"></div>
+<div class="ctl"><label>Coherency β (×1000) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0.0" max="5.0" step="0.2" value="1.0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">USL throughput curve across N = 1 → 80 nodes</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { uslThroughput, uslPeakNodes, amdahlThroughput } from './js/model.js';
+renderChrome({"brandMain": "N / (1+α(N−1)+βN(N−1))", "brandSub": "Gunther USL", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra=document.getElementById('r-a'), rb=document.getElementById('r-b');
+function render() {
+  const a=+ra.value, b=+rb.value/1000, pk=uslPeakNodes(a,b);
+  const pkVal=Number.isFinite(pk)?uslThroughput(pk,a,b):(1/Math.max(1e-6,a));
+  document.getElementById('l-a').textContent=a.toFixed(2); document.getElementById('l-b').textContent=b.toFixed(4);
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${Number.isFinite(pk)?pk.toFixed(1):'∞'}</b><span>Peak N*</span></div><div class="kpi good"><b>${Number.isFinite(pk)?pkVal.toFixed(1)+'×':'∞'}</b><span>Max speedup</span></div><div class="kpi"><b>${uslThroughput(64,a,b).toFixed(1)}×</b><span>At N=64</span></div><div class="kpi bad"><b>${a>0?(1/a).toFixed(1)+'×':'∞'}</b><span>Amdahl cap</span></div>`;
+  document.getElementById('cc-note').textContent = `This is Brooks's Law in equation form: N(N−1) communication overhead eventually swamps extra hands!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(1,80,48,W-20), sy=scale(0,Math.max(10,Math.min(50,pkVal*1.2)),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let n=1;n<=80;n+=2) d+=`${n===1?'M':'L'}${sx(n)},${sy(Math.min(50,uslThroughput(n,a,b)))}`;
+  svg('path',{d,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  text(g,W/2,155,'Nodes N (1 → 80)',{'text-anchor':'middle','font-size':10});
+}
+[ra,rb].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

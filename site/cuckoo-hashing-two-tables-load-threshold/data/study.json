@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "num": 994,
+    "slug": "cuckoo-hashing-two-tables-load-threshold",
+    "title": "Cuckoo Hashing: Two Hash Choices Unlock O(1) Worst-Case Lookups",
+    "question": "Why does jumping from k = 2 to k = 3 hash choices rocket a cuckoo table's usable capacity from 50% straight to 91.8%?",
+    "parent": "Meta",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "choices": [
+    {
+      "k": 2,
+      "threshold": 0.5
+    },
+    {
+      "k": 3,
+      "threshold": 0.9179
+    },
+    {
+      "k": 4,
+      "threshold": 0.9768
+    },
+    {
+      "k": 5,
+      "threshold": 0.9924
+    },
+    {
+      "k": 6,
+      "threshold": 0.9974
+    }
+  ]
+}

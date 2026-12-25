@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Kraft&#x27;s Inequality: The Bit-Budget Law Behind Prefix-Free Codes</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #997</div>
+  <h1>How Kraft&#x27;s Inequality: The Bit-Budget Law Behind Prefix-Free Codes is computed</h1>
+  <p class="thesis">Evaluates Kraft sum Σ2^(−lᵢ), Shannon entropy −Σpᵢlog₂pᵢ, and expected codeword length Σpᵢlᵢ for arbitrary binary prefix assignments.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Σ 2^(−lᵢ) ≤ 1 &nbsp;·&nbsp; H(X) ≤ E[L] < H(X) + 1</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kraft, L. G. (1949), MIT Thesis; Shannon, C. E. (1948), Bell Syst. Tech. J.:</strong> Foundational prefix-code budget and entropy bound.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Arithmetic/ANS coding achieves fractional-bit lengths per symbol without integer rounding.</li><li>Ignores model-description overhead for tiny files.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Σ 2^(−lᵢ) ≤ 1", "brandSub": "Kraft Inequality", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

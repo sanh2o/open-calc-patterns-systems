@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "num": 993,
+    "slug": "skip-list-probabilistic-log-n-height-law",
+    "title": "Skip Lists: Replacing Complex Tree Rotations With Coin Flips",
+    "question": "How can flipping a fair coin to build express lanes match red-black tree O(log n) search speed with zero rebalancing code?",
+    "parent": "Meta",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "probs": [
+    {
+      "name": "p = 1/2 (classic)",
+      "p": 0.5
+    },
+    {
+      "name": "p = 1/e (optimal)",
+      "p": 0.36787944123356736
+    },
+    {
+      "name": "p = 1/4 (Redis)",
+      "p": 0.25
+    },
+    {
+      "name": "p = 1/8",
+      "p": 0.125
+    },
+    {
+      "name": "p = 1/16",
+      "p": 0.0625
+    }
+  ]
+}

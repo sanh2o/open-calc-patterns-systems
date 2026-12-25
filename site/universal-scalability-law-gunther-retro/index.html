@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Universal Scalability Law: Why Adding More Servers Actually Slows You Down</title>
+<meta name="description" content="Amdahl&#x27;s law only flattens out — so why do real databases and teams suffer retrograde throughput collapse after adding too many nodes?">
+<meta property="og:title" content="Universal Scalability Law: Why Adding More Servers Actually Slows You Down">
+<meta property="og:description" content="Amdahl&#x27;s law only flattens out — so why do real databases and teams suffer retrograde throughput collapse after adding too many nodes?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #996 · Algorithms, Information Theory, Distributed Systems &amp; Mathematical Wonders VI · Meta · GLOBAL</div>
+  <h1>Amdahl&#x27;s law only flattens out — so why do real databases and teams suffer retrograde throughput collapse after adding too many nodes?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative throughput: Amdahl (slate, β=0) vs. Gunther USL (terracotta, α=0.05, β=0.001)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Quadratic coherency traffic turns flat Amdahl ceilings into painful retrograde downturns.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Amdahl vs. USL speedup across 1 → 96 nodes (α = 0.05, β = 0.001)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every distributed lock, consensus round, and Slack thread hides a β·N(N−1) term — that's why shaving coherency beats doubling cluster size every single time!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>N* = √((1−α)/β)</strong> marks the exact turning point before retrograde slowdown.</li><li>Adding nodes past <strong>N*</strong> pays N² coordination tax for linear work.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { uslThroughput, uslPeakNodes, amdahlThroughput } from './js/model.js';
+renderChrome({"brandMain": "N / (1+α(N−1)+βN(N−1))", "brandSub": "Gunther USL", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pk = uslPeakNodes(0.05, 0.001), pkC = uslThroughput(pk, 0.05, 0.001), c96 = uslThroughput(96, 0.05, 0.001);
+document.getElementById('thesis').innerHTML = `Under Amdahl's law (<strong>α = 0.05</strong>), more servers always help a little. Add just <strong>β = 0.001</strong> cache-coherency crosstalk and throughput peaks at <strong>${pk.toFixed(0)} nodes (${pkC.toFixed(1)}×)</strong> — scaling to 96 nodes actually drops you back to <strong>${c96.toFixed(1)}×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${pk.toFixed(0)} nodes</b><span>Peak N*</span></div><div class="kpi good"><b>${pkC.toFixed(1)}×</b><span>Peak speedup</span></div><div class="kpi bad"><b>${c96.toFixed(1)}×</b><span>At 96 nodes</span></div><div class="kpi"><b>20.0×</b><span>Amdahl ceiling</span></div>`;
+const W = 680, H = 220, sx = scale(1, 96, 52, W - 24), sy = scale(0, 20, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+let da = '', du = '';
+for (let n = 1; n <= 96; n += 2) { da += `${n===1?'M':'L'}${sx(n)},${sy(amdahlThroughput(n,0.05))}`; du += `${n===1?'M':'L'}${sx(n)},${sy(uslThroughput(n,0.05,0.001))}`; }
+svg('path', { d: da, fill: 'none', stroke: COL.line2, 'stroke-width': 2, 'stroke-dasharray': '5 3' }, g);
+svg('path', { d: du, fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('circle', { cx: sx(pk), cy: sy(pkC), r: 5, fill: COL.teal }, g);
+text(g, sx(pk), sy(pkC) - 9, `Peak N* ≈ ${pk.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 10, fill: COL.teal });
+text(g, W/2, 202, 'Nodes / engineers N (1 → 96)', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Nodes N</th><th class="n">Amdahl (β=0)</th><th class="n">USL (β=0.001)</th><th class="n">Loss vs Amdahl</th></tr></thead><tbody>` + data.nodes.map(nd => {
+  const a=amdahlThroughput(nd.n,0.05), u=uslThroughput(nd.n,0.05,0.001);
+  return `<tr><td>${nd.n}</td><td class="n">${a.toFixed(2)}×</td><td class="n">${u.toFixed(2)}×</td><td class="n">${fmt.pct((a-u)/a,1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

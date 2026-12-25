@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "num": 997,
+    "slug": "shannon-fano-kraft-inequality-bit-budget",
+    "title": "Kraft's Inequality: The Bit-Budget Law Behind Prefix-Free Codes",
+    "question": "Why can't a compression algorithm give every frequent symbol a 1-bit code without mathematically running out of room?",
+    "parent": "ScienceLedger",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "codes": [
+    {
+      "name": "Fixed 2-bit (4 sym)",
+      "lengths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "probs": [
+        0.5,
+        0.25,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "Optimal Huffman",
+      "lengths": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "probs": [
+        0.5,
+        0.25,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "Over-packed (illegal)",
+      "lengths": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "probs": [
+        0.5,
+        0.25,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "Under-used (wasteful)",
+      "lengths": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "probs": [
+        0.5,
+        0.25,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "Skewed 5-symbol",
+      "lengths": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "probs": [
+        0.5,
+        0.25,
+        0.125,
+        0.0625,
+        0.0625
+      ]
+    }
+  ]
+}

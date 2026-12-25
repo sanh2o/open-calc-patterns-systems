@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 999,
+    "slug": "pareto-lorenz-curve-gini-coefficient-law",
+    "title": "Pareto, Lorenz & Gini: The Exact Bridge From 80/20 to Inequality",
+    "question": "If the richest 20% own 80% of wealth (the classic Pareto rule), what exact Gini coefficient drops straight out of the math?",
+    "parent": "ScienceLedger",
+    "section": "CB",
+    "section_name": "Algorithms, Information Theory, Distributed Systems & Mathematical Wonders VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "regimes": [
+    {
+      "name": "Equal utopia",
+      "alpha": 5.0
+    },
+    {
+      "name": "Mild skew",
+      "alpha": 2.5
+    },
+    {
+      "name": "Moderate skew",
+      "alpha": 1.8
+    },
+    {
+      "name": "Heavy wealth",
+      "alpha": 1.5
+    },
+    {
+      "name": "80/20 Pareto",
+      "alpha": 1.161
+    },
+    {
+      "name": "Extreme winner",
+      "alpha": 1.05
+    }
+  ]
+}
