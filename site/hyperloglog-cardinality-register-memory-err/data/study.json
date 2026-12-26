@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 1096,
+    "slug": "hyperloglog-cardinality-register-memory-err",
+    "title": "HyperLogLog: Counting 1 Billion Unique Users in Just 12 Kilobytes",
+    "question": "How does Redis or BigQuery count a BILLION distinct visitor IDs using 12 KB of RAM instead of a 32 GB hash set?",
+    "parent": "Meta",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "configs": [
+    {
+      "label": "p=8 (256 reg)",
+      "p": 8
+    },
+    {
+      "label": "p=10 (1,024 reg)",
+      "p": 10
+    },
+    {
+      "label": "p=12 (4,096 reg)",
+      "p": 12
+    },
+    {
+      "label": "p=14 (Redis 12 KB)",
+      "p": 14
+    },
+    {
+      "label": "p=16 (65k reg)",
+      "p": 16
+    },
+    {
+      "label": "p=18 (262k reg)",
+      "p": 18
+    }
+  ]
+}

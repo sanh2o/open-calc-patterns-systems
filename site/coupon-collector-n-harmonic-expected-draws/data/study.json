@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 1094,
+    "slug": "coupon-collector-n-harmonic-expected-draws",
+    "title": "Coupon Collector: Why Completing a 100-Card Set Takes ~519 Packs",
+    "question": "If a cereal box hides 1 of 100 equal-odds stickers, how many boxes do you have to buy on average just to snag the very LAST missing one?",
+    "parent": "KnowledgeAtlas",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sets": [
+    {
+      "name": "6-sided die",
+      "n": 6
+    },
+    {
+      "name": "10 cards",
+      "n": 10
+    },
+    {
+      "name": "20 cards",
+      "n": 20
+    },
+    {
+      "name": "50 stickers",
+      "n": 50
+    },
+    {
+      "name": "100 stickers",
+      "n": 100
+    },
+    {
+      "name": "151 Pokédex",
+      "n": 151
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (110)",
-  "count": 110,
+  "title": "Patterns & Digital Systems Studies (120)",
+  "count": 120,
   "studies": [
     {
       "num": 291,
@@ -2706,6 +2706,257 @@
       "tone": "sage",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1091,
+      "slug": "raft-quorum-fault-tolerance-odd-vs-even-n",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Raft Quorum Math: Why a 6-Node Cluster Dies Faster Than 5",
+      "question": "If you pay for a 6th database server, why do you get ZERO extra fault tolerance — and actually increase your odds of an outage?",
+      "hook": "Majority quorum = ⌊n/2⌋ + 1, tolerating f = ⌊(n−1)/2⌋ crash failures! Going from 5 → 6 nodes",
+      "key_stat": "Majority quorum = ⌊n/2⌋ + 1, tolerating f = ⌊(n−1)/2⌋ crash failures! Going from 5 → 6 nodes leaves f stuck at 2 while adding 20% more hardware that can fail — and raising split-brain tie risk!",
+      "blurb": "Exact Raft/Paxos crash-fault tolerance and cluster-availability calculator proving why odd node counts (3, 5, 7) always dominate even counts (4, 6, 8).",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1092,
+      "slug": "markov-chain-pagerank-damping-convergence",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "PageRank Power Iteration: Why Damping d = 0.85 Converges Fast",
+      "question": "When Google's random surfer clicks links with probability d = 0.85 and teleports 15% of the time, how many iterations until ranks lock in?",
+      "hook": "The teleport probability (1−d) puts a hard spectral ceiling on convergence! Residual error",
+      "key_stat": "The teleport probability (1−d) puts a hard spectral ceiling on convergence! Residual error shrinks at most by dᵗ = 0.85ᵗ: after 30 iterations error drops below 0.76% — push d = 0.99 and it crawls 15× slower!",
+      "blurb": "Exact 4-node PageRank power-iteration solver computing stationary ranks and demonstrating geometric dᵗ convergence speed.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1093,
+      "slug": "monte-carlo-pi-sqrt-n-error-convergence",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Monte Carlo π: Why 1 Extra Decimal Digit Costs 100× More Darts",
+      "question": "If you estimate π by throwing random darts at a square and circle, why does it crawl painfully slowly compared to infinite series?",
+      "hook": "Exact binomial standard error: σ(π̂) = √(π(4−π)/N) ≈ 1.642 / √N! To cut error by 10× (one",
+      "key_stat": "Exact binomial standard error: σ(π̂) = √(π(4−π)/N) ≈ 1.642 / √N! To cut error by 10× (one decimal digit), you must throw 100× more darts — 2.7 MILLION darts just to reach ±0.001!",
+      "blurb": "Deterministic seeded Monte Carlo π dart simulator paired with the exact 1.642 / √N binomial standard-error law.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1094,
+      "slug": "coupon-collector-n-harmonic-expected-draws",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Coupon Collector: Why Completing a 100-Card Set Takes ~519 Packs",
+      "question": "If a cereal box hides 1 of 100 equal-odds stickers, how many boxes do you have to buy on average just to snag the very LAST missing one?",
+      "hook": "Exact expectation E[T] = n · Hₙ ≈ n·ln(n) + 0.577·n! Completing 50 coupons takes 225 draws",
+      "key_stat": "Exact expectation E[T] = n · Hₙ ≈ n·ln(n) + 0.577·n! Completing 50 coupons takes 225 draws — 100 coupons takes 519 draws — and the LAST SINGLE coupon alone eats 100 draws (nearly 20% of the entire slog)!",
+      "blurb": "Exact harmonic-number coupon-collector calculator decomposing expected draws for the first half vs. the agonizing last card.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1095,
+      "slug": "golden-ratio-fibonacci-binet-convergence",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Fibonacci & Binet's Formula: Exact Integers From Irrational √5",
+      "question": "How can multiplying the irrational golden ratio φ = (1+√5)/2 by itself always round cleanly to an exact Fibonacci integer?",
+      "hook": "Binet's closed form Fₙ = (φⁿ − ψⁿ) / √5! Because |ψ| = 0.618 < 1, the shadow term ψⁿ/√5 shrinks",
+      "key_stat": "Binet's closed form Fₙ = (φⁿ − ψⁿ) / √5! Because |ψ| = 0.618 < 1, the shadow term ψⁿ/√5 shrinks exponentially to 0.0036 by n=10 — so round(φⁿ/√5) nails EVERY Fibonacci number exactly for n ≥ 0!",
+      "blurb": "Closed-form Binet Fibonacci evaluator tracking exponential convergence of Fₙ₊₁ / Fₙ → φ = 1.6180339887…",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1096,
+      "slug": "hyperloglog-cardinality-register-memory-err",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "HyperLogLog: Counting 1 Billion Unique Users in Just 12 Kilobytes",
+      "question": "How does Redis or BigQuery count a BILLION distinct visitor IDs using 12 KB of RAM instead of a 32 GB hash set?",
+      "hook": "HyperLogLog splits hashes across m = 2ᵖ tiny 6-bit registers! Relative standard error is exact",
+      "key_stat": "HyperLogLog splits hashes across m = 2ᵖ tiny 6-bit registers! Relative standard error is exact 1.04 / √m — with p = 14 (16,384 registers = 12 KB!), error stays near ±0.81%, crushing exact sets by ~2.5 MILLION× memory!",
+      "blurb": "Flajolet HyperLogLog memory-vs-accuracy calculator comparing 6-bit register budgets against exact 128-bit UUID hash sets.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1097,
+      "slug": "lsm-tree-write-amplification-leveled-tiers",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "LSM-Tree Write Amplification: Why SSDs Write 30× Your Bytes",
+      "question": "If RocksDB appends sequentially to disk for blazing speed, why do background compactions quietly rewrite every byte 20–40 times?",
+      "hook": "Leveled compaction (RocksDB / LevelDB) with fanout T = 10 across L = 4 levels writes ~T·L/2 to",
+      "key_stat": "Leveled compaction (RocksDB / LevelDB) with fanout T = 10 across L = 4 levels writes ~T·L/2 to T·L = 20–40× logical bytes! Size-tiered compaction slashes WA down to ~L (4–6×) — trading extra read & space amplification!",
+      "blurb": "RUM-conjecture LSM-tree compaction comparator balancing write amplification, read fanout, and space overhead across levels L and tier ratio T.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1098,
+      "slug": "kalman-gain-sensor-fusion-variance-shrink",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Kalman Filter Gain: Why Fusing Two Noisy Sensors Beats Both",
+      "question": "If GPS jitters by ±4 m and your wheel odometer drifts by ±4 m, why does combining them drop error to ±2.8 m — BETTER than either sensor?",
+      "hook": "Exact 1D Kalman update weights by inverse variance! Two equal σ=4 m sensors get gain K = 0.50",
+      "key_stat": "Exact 1D Kalman update weights by inverse variance! Two equal σ=4 m sensors get gain K = 0.50 — slashing combined uncertainty to σ_post = 4 / √2 = 2.83 m! Precision adds cleanly: 1/σ_new² = 1/σ₁² + 1/σ₂²!",
+      "blurb": "Exact 1D Kalman gain and posterior-variance fusion calculator weighting predictions vs. noisy sensor measurements.",
+      "parent": "RobotAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1099,
+      "slug": "reed-solomon-erasure-coding-vs-3x-replica",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Reed–Solomon Erasure Coding: More Reliability at Half the Disks",
+      "question": "Why does cloud storage use RS(10,4) instead of 3× replication — cutting storage overhead in HALF while surviving TWICE as many dead drives?",
+      "hook": "Classic 3× replication pays 3.00× raw disk and survives just 2 simultaneous failures!",
+      "key_stat": "Classic 3× replication pays 3.00× raw disk and survives just 2 simultaneous failures! Reed–Solomon RS(10,4) pays only 1.40× raw disk (53% LESS storage!) while surviving ANY 4 dead drives simultaneously!",
+      "blurb": "Cloud durability calculator contrasting k-data + m-parity Reed–Solomon overhead and failure survival vs. naive 3× replication.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1100,
+      "slug": "buffon-needle-pi-drop-crossing-probability",
+      "chunk": 100,
+      "section": "CL",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+      "title": "Buffon's Needle: Dropping Sticks on Floorboards to Compute π",
+      "question": "If you drop a toothpick randomly onto parallel wooden floorboards, how on earth does the crossing rate recover π = 3.14159…?",
+      "hook": "Georges-Louis Leclerc (1777) proved the crossing odds for a short needle (L ≤ d) equal exact P",
+      "key_stat": "Georges-Louis Leclerc (1777) proved the crossing odds for a short needle (L ≤ d) equal exact P = 2L / (π·d)! When needle length equals plank spacing (L = d), exact 63.66% cross a seam — so π̂ = 2 / P!",
+      "blurb": "Exact Buffon's needle probability calculator (both short L ≤ d and long L > d needles!) with deterministic seeded stick-drop simulator.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "FR"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

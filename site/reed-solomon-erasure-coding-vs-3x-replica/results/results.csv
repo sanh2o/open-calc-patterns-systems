@@ -1,0 +1,7 @@
+name,k,m,note
+"3× Replication",1,2,"Classic HDFS"
+"RS(4, 2)",4,2,"Small cluster"
+"RS(6, 3)",6,3,"Ceph / MinIO"
+"RS(10, 4)",10,4,"Facebook f4"
+"RS(12, 4)",12,4,"Cold cloud"
+"RS(16, 4)",16,4,"Archive vault"

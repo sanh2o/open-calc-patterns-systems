@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Buffon&#x27;s Needle: Dropping Sticks on Floorboards to Compute π</title>
+<meta name="description" content="If you drop a toothpick randomly onto parallel wooden floorboards, how on earth does the crossing rate recover π = 3.14159…?">
+<meta property="og:title" content="Buffon&#x27;s Needle: Dropping Sticks on Floorboards to Compute π">
+<meta property="og:description" content="If you drop a toothpick randomly onto parallel wooden floorboards, how on earth does the crossing rate recover π = 3.14159…?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1100 · Distributed Consensus, Probability &amp; Math Wonders VII · KnowledgeAtlas · GLOBAL · FR</div>
+  <h1>If you drop a toothpick randomly onto parallel wooden floorboards, how on earth does the crossing rate recover π = 3.14159…?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact crossing probability P across L/d = 0.25 → 2.0 (incl. long-needle curve!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">At L = d, exact P = 2/π = 63.66%. Beyond L &gt; d, the formula adds the exact arccos term!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Ratio L/d, exact crossing P, and deterministic 10,000-drop simulation</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Barbier's 1860 proof of Buffon's Noodle is pure magic: break a straight needle into any bent curve or circle of total length L and the average number of line crossings is STILL exact 2L/(πd)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>L = d</strong> yields exact <strong>P = 2/π = 63.66%</strong> crossings.</li><li><strong>Buffon's Noodle</strong> proves the exact same expected crossings hold for ANY shape!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { buffonProb, piFromShortCrossings, simulateBuffon } from './js/model.js';
+renderChrome({"brandMain": "P = 2·L / (π·d)", "brandSub": "Buffon's Needle", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p1 = buffonProb(1, 1), p05 = buffonProb(0.5, 1), sim = simulateBuffon(20000, 1.0, 2026);
+const piEst = piFromShortCrossings(1, 1, sim.drops, sim.cross);
+document.getElementById('thesis').innerHTML = `Welcome to study <strong>#1100</strong> — connecting pure geometry straight to random sampling! Drop a needle matching plank spacing (<strong>L = d</strong>) and exact <strong>2/π = ${fmt.pct(p1,2)}</strong> hit a line! Our deterministic 20,000-drop run scored <strong>${sim.cross.toLocaleString()} crossings</strong> → <strong>π̂ = ${piEst.toFixed(4)}!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(p05,1)}</b><span>P @ L/d = 0.5</span></div><div class="kpi good"><b>${fmt.pct(p1,2)}</b><span>Exact 2/π (L=d)</span></div><div class="kpi warn"><b>${piEst.toFixed(4)}</b><span>20k-drop π̂</span></div><div class="kpi"><b>${fmt.pct(buffonProb(2,1),1)}</b><span>Long L/d = 2.0</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.ratios.forEach((rt, i) => {
+  const pr = buffonProb(rt.r, 1), x = 52 + i * 102;
+  svg('rect', { x, y: sy(pr), width: 46, height: Math.max(2, 180 - sy(pr)), rx: 3, fill: rt.r === 1 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${rt.r}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(pr) - 5, fmt.pct(pr, 1), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Ratio L/d</th><th class="n">Exact P</th><th class="n">10k drops</th><th class="n">Sim P</th></tr></thead><tbody>` + data.ratios.map(rt => {
+  const s = simulateBuffon(10000, rt.r, 101);
+  return `<tr><td>${rt.label}</td><td class="n">${fmt.pct(buffonProb(rt.r,1),2)}</td><td class="n">${s.cross.toLocaleString()}</td><td class="n">${fmt.pct(s.prob,2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

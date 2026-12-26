@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 1091,
+    "slug": "raft-quorum-fault-tolerance-odd-vs-even-n",
+    "title": "Raft Quorum Math: Why a 6-Node Cluster Dies Faster Than 5",
+    "question": "If you pay for a 6th database server, why do you get ZERO extra fault tolerance — and actually increase your odds of an outage?",
+    "parent": "Meta",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "clusters": [
+    {
+      "label": "1 node",
+      "n": 1
+    },
+    {
+      "label": "2 nodes",
+      "n": 2
+    },
+    {
+      "label": "3 nodes",
+      "n": 3
+    },
+    {
+      "label": "4 nodes",
+      "n": 4
+    },
+    {
+      "label": "5 nodes",
+      "n": 5
+    },
+    {
+      "label": "6 nodes",
+      "n": 6
+    },
+    {
+      "label": "7 nodes",
+      "n": 7
+    }
+  ]
+}

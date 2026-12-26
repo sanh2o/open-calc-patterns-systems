@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fibonacci &amp; Binet&#x27;s Formula: Exact Integers From Irrational √5</title>
+<meta name="description" content="How can multiplying the irrational golden ratio φ = (1+√5)/2 by itself always round cleanly to an exact Fibonacci integer?">
+<meta property="og:title" content="Fibonacci &amp; Binet&#x27;s Formula: Exact Integers From Irrational √5">
+<meta property="og:description" content="How can multiplying the irrational golden ratio φ = (1+√5)/2 by itself always round cleanly to an exact Fibonacci integer?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1095 · Distributed Consensus, Probability &amp; Math Wonders VII · KnowledgeAtlas · GLOBAL · IN</div>
+  <h1>How can multiplying the irrational golden ratio φ = (1+√5)/2 by itself always round cleanly to an exact Fibonacci integer?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Shadow error |ψⁿ / √5| vanishing exponentially as n grows (2 → 20)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Already at n = 2, |ψ²/√5| = 0.171 &lt; 0.5 — so simple rounding nails Fₙ forever!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Index n, exact Fₙ, Fₙ/Fₙ₋₁ ratio, gap to φ, and shadow error |ψⁿ/√5|</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>The alternating sign of ψ = −1/φ explains why Fibonacci ratios swing high-low-high-low (1, 2, 1.5, 1.667, 1.600, 1.625…) as they spiral onto φ!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>round(φⁿ / √5) = exact Fₙ</strong> for every single n ≥ 0!</li><li><strong>φ² = φ + 1</strong> and <strong>|ψ| = 0.618034</strong> force exponential damping.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { PHI, fibBinet, fibIter, binetError } from './js/model.js';
+renderChrome({"brandMain": "Fₙ = (φⁿ − ψⁿ) / √5", "brandSub": "Binet & Golden Ratio", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `Though <strong>φ = 1.61803399…</strong> and <strong>√5</strong> are hopelessly irrational, Binet's formula <strong>(φⁿ − ψⁿ)/√5</strong> always outputs exact integers! By <strong>n = 10</strong>, the decaying shadow term |ψⁿ/√5| shrinks to just <strong>${binetError(10).toFixed(5)}</strong> — guaranteeing <strong>round(φⁿ/√5) = Fₙ forever!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.618034</b><span>Golden ratio φ</span></div><div class="kpi"><b>${fibBinet(10)}</b><span>Exact F₁₀</span></div><div class="kpi warn"><b>${binetError(10).toFixed(4)}</b><span>Shadow @ n=10</span></div><div class="kpi good"><b>${fibBinet(20).toLocaleString()}</b><span>Exact F₂₀</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.20, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.terms.forEach((tr, i) => {
+  const err = binetError(tr.n), x = 52 + i * 102;
+  svg('rect', { x, y: sy(err), width: 46, height: Math.max(2, 180 - sy(err)), rx: 3, fill: COL.ochre }, g);
+  text(g, x + 23, 198, `n=${tr.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(err) - 5, err < 0.001 ? err.toExponential(1) : err.toFixed(3), { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>n</th><th class="n">Fₙ</th><th class="n">Fₙ / Fₙ₋₁</th><th class="n">|Ratio − φ|</th><th class="n">|ψⁿ/√5|</th></tr></thead><tbody>` + data.terms.map(tr => {
+  const r = fibIter(tr.n) / fibIter(tr.n - 1);
+  return `<tr><td>n = ${tr.n}</td><td class="n">${tr.fib.toLocaleString()}</td><td class="n">${r.toFixed(7)}</td><td class="n">${Math.abs(r-PHI).toExponential(2)}</td><td class="n">${binetError(tr.n).toExponential(2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

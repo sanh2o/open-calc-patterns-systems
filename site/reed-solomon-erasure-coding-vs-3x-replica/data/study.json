@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1099,
+    "slug": "reed-solomon-erasure-coding-vs-3x-replica",
+    "title": "Reed–Solomon Erasure Coding: More Reliability at Half the Disks",
+    "question": "Why does cloud storage use RS(10,4) instead of 3× replication — cutting storage overhead in HALF while surviving TWICE as many dead drives?",
+    "parent": "Meta",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "schemes": [
+    {
+      "name": "3× Replication",
+      "k": 1,
+      "m": 2,
+      "note": "Classic HDFS"
+    },
+    {
+      "name": "RS(4, 2)",
+      "k": 4,
+      "m": 2,
+      "note": "Small cluster"
+    },
+    {
+      "name": "RS(6, 3)",
+      "k": 6,
+      "m": 3,
+      "note": "Ceph / MinIO"
+    },
+    {
+      "name": "RS(10, 4)",
+      "k": 10,
+      "m": 4,
+      "note": "Facebook f4"
+    },
+    {
+      "name": "RS(12, 4)",
+      "k": 12,
+      "m": 4,
+      "note": "Cold cloud"
+    },
+    {
+      "name": "RS(16, 4)",
+      "k": 16,
+      "m": 4,
+      "note": "Archive vault"
+    }
+  ]
+}

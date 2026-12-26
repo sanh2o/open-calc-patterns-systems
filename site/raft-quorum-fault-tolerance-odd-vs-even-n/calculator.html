@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Raft Quorum Math: Why a 6-Node Cluster Dies Faster Than 5</title>
+<meta name="description" content="Vary cluster size n and individual server uptime">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1091 · Distributed Consensus, Probability &amp; Math Wonders VII</div>
+  <h1>Vary cluster size n and individual server uptime</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Nodes n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="9" step="1" value="5"></div>
+<div class="ctl"><label>Single-node uptime (%) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="90" max="99.9" step="0.5" value="99"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Exact outage probability across odd (teal) vs. even (terracotta) clusters</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { quorumSize, maxFaults, clusterAvailability } from './js/model.js';
+renderChrome({"brandMain": "f = ⌊(n − 1) / 2⌋", "brandSub": "Raft Quorum", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n'), ru=document.getElementById('r-u');
+function render() {
+  const n=+rn.value, u=+ru.value/100, a=clusterAvailability(n,u), f=maxFaults(n), q=quorumSize(n);
+  document.getElementById('l-n').textContent=`${n} nodes`; document.getElementById('l-u').textContent=`${u*100}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${n%2===0?'bad':'good'}"><b>f = ${f}</b><span>Faults survived</span></div><div class="kpi"><b>q = ${q}</b><span>Majority quorum</span></div><div class="kpi warn"><b>${(a*100).toFixed(4)}%</b><span>Cluster uptime</span></div><div class="kpi"><b>${((1-a)*8760).toFixed(2)} h</b><span>Outage / year</span></div>`;
+  document.getElementById('cc-note').textContent = n%2===0 ? `Even count ${n} wastes an entire server: you get the same f=${f} as ${n-1} nodes with worse uptime!` : `Odd count ${n} maximizes fault tolerance per dollar!`;
+  const host=clear(document.getElementById('cc')), W=560, H=165;
+  const maxD=Math.max(1e-4, 1-clusterAvailability(1,u));
+  const sy=scale(0,maxD*1.05,132,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  for(let k=1;k<=9;k++){
+    const dw=1-clusterAvailability(k,u), x=32+k*52;
+    svg('rect',{x,y:sy(dw),width:34,height:Math.max(2,132-sy(dw)),rx:3,fill:k===n?COL.indigo:(k%2===0?COL.terra:COL.teal)},g);
+    text(g,x+17,150,`${k}`,{'text-anchor':'middle','font-size':10});
+  }
+}
+[rn,ru].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

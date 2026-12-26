@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Monte Carlo π: Why 1 Extra Decimal Digit Costs 100× More Darts</title>
+<meta name="description" content="If you estimate π by throwing random darts at a square and circle, why does it crawl painfully slowly compared to infinite series?">
+<meta property="og:title" content="Monte Carlo π: Why 1 Extra Decimal Digit Costs 100× More Darts">
+<meta property="og:description" content="If you estimate π by throwing random darts at a square and circle, why does it crawl painfully slowly compared to infinite series?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1093 · Distributed Consensus, Probability &amp; Math Wonders VII · ScienceLedger · GLOBAL</div>
+  <h1>If you estimate π by throwing random darts at a square and circle, why does it crawl painfully slowly compared to infinite series?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Standard error σ(π̂) = 1.642 / √N across 100 → 10M random darts</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">100× more samples only shrinks Monte Carlo noise by 10× — the universal √N wall!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Darts N, exact std error σ, 95% band (±1.96σ), and seeded estimate</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Where Monte Carlo SHINES is high dimensions (100D integrals in finance and particle physics) — because 1/√N ignores dimension completely while grids explode exponentially!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>σ(π̂) ≈ 1.642 / √N</strong> — every extra digit costs <strong>100× darts</strong>.</li><li>±0.001 accuracy demands <strong>~2.7 million</strong> random darts.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { piStdError, dartsForError, seededPiEstimate } from './js/model.js';
+renderChrome({"brandMain": "σ(π̂) = √(π(4−π)/N)", "brandSub": "Monte Carlo π", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s100 = piStdError(100), s1m = piStdError(1e6), d001 = Math.round(dartsForError(0.001));
+document.getElementById('thesis').innerHTML = `Every <strong>Monte Carlo simulation</strong> hits the brutal <strong>1/√N wall</strong>! Throwing <strong>100 darts</strong> gives ±<strong>${s100.toFixed(3)}</strong> noise. Scaling <strong>10,000×</strong> to <strong>1M darts</strong> only trims noise <strong>100×</strong> to ±<strong>${s1m.toFixed(4)}</strong>. Reaching ±0.001 demands <strong>${d001.toLocaleString()} darts!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>±${s100.toFixed(3)}</b><span>100 darts σ</span></div><div class="kpi warn"><b>±${piStdError(10000).toFixed(3)}</b><span>10k darts σ</span></div><div class="kpi good"><b>±${s1m.toFixed(4)}</b><span>1M darts σ</span></div><div class="kpi"><b>100×</b><span>Darts per 1 digit</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.18, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.samples.forEach((sp, i) => {
+  const err = piStdError(sp.n), x = 52 + i * 102;
+  svg('rect', { x, y: sy(err), width: 46, height: Math.max(2, 180 - sy(err)), rx: 3, fill: err > 0.02 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, sp.n >= 1e6 ? `${sp.n/1e6}M` : `${sp.n}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(err) - 5, err < 0.01 ? err.toFixed(4) : err.toFixed(3), { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Darts N</th><th class="n">σ(π̂)</th><th class="n">95% ±1.96σ</th><th class="n">Seeded π̂</th></tr></thead><tbody>` + data.samples.map(sp => {
+  const e = piStdError(sp.n), est = sp.n <= 100000 ? seededPiEstimate(sp.n, 42).toFixed(4) : '—';
+  return `<tr><td>${sp.label}</td><td class="n">±${e.toFixed(5)}</td><td class="n">±${(1.96*e).toFixed(5)}</td><td class="n">${est}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

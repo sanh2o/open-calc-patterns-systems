@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>HyperLogLog: Counting 1 Billion Unique Users in Just 12 Kilobytes</title>
+<meta name="description" content="How does Redis or BigQuery count a BILLION distinct visitor IDs using 12 KB of RAM instead of a 32 GB hash set?">
+<meta property="og:title" content="HyperLogLog: Counting 1 Billion Unique Users in Just 12 Kilobytes">
+<meta property="og:description" content="How does Redis or BigQuery count a BILLION distinct visitor IDs using 12 KB of RAM instead of a 32 GB hash set?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1096 · Distributed Consensus, Probability &amp; Math Wonders VII · Meta · GLOBAL · US</div>
+  <h1>How does Redis or BigQuery count a BILLION distinct visitor IDs using 12 KB of RAM instead of a 32 GB hash set?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>HyperLogLog relative standard error (%) across precision p = 8 → 18</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Memory doesn&#x27;t depend on N at all — counting 1,000 or 100 BILLION IDs uses the exact same 12 KB!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Precision p, registers m, RAM (KB @ 6 bits), and relative std error %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>It works like flipping coins: if the longest streak of heads you ever saw in a day was 20 in a row, you probably flipped roughly a million times — zero need to record every flip!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Redis p=14 = 12 KB</strong> achieves <strong>±0.81%</strong> error at ANY scale.</li><li><strong>+2 bits of p</strong> = <strong>4× RAM</strong>, <strong>0.5× error</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hllRegisters, hllMemoryKb, hllRelErrorPct, exactSetMb } from './js/model.js';
+renderChrome({"brandMain": "σ ≈ 1.04 / √m", "brandSub": "HyperLogLog", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const e14 = hllRelErrorPct(14), m14 = hllMemoryKb(14, 6), ex1b = exactSetMb(1e9, 16);
+document.getElementById('thesis').innerHTML = `Redis famously defaults to <strong>HyperLogLog p = 14</strong> (16,384 tiny 6-bit counters = <strong>${m14.toFixed(0)} KB total RAM!</strong>). It counts <strong>1 BILLION distinct UUIDs</strong> within <strong>±${e14.toFixed(2)}%</strong> — replacing a massive <strong>${(ex1b/1024).toFixed(1)} GB exact set</strong> (a <strong>${Math.round(ex1b*1024/m14).toLocaleString()}×</strong> shrink)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>12 KB</b><span>Redis p=14 RAM</span></div><div class="kpi good"><b>±${e14.toFixed(2)}%</b><span>Relative error</span></div><div class="kpi bad"><b>${(ex1b/1024).toFixed(1)} GB</b><span>Exact 1B UUIDs</span></div><div class="kpi warn"><b>O(log log N)</b><span>Per-register bits</span></div>`;
+const W = 680, H = 220, sy = scale(0, 7.2, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.configs.forEach((cf, i) => {
+  const err = hllRelErrorPct(cf.p), x = 52 + i * 102;
+  svg('rect', { x, y: sy(err), width: 46, height: Math.max(2, 180 - sy(err)), rx: 3, fill: cf.p === 14 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `p=${cf.p}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(err) - 5, `${err.toFixed(2)}%`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Config</th><th class="n">Registers m</th><th class="n">RAM (6-bit)</th><th class="n">Rel. error σ</th></tr></thead><tbody>` + data.configs.map(cf => `<tr><td>${cf.label}</td><td class="n">${hllRegisters(cf.p).toLocaleString()}</td><td class="n">${hllMemoryKb(cf.p,6).toFixed(2)} KB</td><td class="n">±${hllRelErrorPct(cf.p).toFixed(3)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

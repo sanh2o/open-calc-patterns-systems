@@ -1,0 +1,6 @@
+name,p,r
+"Trust sensor (R=1, P=9)",9,1
+"Slight sensor (R=2, P=6)",6,2
+"Equal trust (R=4, P=4)",4,4
+"Slight model (R=6, P=2)",2,6
+"Trust model (R=9, P=1)",1,9

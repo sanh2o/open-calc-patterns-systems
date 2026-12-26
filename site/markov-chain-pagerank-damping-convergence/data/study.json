@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 1092,
+    "slug": "markov-chain-pagerank-damping-convergence",
+    "title": "PageRank Power Iteration: Why Damping d = 0.85 Converges Fast",
+    "question": "When Google's random surfer clicks links with probability d = 0.85 and teleports 15% of the time, how many iterations until ranks lock in?",
+    "parent": "ScienceLedger",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "damps": [
+    {
+      "label": "d = 0.50 (jump half)",
+      "d": 0.5
+    },
+    {
+      "label": "d = 0.70",
+      "d": 0.7
+    },
+    {
+      "label": "d = 0.85 (Google std)",
+      "d": 0.85
+    },
+    {
+      "label": "d = 0.92",
+      "d": 0.92
+    },
+    {
+      "label": "d = 0.97 (sticky)",
+      "d": 0.97
+    }
+  ]
+}

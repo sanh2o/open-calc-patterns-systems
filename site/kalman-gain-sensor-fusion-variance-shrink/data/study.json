@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1098,
+    "slug": "kalman-gain-sensor-fusion-variance-shrink",
+    "title": "Kalman Filter Gain: Why Fusing Two Noisy Sensors Beats Both",
+    "question": "If GPS jitters by ±4 m and your wheel odometer drifts by ±4 m, why does combining them drop error to ±2.8 m — BETTER than either sensor?",
+    "parent": "RobotAtlas",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Trust sensor (R=1, P=9)",
+      "p": 9,
+      "r": 1
+    },
+    {
+      "name": "Slight sensor (R=2, P=6)",
+      "p": 6,
+      "r": 2
+    },
+    {
+      "name": "Equal trust (R=4, P=4)",
+      "p": 4,
+      "r": 4
+    },
+    {
+      "name": "Slight model (R=6, P=2)",
+      "p": 2,
+      "r": 6
+    },
+    {
+      "name": "Trust model (R=9, P=1)",
+      "p": 1,
+      "r": 9
+    }
+  ]
+}

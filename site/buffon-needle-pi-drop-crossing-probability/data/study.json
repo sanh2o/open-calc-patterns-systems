@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 1100,
+    "slug": "buffon-needle-pi-drop-crossing-probability",
+    "title": "Buffon's Needle: Dropping Sticks on Floorboards to Compute π",
+    "question": "If you drop a toothpick randomly onto parallel wooden floorboards, how on earth does the crossing rate recover π = 3.14159…?",
+    "parent": "KnowledgeAtlas",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "FR"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ratios": [
+    {
+      "label": "L/d = 0.25",
+      "r": 0.25
+    },
+    {
+      "label": "L/d = 0.50 (half)",
+      "r": 0.5
+    },
+    {
+      "label": "L/d = 0.75",
+      "r": 0.75
+    },
+    {
+      "label": "L/d = 1.00 (match)",
+      "r": 1.0
+    },
+    {
+      "label": "L/d = 1.50 (long)",
+      "r": 1.5
+    },
+    {
+      "label": "L/d = 2.00 (2× plank)",
+      "r": 2.0
+    }
+  ]
+}

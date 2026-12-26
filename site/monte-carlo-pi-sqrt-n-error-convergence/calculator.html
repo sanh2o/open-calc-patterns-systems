@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Monte Carlo π: Why 1 Extra Decimal Digit Costs 100× More Darts</title>
+<meta name="description" content="Throw seeded darts live or pick a target accuracy">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1093 · Distributed Consensus, Probability &amp; Math Wonders VII</div>
+  <h1>Throw seeded darts live or pick a target accuracy</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Simulated darts N <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="200" max="50000" step="200" value="4000"></div>
+<div class="ctl"><label>PRNG seed <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1" max="50" step="1" value="7"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Actual error |π̂ − π| (dot) inside the theoretical ±2σ funnel</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { piStdError, dartsForError, seededPiEstimate } from './js/model.js';
+renderChrome({"brandMain": "σ(π̂) = √(π(4−π)/N)", "brandSub": "Monte Carlo π", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n'), rs=document.getElementById('r-s');
+function render() {
+  const n=+rn.value, s=+rs.value, est=seededPiEstimate(n,s), err=piStdError(n);
+  document.getElementById('l-n').textContent=n.toLocaleString(); document.getElementById('l-s').textContent=s;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${est.toFixed(4)}</b><span>Seeded π̂</span></div><div class="kpi ${Math.abs(est-Math.PI)<2*err?'good':'bad'}"><b>${(est-Math.PI>=0?'+':'')+(est-Math.PI).toFixed(4)}</b><span>Error vs π</span></div><div class="kpi warn"><b>±${err.toFixed(4)}</b><span>Theory 1σ</span></div><div class="kpi"><b>${Math.round(dartsForError(0.001)).toLocaleString()}</b><span>For ±0.001</span></div>`;
+  document.getElementById('cc-note').textContent = `That's why finance and physics use quasi-Monte Carlo or Chudnovsky series — dart-throwing loses badly past 3 digits!`;
+  const host=clear(document.getElementById('cc')), W=560, H=165, sx=scale(200,50000,48,W-20), sy=scale(Math.PI-0.25,Math.PI+0.25,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(Math.PI),x2:W-20,y2:sy(Math.PI),stroke:COL.line2,'stroke-dasharray':'4 3'},g);
+  let du='', dl=''; for(let nx=200;nx<=50000;nx+=1000){const e2=2*piStdError(nx); du+=`${nx===200?'M':'L'}${sx(nx)},${sy(Math.min(Math.PI+0.25,Math.PI+e2))}`; dl+=`${nx===200?'M':'L'}${sx(nx)},${sy(Math.max(Math.PI-0.25,Math.PI-e2))}`;}
+  svg('path',{d:du,fill:'none',stroke:COL.teal,'stroke-width':1.8},g);
+  svg('path',{d:dl,fill:'none',stroke:COL.teal,'stroke-width':1.8},g);
+  svg('circle',{cx:sx(n),cy:sy(Math.max(Math.PI-0.25,Math.min(Math.PI+0.25,est))),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Darts thrown N (200 → 50,000)',{'text-anchor':'middle','font-size':10});
+}
+[rn,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

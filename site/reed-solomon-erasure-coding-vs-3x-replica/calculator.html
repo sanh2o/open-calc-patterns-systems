@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Reed–Solomon Erasure Coding: More Reliability at Half the Disks</title>
+<meta name="description" content="Choose data shards k and parity shards m">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1099 · Distributed Consensus, Probability &amp; Math Wonders VII</div>
+  <h1>Choose data shards k and parity shards m</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Data shards k <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="2" max="20" step="1" value="10"></div>
+<div class="ctl"><label>Parity shards m (faults tolerated) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="6" step="1" value="4"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Raw disk multiplier: RS(k,m) vs. 2× and 3× replication</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { storageOverhead, savingsVs3xPct, stripeLossProb } from './js/model.js';
+renderChrome({"brandMain": "RS(k, m): (k+m)/k", "brandSub": "Erasure Coding", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rk=document.getElementById('r-k'), rm=document.getElementById('r-m');
+function render() {
+  const k=+rk.value, m=+rm.value, ov=storageOverhead(k,m), sv=savingsVs3xPct(k,m), lp=stripeLossProb(k,m,0.01);
+  document.getElementById('l-k').textContent=`k = ${k} data`; document.getElementById('l-m').textContent=`m = ${m} parity`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${ov.toFixed(2)}×</b><span>Raw disk mult</span></div><div class="kpi warn"><b>${sv.toFixed(1)}%</b><span>Saved vs 3×</span></div><div class="kpi"><b>${m} drives</b><span>Max dead</span></div><div class="kpi"><b>${lp.toExponential(1)}</b><span>Loss @1% fail</span></div>`;
+  document.getElementById('cc-note').textContent = `The trade-off? Rebuilding a dead drive must read k surviving shards over the network instead of just 1 replica!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,3.3,110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['3× Replica',3.0,COL.terra],['2× Replica',2.0,COL.ochre],[`RS(${k},${m})`,ov,COL.teal]].forEach(([nm,val,col],i)=>{
+    const y=28+i*40;
+    svg('rect',{x:110,y,width:Math.max(3,sx(Math.min(3.3,val))-110),height:24,rx:3,fill:col},g);
+    text(g,102,y+16,nm,{'text-anchor':'end','font-size':11});
+    text(g,sx(Math.min(3.3,val))+6,y+16,`${val.toFixed(2)}×`,{'font-size':10});
+  });
+}
+[rk,rm].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

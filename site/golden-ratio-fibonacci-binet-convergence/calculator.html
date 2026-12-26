@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Fibonacci &amp; Binet&#x27;s Formula: Exact Integers From Irrational √5</title>
+<meta name="description" content="Slide index n (1 → 35) to inspect Fₙ and convergence to φ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1095 · Distributed Consensus, Probability &amp; Math Wonders VII</div>
+  <h1>Slide index n (1 → 35) to inspect Fₙ and convergence to φ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Fibonacci index n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="2" max="35" step="1" value="12"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Consecutive ratio Fₙ/Fₙ₋₁ zigzagging tightly into φ = 1.618034</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { PHI, fibBinet, binetError } from './js/model.js';
+renderChrome({"brandMain": "Fₙ = (φⁿ − ψⁿ) / √5", "brandSub": "Binet & Golden Ratio", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n');
+function render() {
+  const n=+rn.value, fn=fibBinet(n), fn1=fibBinet(n-1), rat=fn/Math.max(1,fn1);
+  document.getElementById('l-n').textContent=`n = ${n}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fn.toLocaleString()}</b><span>Exact F_${n}</span></div><div class="kpi"><b>${rat.toFixed(8)}</b><span>F_${n} / F_${n-1}</span></div><div class="kpi warn"><b>${Math.abs(rat-PHI).toExponential(2)}</b><span>Gap to φ</span></div><div class="kpi"><b>${binetError(n).toExponential(2)}</b><span>|ψⁿ/√5|</span></div>`;
+  document.getElementById('cc-note').textContent = `Because ψ = −0.618 flips sign every step, ratios alternate above and below φ like a damped pendulum!`;
+  const host=clear(document.getElementById('cc')), W=560, H=165, sx=scale(2,20,48,W-20), sy=scale(0.95,2.05,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(PHI),x2:W-20,y2:sy(PHI),stroke:COL.terra,'stroke-dasharray':'4 3'},g);
+  let d=''; for(let k=2;k<=20;k++){const rk=fibBinet(k)/fibBinet(k-1); d+=`${k===2?'M':'L'}${sx(k)},${sy(rk)}`;}
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  if(n<=20) svg('circle',{cx:sx(n),cy:sy(rat),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Index n (2 → 20) converging to φ = 1.618…',{'text-anchor':'middle','font-size':10});
+}
+[rn].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

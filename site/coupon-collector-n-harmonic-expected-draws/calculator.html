@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Coupon Collector: Why Completing a 100-Card Set Takes ~519 Packs</title>
+<meta name="description" content="Choose any collection size n (2 → 200 distinct items)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1094 · Distributed Consensus, Probability &amp; Math Wonders VII</div>
+  <h1>Choose any collection size n (2 → 200 distinct items)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Distinct items n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="2" max="200" step="2" value="100"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Cumulative expected draws: First half vs. Second half vs. Final single item</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { harmonic, expectedDraws, expectedFirstHalf, stdDraws } from './js/model.js';
+renderChrome({"brandMain": "E[T] = n · Hₙ", "brandSub": "Coupon Collector", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n');
+function render() {
+  const n=+rn.value, tot=expectedDraws(n), fh=expectedFirstHalf(n), sd=stdDraws(n);
+  document.getElementById('l-n').textContent=`${n} items`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${tot.toFixed(1)}</b><span>Expected draws</span></div><div class="kpi good"><b>${fh.toFixed(1)}</b><span>First 50%</span></div><div class="kpi warn"><b>${(tot-fh).toFixed(1)}</b><span>Second 50%</span></div><div class="kpi"><b>±${sd.toFixed(1)}</b><span>Std dev σ</span></div>`;
+  document.getElementById('cc-note').textContent = `Because duplicates pile up relentlessly, trading duplicates with friends collapses n·Hₙ all the way back toward n!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(10,tot*1.1),110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['First 50%',fh,COL.teal],['Last 50%',tot-fh,COL.ochre],['Final 1 item',n,COL.terra],['Total E[T]',tot,COL.indigo]].forEach(([nm,val,col],i)=>{
+    const y=18+i*32;
+    svg('rect',{x:110,y,width:Math.max(3,sx(val)-110),height:22,rx:3,fill:col},g);
+    text(g,102,y+15,nm,{'text-anchor':'end','font-size':10});
+    text(g,sx(val)+6,y+15,`${val.toFixed(1)}`,{'font-size':9.5});
+  });
+}
+[rn].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

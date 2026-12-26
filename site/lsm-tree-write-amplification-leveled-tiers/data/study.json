@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1097,
+    "slug": "lsm-tree-write-amplification-leveled-tiers",
+    "title": "LSM-Tree Write Amplification: Why SSDs Write 30× Your Bytes",
+    "question": "If RocksDB appends sequentially to disk for blazing speed, why do background compactions quietly rewrite every byte 20–40 times?",
+    "parent": "Meta",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "fanouts": [
+    {
+      "label": "T=4, L=5",
+      "t": 4,
+      "l": 5
+    },
+    {
+      "label": "T=6, L=4",
+      "t": 6,
+      "l": 4
+    },
+    {
+      "label": "T=8, L=4",
+      "t": 8,
+      "l": 4
+    },
+    {
+      "label": "T=10, L=4 (RocksDB)",
+      "t": 10,
+      "l": 4
+    },
+    {
+      "label": "T=10, L=5 (Petabyte)",
+      "t": 10,
+      "l": 5
+    }
+  ]
+}

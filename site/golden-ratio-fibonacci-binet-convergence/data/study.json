@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 1095,
+    "slug": "golden-ratio-fibonacci-binet-convergence",
+    "title": "Fibonacci & Binet's Formula: Exact Integers From Irrational √5",
+    "question": "How can multiplying the irrational golden ratio φ = (1+√5)/2 by itself always round cleanly to an exact Fibonacci integer?",
+    "parent": "KnowledgeAtlas",
+    "section": "CL",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VII",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "terms": [
+    {
+      "n": 2,
+      "fib": 1,
+      "label": "F(2) = 1"
+    },
+    {
+      "n": 5,
+      "fib": 5,
+      "label": "F(5) = 5"
+    },
+    {
+      "n": 8,
+      "fib": 21,
+      "label": "F(8) = 21"
+    },
+    {
+      "n": 10,
+      "fib": 55,
+      "label": "F(10) = 55"
+    },
+    {
+      "n": 15,
+      "fib": 610,
+      "label": "F(15) = 610"
+    },
+    {
+      "n": 20,
+      "fib": 6765,
+      "label": "F(20) = 6,765"
+    }
+  ]
+}
