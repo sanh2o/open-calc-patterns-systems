@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 1196,
+    "slug": "zeller-congruence-day-of-week-modular-math",
+    "title": "Zeller's Congruence: Computing Any Weekday in History With One Line of Mod-7 Math",
+    "question": "How does Christian Zeller's 1882 formula map ANY Gregorian date from 1582 to 9999 to its exact day of the week — without a single lookup table?",
+    "parent": "PanchangAudit",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "US Independence (1776-07-04)",
+      "year": 1776,
+      "month": 7,
+      "day": 4
+    },
+    {
+      "name": "India Indep. (1947-08-15)",
+      "year": 1947,
+      "month": 8,
+      "day": 15
+    },
+    {
+      "name": "Apollo 11 Moon (1969-07-20)",
+      "year": 1969,
+      "month": 7,
+      "day": 20
+    },
+    {
+      "name": "Y2K Millennium (2000-01-01)",
+      "year": 2000,
+      "month": 1,
+      "day": 1
+    },
+    {
+      "name": "Leap Century (2000-02-29)",
+      "year": 2000,
+      "month": 2,
+      "day": 29
+    },
+    {
+      "name": "Next Century (2100-01-01)",
+      "year": 2100,
+      "month": 1,
+      "day": 1
+    }
+  ]
+}

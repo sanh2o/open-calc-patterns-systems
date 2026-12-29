@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1192,
+    "slug": "metcalfe-vs-odlyzko-briscoe-network-value",
+    "title": "Metcalfe (n²) vs. Briscoe–Odlyzko (n·ln n): Why Dot-Com Network Valuations Overshoot",
+    "question": "When a social network grows 10× from 10 million to 100 million users, does its true value explode 100× (Metcalfe) — or only ~11.4× (Odlyzko)?",
+    "parent": "ScienceLedger",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny guild (n=100)",
+      "users": 100
+    },
+    {
+      "name": "Campus network (n=10k)",
+      "users": 10000
+    },
+    {
+      "name": "City app (n=1M)",
+      "users": 1000000
+    },
+    {
+      "name": "National (n=10M)",
+      "users": 10000000
+    },
+    {
+      "name": "Global giant (n=100M)",
+      "users": 100000000
+    },
+    {
+      "name": "Billion-user (n=1B)",
+      "users": 1000000000
+    }
+  ]
+}

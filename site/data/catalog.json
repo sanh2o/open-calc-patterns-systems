@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (120)",
-  "count": 120,
+  "title": "Patterns & Digital Systems Studies (130)",
+  "count": 130,
   "studies": [
     {
       "num": 291,
@@ -2957,6 +2957,258 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1191,
+      "slug": "pbft-byzantine-quorum-3f-plus-1-threshold",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Byzantine Fault Tolerance (3f + 1): Why Tolerating 1 Liar Needs 4 Nodes, Not 3",
+      "question": "If crash-only Raft tolerates 1 failed server with 3 nodes (2f+1), why do asynchronous Byzantine protocols (PBFT, Tendermint) strictly require 3f + 1 = 4 nodes?",
+      "hook": "To survive f offline nodes, a quorum can wait for at most (n − f) replies. Two quorums of",
+      "key_stat": "To survive f offline nodes, a quorum can wait for at most (n − f) replies. Two quorums of size (n − f) overlap in (n − 2f) nodes — and to beat f lying traitors inside that overlap, you MUST have n − 2f ≥ f + 1 ⇒ n ≥ 3f + 1! Meanwhile all-to-all PBFT messages scale quadratically as 2·n·(n−1)!",
+      "blurb": "Exact Byzantine quorum-intersection and O(n²) message-complexity calculator comparing crash (2f+1) vs. Byzantine (3f+1) consensus.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1192,
+      "slug": "metcalfe-vs-odlyzko-briscoe-network-value",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Metcalfe (n²) vs. Briscoe–Odlyzko (n·ln n): Why Dot-Com Network Valuations Overshoot",
+      "question": "When a social network grows 10× from 10 million to 100 million users, does its true value explode 100× (Metcalfe) — or only ~11.4× (Odlyzko)?",
+      "hook": "Metcalfe assumes every random stranger is equally valuable to you (V ∝ n² → 100× per 10×",
+      "key_stat": "Metcalfe assumes every random stranger is equally valuable to you (V ∝ n² → 100× per 10× users!). Briscoe, Odlyzko & Tilly (2006) weighted your k-th contact by Zipf's 1/k — proving value scales as n·ln(n) (only 11.4× per 10× users!), explaining why merging two equal networks boosts value ~15%, not +100%!",
+      "blurb": "Network-effect scaling calculator comparing Sarnoff (n), Briscoe–Odlyzko (n·ln n), and Metcalfe (n²) value ratios and merger synergies.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1193,
+      "slug": "stirling-factorial-approximation-error-law",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Stirling's Formula: Why √(2πn)·(n/e)ⁿ Nails n! to 0.08% by n = 100",
+      "question": "How on earth do π and e team up to predict 100! (a 158-digit monster) within 0.08% — and why does adding just one term (1 + 1/12n) nail it to 0.00003%?",
+      "hook": "James Stirling (1730) proved n! / [√(2πn)·(n/e)ⁿ] = exp(1/(12n) − 1/(360n³) + …)! Even at n",
+      "key_stat": "James Stirling (1730) proved n! / [√(2πn)·(n/e)ⁿ] = exp(1/(12n) − 1/(360n³) + …)! Even at n = 10 (3,628,800), bare Stirling misses by just −0.83%, and Gosper's / 1+1/(12n) correction shrinks error to −0.003% at n = 10 and −0.00003% at n = 100!",
+      "blurb": "Exact log-space factorial vs. Stirling and 2-term asymptotic series error calculator verifying the 1/(12n) convergence rate.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1194,
+      "slug": "reservoir-sampling-stream-uniform-1-over-n",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Vitter's Reservoir Sampling: Uniform Random Sampling Over an Infinite Stream in O(k) RAM",
+      "question": "If you don't know whether a network log stream has 1,000 rows or 10 billion rows, how can you keep an exact uniform random sample of k = 100 items in tiny RAM?",
+      "hook": "Keep the first k items; for every subsequent i-th item, swap it in with exact probability",
+      "key_stat": "Keep the first k items; for every subsequent i-th item, swap it in with exact probability k/i! By telescoping induction, every item ends with exact k/N inclusion odds — while the total number of swaps across 1 BILLION items is only k·ln(N/k) ≈ 1,612 swaps (O(k log N))!",
+      "blurb": "Exact Algorithm R & Vitter Algorithm L reservoir sampling calculator tracking inclusion probability, expected swaps, and skip-RNG savings.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1195,
+      "slug": "count-min-sketch-hash-width-overcount-bound",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Count-Min Sketch: Tracking Heavy Hitters Among 1 Billion IPs in 200 Kilobytes",
+      "question": "How can a router count the frequency of 100 million distinct IP addresses inside a tiny 200 KB matrix — and guarantee NEVER to undercount a single packet?",
+      "hook": "Cormode & Muthukrishnan (2005) proved that a w × d counter grid of width w = ⌈e/ε⌉ and",
+      "key_stat": "Cormode & Muthukrishnan (2005) proved that a w × d counter grid of width w = ⌈e/ε⌉ and depth d = ⌈ln(1/δ)⌉ bounds overcount error within ε·N with probability 1 − δ! For ε = 0.1% and 99.9% confidence, you need just 2,719 × 7 = 19,033 counters = 74.3 KB — independent of how many billion distinct keys exist!",
+      "blurb": "Exact Count-Min Sketch sizing calculator converting error tolerance (ε) and confidence (1 − δ) into matrix width, hash depth, and kilobytes of RAM.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1196,
+      "slug": "zeller-congruence-day-of-week-modular-math",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Zeller's Congruence: Computing Any Weekday in History With One Line of Mod-7 Math",
+      "question": "How does Christian Zeller's 1882 formula map ANY Gregorian date from 1582 to 9999 to its exact day of the week — without a single lookup table?",
+      "hook": "By treating January and February as months 13 and 14 of the previous year, the quirky",
+      "key_stat": "By treating January and February as months 13 and 14 of the previous year, the quirky 31/30/31 month pattern collapses into one linear floor term ⌊13(m+1)/5⌋! Plug in July 20, 1969 (Apollo 11) → exact Sunday; August 15, 1947 → exact Friday; every 400 years repeats identically (146,097 days = 20,871 exact weeks)!",
+      "blurb": "Exact Zeller's Congruence perpetual calendar engine verifying famous historical dates, Friday-the-13th parity, and the 400-year Gregorian week cycle.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1197,
+      "slug": "token-bucket-rate-limiter-burst-drain-math",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "API Token-Bucket Rate Limiting: Exact Burst Survival Time & 429 Throttle Share",
+      "question": "If an API allows 100 requests/sec steady refill with a 500-token burst bucket, how many seconds can a 350 req/s traffic spike survive before HTTP 429 errors erupt?",
+      "hook": "During a spike λ > r, the bucket drains at net rate (λ − r), emptying completely in exact",
+      "key_stat": "During a spike λ > r, the bucket drains at net rate (λ − r), emptying completely in exact T_drain = B / (λ − r) = 500 / 250 = 2.0 seconds! Once empty, steady throttle rejection locks at (λ − r)/λ = 71.4% — and even a 10-second burst gets 57% of requests rejected!",
+      "blurb": "Exact token-bucket API rate-limiter calculator computing burst survival seconds, HTTP 429 throttle rate, and recovery recharge time.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1198,
+      "slug": "paxos-quorum-grid-read-write-r-plus-w",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Dynamo Quorum Math (R + W > N): Trading Read Speed, Write Speed & Consistency",
+      "question": "In Cassandra or DynamoDB with N = 5 replicas, why does R = 2, W = 4 guarantee fresh reads — while R = 2, W = 2 risks silent stale reads?",
+      "hook": "By the Pigeonhole Principle, any read quorum R and write quorum W MUST share at least (R +",
+      "key_stat": "By the Pigeonhole Principle, any read quorum R and write quorum W MUST share at least (R + W − N) overlapping replicas! Setting R + W > N forces every read to see the latest write version — while letting read-heavy apps pick fast R = 1, W = N (or balanced R = 3, W = 3)!",
+      "blurb": "Exact Dynamo/Cassandra quorum calculator checking strict consistency (R + W > N), write-fault tolerance (N − W), and read-fault tolerance (N − R).",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1199,
+      "slug": "miller-rabin-primality-4-to-the-k-error-drop",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Miller–Rabin Primality Testing: Why 40 Coin-Flip Rounds Beat Cosmic-Ray Hardware Odds",
+      "question": "How does HTTPS/RSA generate 2048-bit prime numbers in milliseconds — and how many random Miller–Rabin witnesses does it take to beat a cosmic ray flipping a CPU bit?",
+      "hook": "Michael Rabin (1980) proved that for ANY odd composite number (even nasty Carmichael",
+      "key_stat": "Michael Rabin (1980) proved that for ANY odd composite number (even nasty Carmichael numbers!), at least 75% of bases expose it in a single test — bounding false-prime odds by (1/4)^k! Just k = 40 rounds shrinks error below 8.3 × 10⁻²⁵ (a billion times less likely than a hardware bit-flip)!",
+      "blurb": "Exact Miller–Rabin worst-case false-prime bound (4⁻ᵏ) calculator comparing 1, 5, 10, 20, 40, and 64 witness rounds against physical failure rates.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1200,
+      "slug": "euler-totient-rsa-keyspace-coprime-density",
+      "chunk": 110,
+      "section": "CV",
+      "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+      "title": "Euler's Totient & Coprime Odds: Why Two Random Integers Are Coprime Exact 6/π² of the Time",
+      "question": "If you pick two random positive integers out of a hat, how on earth does π² sneak into the probability that they share NO common divisor?",
+      "hook": "Two integers avoid sharing prime p with probability (1 − 1/p²)! Multiplying across ALL",
+      "key_stat": "Two integers avoid sharing prime p with probability (1 − 1/p²)! Multiplying across ALL primes gives Π (1 − 1/p²) = 1 / ζ(2) = 6 / π² = 60.7927% — AND Euler's totient density φ(n)/n averages out to the exact same 6/π² constant that underpins RSA cryptography!",
+      "blurb": "Exact Euler totient φ(n) and empirical coprime-pair density calculator demonstrating convergence to 6/π² = 60.7927% across integer ranges.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

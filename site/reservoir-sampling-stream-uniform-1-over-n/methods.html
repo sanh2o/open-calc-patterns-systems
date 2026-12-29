@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Vitter&#x27;s Reservoir Sampling: Uniform Random Sampling Over an Infinite Stream in O(k) RAM</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1194</div>
+  <h1>How Vitter&#x27;s Reservoir Sampling: Uniform Random Sampling Over an Infinite Stream in O(k) RAM is computed</h1>
+  <p class="thesis">Exact harmonic expectation of Algorithm R replacements (k·ln(N/k)) and Li (1994) Algorithm L optimal O(k·(1 + ln(N/k))) RNG complexity.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P(in) = k / N  |  E[Swaps] ≈ k · ln(N / k)  |  Speedup_L = (N − k) / [k·(1 + ln(N/k))]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Vitter, J. S. (1985), ACM TOMS; Li, K.-H. (1994):</strong> Random Sampling with a Reservoir; Reservoir-Sampling Algorithms of Time Complexity O(n(1+log(N/n))).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Unweighted uniform stream sampling; weighted streaming uses Efraimidis–Spirakis priority keys u^(1/w).</li><li>Assumes single-pass sequential access; parallel distributed streams merge via reservoir min-heaps.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "k / i Swap", "brandSub": "Reservoir Sample", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

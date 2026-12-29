@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1198,
+    "slug": "paxos-quorum-grid-read-write-r-plus-w",
+    "title": "Dynamo Quorum Math (R + W > N): Trading Read Speed, Write Speed & Consistency",
+    "question": "In Cassandra or DynamoDB with N = 5 replicas, why does R = 2, W = 4 guarantee fresh reads — while R = 2, W = 2 risks silent stale reads?",
+    "parent": "Meta",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Balanced N=3 (R=2, W=2)",
+      "nRep": 3,
+      "rQuor": 2,
+      "wQuor": 2
+    },
+    {
+      "name": "Fast-read N=3 (R=1, W=3)",
+      "nRep": 3,
+      "rQuor": 1,
+      "wQuor": 3
+    },
+    {
+      "name": "Eventual N=3 (R=1, W=1)",
+      "nRep": 3,
+      "rQuor": 1,
+      "wQuor": 1
+    },
+    {
+      "name": "Balanced N=5 (R=3, W=3)",
+      "nRep": 5,
+      "rQuor": 3,
+      "wQuor": 3
+    },
+    {
+      "name": "Read-heavy N=5 (R=2, W=4)",
+      "nRep": 5,
+      "rQuor": 2,
+      "wQuor": 4
+    },
+    {
+      "name": "Stale risk N=5 (R=2, W=2)",
+      "nRep": 5,
+      "rQuor": 2,
+      "wQuor": 2
+    }
+  ]
+}

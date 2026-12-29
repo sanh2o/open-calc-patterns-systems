@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 1200,
+    "slug": "euler-totient-rsa-keyspace-coprime-density",
+    "title": "Euler's Totient & Coprime Odds: Why Two Random Integers Are Coprime Exact 6/π² of the Time",
+    "question": "If you pick two random positive integers out of a hat, how on earth does π² sneak into the probability that they share NO common divisor?",
+    "parent": "KnowledgeAtlas",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Prime n = 97 (φ/n = 99%)",
+      "n": 97
+    },
+    {
+      "name": "RSA toy 15 = 3×5 (53%)",
+      "n": 15
+    },
+    {
+      "name": "Highly composite 60 (27%)",
+      "n": 60
+    },
+    {
+      "name": "Primorial 210 (22.9%)",
+      "n": 210
+    },
+    {
+      "name": "Power of 2 (n = 256, 50%)",
+      "n": 256
+    },
+    {
+      "name": "Year 2026 = 2×1013 (50%)",
+      "n": 2026
+    }
+  ]
+}

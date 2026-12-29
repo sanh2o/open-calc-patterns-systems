@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Euler&#x27;s Totient &amp; Coprime Odds: Why Two Random Integers Are Coprime Exact 6/π² of the Time</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1200</div>
+  <h1>How Euler&#x27;s Totient &amp; Coprime Odds: Why Two Random Integers Are Coprime Exact 6/π² of the Time is computed</h1>
+  <p class="thesis">Exact prime-factorization Euler totient φ(n) summed over k = 1..N to evaluate exact coprime pair density on [1, N]² vs. 1/ζ(2) = 6/π².</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">φ(n) = n · Π_{p|n} (1 − 1/p)  |  lim_{N→∞} P(gcd(a,b)=1) = 1/ζ(2) = 6/π²</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Euler, L. (1737) Variae Observationes; Hardy, G. H. &amp; Wright, E. M. (2008):</strong> An Introduction to the Theory of Numbers, Ch. 18.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Interactive N capped at 5,000 for instant browser summation; true 6/π² limit holds asymptotically as N → ∞.</li><li>Cryptographic RSA uses 1024-bit primes where factoring n to find φ(n) is computationally infeasible.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "6 / \u03c0\u00b2 = 60.79%", "brandSub": "Euler \u03c6(n) & \u03c0", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

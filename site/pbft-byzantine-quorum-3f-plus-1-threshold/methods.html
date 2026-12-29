@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Byzantine Fault Tolerance (3f + 1): Why Tolerating 1 Liar Needs 4 Nodes, Not 3</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1191</div>
+  <h1>How Byzantine Fault Tolerance (3f + 1): Why Tolerating 1 Liar Needs 4 Nodes, Not 3 is computed</h1>
+  <p class="thesis">Applies Lamport–Shostak–Pease quorum intersection (n = 3f+1, q = 2f+1) and Castro–Liskov PBFT two-phase all-to-all message count.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">n_BFT = 3f + 1  |  Overlap = 2q − n = f + 1  |  Msgs = 2·n·(n − 1)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Lamport, L., Shostak, R. &amp; Pease, M. (1982); Castro, M. &amp; Liskov, B. (1999):</strong> The Byzantine Generals Problem; Practical Byzantine Fault Tolerance.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Covers normal-case PBFT; view-change leader failure adds O(n³) overhead in classic PBFT.</li><li>Requires partial synchrony for liveness (FLP impossibility holds under pure asynchrony).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "n = 3f + 1", "brandSub": "Byzantine BFT", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

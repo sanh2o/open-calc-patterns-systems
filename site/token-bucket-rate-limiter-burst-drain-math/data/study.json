@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "num": 1197,
+    "slug": "token-bucket-rate-limiter-burst-drain-math",
+    "title": "API Token-Bucket Rate Limiting: Exact Burst Survival Time & 429 Throttle Share",
+    "question": "If an API allows 100 requests/sec steady refill with a 500-token burst bucket, how many seconds can a 350 req/s traffic spike survive before HTTP 429 errors erupt?",
+    "parent": "Meta",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Under limit (80 vs 100 rps)",
+      "refillRps": 100,
+      "bucketCap": 500,
+      "spikeRps": 80,
+      "spikeSec": 10
+    },
+    {
+      "name": "Short 1.5s burst (350 rps)",
+      "refillRps": 100,
+      "bucketCap": 500,
+      "spikeRps": 350,
+      "spikeSec": 1.5
+    },
+    {
+      "name": "10s flash crowd (350 rps)",
+      "refillRps": 100,
+      "bucketCap": 500,
+      "spikeRps": 350,
+      "spikeSec": 10
+    },
+    {
+      "name": "DDoS 2,000 rps (10s)",
+      "refillRps": 100,
+      "bucketCap": 500,
+      "spikeRps": 2000,
+      "spikeSec": 10
+    },
+    {
+      "name": "Generous 2,000-tok bucket",
+      "refillRps": 100,
+      "bucketCap": 2000,
+      "spikeRps": 350,
+      "spikeSec": 10
+    },
+    {
+      "name": "Strict zero-burst (B=10)",
+      "refillRps": 100,
+      "bucketCap": 10,
+      "spikeRps": 200,
+      "spikeSec": 10
+    }
+  ]
+}

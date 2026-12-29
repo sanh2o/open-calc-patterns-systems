@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1191,
+    "slug": "pbft-byzantine-quorum-3f-plus-1-threshold",
+    "title": "Byzantine Fault Tolerance (3f + 1): Why Tolerating 1 Liar Needs 4 Nodes, Not 3",
+    "question": "If crash-only Raft tolerates 1 failed server with 3 nodes (2f+1), why do asynchronous Byzantine protocols (PBFT, Tendermint) strictly require 3f + 1 = 4 nodes?",
+    "parent": "Meta",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Min BFT cluster (f=1, n=4)",
+      "faultsF": 1
+    },
+    {
+      "name": "2-traitor cluster (f=2, n=7)",
+      "faultsF": 2
+    },
+    {
+      "name": "Bank consortium (f=3, n=10)",
+      "faultsF": 3
+    },
+    {
+      "name": "Mid validator set (f=10, n=31)",
+      "faultsF": 10
+    },
+    {
+      "name": "Large BFT (f=33, n=100)",
+      "faultsF": 33
+    },
+    {
+      "name": "Cosmos-scale (f=50, n=151)",
+      "faultsF": 50
+    }
+  ]
+}

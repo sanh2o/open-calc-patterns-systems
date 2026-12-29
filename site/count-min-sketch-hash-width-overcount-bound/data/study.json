@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1195,
+    "slug": "count-min-sketch-hash-width-overcount-bound",
+    "title": "Count-Min Sketch: Tracking Heavy Hitters Among 1 Billion IPs in 200 Kilobytes",
+    "question": "How can a router count the frequency of 100 million distinct IP addresses inside a tiny 200 KB matrix — and guarantee NEVER to undercount a single packet?",
+    "parent": "Meta",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Coarse 1% · 99% conf",
+      "epsPct": 1.0,
+      "deltaPct": 1.0,
+      "streamM": 100
+    },
+    {
+      "name": "Standard 0.1% · 99% conf",
+      "epsPct": 0.1,
+      "deltaPct": 1.0,
+      "streamM": 100
+    },
+    {
+      "name": "Tight 0.1% · 99.9% conf",
+      "epsPct": 0.1,
+      "deltaPct": 0.1,
+      "streamM": 100
+    },
+    {
+      "name": "High-prec 0.01% · 99%",
+      "epsPct": 0.01,
+      "deltaPct": 1.0,
+      "streamM": 100
+    },
+    {
+      "name": "Ultra-conf 0.1% · 99.999%",
+      "epsPct": 0.1,
+      "deltaPct": 0.001,
+      "streamM": 100
+    },
+    {
+      "name": "Tiny L1 cache 0.5% · 95%",
+      "epsPct": 0.5,
+      "deltaPct": 5.0,
+      "streamM": 100
+    }
+  ]
+}

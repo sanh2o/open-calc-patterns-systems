@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 1199,
+    "slug": "miller-rabin-primality-4-to-the-k-error-drop",
+    "title": "Miller–Rabin Primality Testing: Why 40 Coin-Flip Rounds Beat Cosmic-Ray Hardware Odds",
+    "question": "How does HTTPS/RSA generate 2048-bit prime numbers in milliseconds — and how many random Miller–Rabin witnesses does it take to beat a cosmic ray flipping a CPU bit?",
+    "parent": "Meta",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 round (75% catch)",
+      "roundsK": 1
+    },
+    {
+      "name": "5 rounds (99.90%)",
+      "roundsK": 5
+    },
+    {
+      "name": "10 rounds (<1 in 1M)",
+      "roundsK": 10
+    },
+    {
+      "name": "20 rounds (<1 in 1T)",
+      "roundsK": 20
+    },
+    {
+      "name": "40 rounds (OpenSSL std)",
+      "roundsK": 40
+    },
+    {
+      "name": "64 rounds (128-bit sec)",
+      "roundsK": 64
+    }
+  ]
+}

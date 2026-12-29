@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 1194,
+    "slug": "reservoir-sampling-stream-uniform-1-over-n",
+    "title": "Vitter's Reservoir Sampling: Uniform Random Sampling Over an Infinite Stream in O(k) RAM",
+    "question": "If you don't know whether a network log stream has 1,000 rows or 10 billion rows, how can you keep an exact uniform random sample of k = 100 items in tiny RAM?",
+    "parent": "Meta",
+    "section": "CV",
+    "section_name": "Distributed Consensus, Probability & Math Wonders VIII",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small log (N=1k, k=10)",
+      "streamN": 1000,
+      "resK": 10
+    },
+    {
+      "name": "Daily API (N=100k, k=100)",
+      "streamN": 100000,
+      "resK": 100
+    },
+    {
+      "name": "Million events (1M, k=100)",
+      "streamN": 1000000,
+      "resK": 100
+    },
+    {
+      "name": "Billion stream (1B, k=100)",
+      "streamN": 1000000000,
+      "resK": 100
+    },
+    {
+      "name": "Large sample (1M, k=10k)",
+      "streamN": 1000000,
+      "resK": 10000
+    },
+    {
+      "name": "Single pick (1M, k=1)",
+      "streamN": 1000000,
+      "resK": 1
+    }
+  ]
+}

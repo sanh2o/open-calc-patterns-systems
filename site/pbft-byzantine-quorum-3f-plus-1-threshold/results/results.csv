@@ -1,0 +1,7 @@
+name,faultsF,minBftNodes,minCrashNodes,quorumSize,overlapSize,pbftMsgs
+"Min BFT cluster (f=1, n=4)",1,4,3,3,2,24
+"2-traitor cluster (f=2, n=7)",2,7,5,5,3,84
+"Bank consortium (f=3, n=10)",3,10,7,7,4,180
+"Mid validator set (f=10, n=31)",10,31,21,21,11,1860
+"Large BFT (f=33, n=100)",33,100,67,67,34,19800
+"Cosmos-scale (f=50, n=151)",50,151,101,101,51,45300
