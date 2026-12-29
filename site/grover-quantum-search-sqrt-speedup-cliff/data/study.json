@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1294,
+    "slug": "grover-quantum-search-sqrt-speedup-cliff",
+    "title": "Grover's Quantum Search Limit: Why Quantum Computers Halve AES-256 Yet Still Need 10^21 Years",
+    "question": "If a future quantum computer runs Grover's algorithm at 1 billion oracle calls per second, which symmetric ciphers shatter — and why does AES-256 stay invincible?",
+    "parent": "ScienceLedger",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "DES 56-bit (1 chip)",
+      "keyBits": 56,
+      "clockGhz": 1,
+      "log10Chips": 0
+    },
+    {
+      "name": "Weak 80-bit (1 chip)",
+      "keyBits": 80,
+      "clockGhz": 1,
+      "log10Chips": 0
+    },
+    {
+      "name": "AES-128 (1 chip · 1 GHz)",
+      "keyBits": 128,
+      "clockGhz": 1,
+      "log10Chips": 0
+    },
+    {
+      "name": "AES-128 (1M chips · 1 GHz)",
+      "keyBits": 128,
+      "clockGhz": 1,
+      "log10Chips": 6
+    },
+    {
+      "name": "AES-192 (1M chips · 1 GHz)",
+      "keyBits": 192,
+      "clockGhz": 1,
+      "log10Chips": 6
+    },
+    {
+      "name": "AES-256 (1M chips · 1 GHz)",
+      "keyBits": 256,
+      "clockGhz": 1,
+      "log10Chips": 6
+    }
+  ]
+}

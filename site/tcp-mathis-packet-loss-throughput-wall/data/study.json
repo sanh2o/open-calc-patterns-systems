@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1296,
+    "slug": "tcp-mathis-packet-loss-throughput-wall",
+    "title": "The TCP Mathis Packet-Loss Wall: How 0.1% Packet Loss Crushes a 1 Gbps Pipe to 4.5 Mbps",
+    "question": "Why does a tiny 0.1% Wi-Fi or undersea packet-loss rate destroy a 100 ms long-distance TCP download even when you pay for 1 Gbps fiber?",
+    "parent": "ANS",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Datacenter (2 ms · 0.01%)",
+      "rttMs": 2,
+      "lossPer10k": 1.0,
+      "mssBytes": 1460
+    },
+    {
+      "name": "Local CDN (15 ms · 0.01%)",
+      "rttMs": 15,
+      "lossPer10k": 1.0,
+      "mssBytes": 1460
+    },
+    {
+      "name": "Cross-US (60 ms · 0.01%)",
+      "rttMs": 60,
+      "lossPer10k": 1.0,
+      "mssBytes": 1460
+    },
+    {
+      "name": "Transatlantic (100 ms · 0.1%)",
+      "rttMs": 100,
+      "lossPer10k": 10.0,
+      "mssBytes": 1460
+    },
+    {
+      "name": "Bad Wi-Fi (50 ms · 1.0%)",
+      "rttMs": 50,
+      "lossPer10k": 100.0,
+      "mssBytes": 1460
+    },
+    {
+      "name": "Jumbo Frame (100 ms · 0.1%)",
+      "rttMs": 100,
+      "lossPer10k": 10.0,
+      "mssBytes": 9000
+    }
+  ]
+}

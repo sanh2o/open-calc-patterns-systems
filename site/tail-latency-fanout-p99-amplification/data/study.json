@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1297,
+    "slug": "tail-latency-fanout-p99-amplification",
+    "title": "The Tail at Scale: Why 99%-Fast Microservices Make 63% of User Pages Slow",
+    "question": "If every single backend server responds quickly 99% of the time, why do 63% of user page loads feel sluggish when a search query fans out across 100 servers — and how do hedged requests fix it?",
+    "parent": "OperationsStudio",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single Server (N=1 · 1%)",
+      "fanoutN": 1,
+      "singleTailPct": 1.0,
+      "hedgeCopies": 1
+    },
+    {
+      "name": "Small API (N=10 · 1%)",
+      "fanoutN": 10,
+      "singleTailPct": 1.0,
+      "hedgeCopies": 1
+    },
+    {
+      "name": "Feed Page (N=50 · 1%)",
+      "fanoutN": 50,
+      "singleTailPct": 1.0,
+      "hedgeCopies": 1
+    },
+    {
+      "name": "Search Shard (N=100 · 1%)",
+      "fanoutN": 100,
+      "singleTailPct": 1.0,
+      "hedgeCopies": 1
+    },
+    {
+      "name": "Hedged Search (N=100 · 2x)",
+      "fanoutN": 100,
+      "singleTailPct": 1.0,
+      "hedgeCopies": 2
+    },
+    {
+      "name": "Massive AI/DB (N=500 · 1%)",
+      "fanoutN": 500,
+      "singleTailPct": 1.0,
+      "hedgeCopies": 1
+    }
+  ]
+}

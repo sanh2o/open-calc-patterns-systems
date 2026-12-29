@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (130)",
-  "count": 130,
+  "title": "Patterns & Digital Systems Studies (140)",
+  "count": 140,
   "studies": [
     {
       "num": 291,
@@ -3205,6 +3205,276 @@
       "parent": "KnowledgeAtlas",
       "places": [
         "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1291,
+      "slug": "shamir-secret-sharing-threshold-quorum-math",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Shamir's (k, n) Secret Sharing: How Splitting a Key Cuts Both Theft and Loss Risk 43x",
+      "question": "If every custodian has a 5% annual chance of losing or leaking a vault key, how dramatically does a 3-of-5 Shamir threshold polynomial beat a single key or a brittle 5-of-5 split?",
+      "hook": "Encoding a secret as the y-intercept of a degree-(k−1) polynomial ensures k−1 stolen shares",
+      "key_stat": "Encoding a secret as the y-intercept of a degree-(k−1) polynomial ensures k−1 stolen shares reveal literally ZERO bits of information! At 5% per-custodian risk, a 3-of-5 Shamir quorum slashes BOTH breach risk and permanent-loss risk from 5.0% down to 0.116% — a simultaneous 43x safety leap!",
+      "blurb": "Exact (k, n) Shamir secret-sharing binomial reliability & security calculator comparing coalition count, fault tolerance, breach odds, and key-loss odds.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "SG"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1292,
+      "slug": "watts-strogatz-small-world-rewiring-collapse",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Watts-Strogatz Small-World Networks: Why Rewiring 1% of Links Collapses Distance 6.6x",
+      "question": "If 1,000 people only know their 10 nearest neighbors in a ring, how few random long-range shortcuts does it take to collapse '50 degrees of separation' into a small world?",
+      "hook": "In a 1,000-node ring lattice (degree k = 10, average path L₀ = 50 hops), rewiring a tiny",
+      "key_stat": "In a 1,000-node ring lattice (degree k = 10, average path L₀ = 50 hops), rewiring a tiny 1.0% of edges keeps local friend-group clustering 97.0% intact — yet collapses global shortest-path length 6.6x down to just 7.6 hops, creating the famous Watts-Strogatz small-world sweet spot!",
+      "blurb": "Exact Barrat-Weigt clustering and Newman-Moore-Watts mean-field small-world path-length calculator across rewiring probability p, network size N, and degree k.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1293,
+      "slug": "ecc-vs-rsa-key-bits-security-cliff",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Elliptic Curves vs. RSA: Why 256-Bit Security Needs 512-Bit ECC or 15,360-Bit RSA",
+      "question": "Why did the entire web, TLS 1.3, Signal, and Bitcoin abandon RSA for 256-bit Elliptic Curve Cryptography — and how fast does RSA key bloat explode as security targets rise?",
+      "hook": "Pollard's rho attacks ECC in exponential O(2^(b/2)) time (2:1 key-to-security), whereas the",
+      "key_stat": "Pollard's rho attacks ECC in exponential O(2^(b/2)) time (2:1 key-to-security), whereas the General Number Field Sieve cracks RSA in sub-exponential L[1/3] time! Matching 128-bit security takes 256-bit ECC vs. ~3,000-bit RSA (11.5x bigger); push to 256-bit security and RSA balloons past 14,500 bits — a 28x size explosion!",
+      "blurb": "Exact GNFS L[1/3] vs. Pollard-rho asymmetric key-equivalence calculator comparing ECC and RSA bit lengths, key-bloat ratio, and daily TLS certificate bandwidth.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1294,
+      "slug": "grover-quantum-search-sqrt-speedup-cliff",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Grover's Quantum Search Limit: Why Quantum Computers Halve AES-256 Yet Still Need 10^21 Years",
+      "question": "If a future quantum computer runs Grover's algorithm at 1 billion oracle calls per second, which symmetric ciphers shatter — and why does AES-256 stay invincible?",
+      "hook": "Grover's algorithm cuts brute-force search from 2^b down to (π/4)·2^(b/2) — halving",
+      "key_stat": "Grover's algorithm cuts brute-force search from 2^b down to (π/4)·2^(b/2) — halving effective key bits! That kills 56-bit DES in 0.2 seconds and pressures AES-128 to ~458 years on 1 GHz hardware, yet AES-256 STILL demands 10^21.9 years — 50 billion times the age of the universe — and parallelizing P chips only speeds Grover up by √P!",
+      "blurb": "Exact Grover quantum search & Zalka parallel-depth calculator comparing classical vs. quantum attack runtimes across DES, AES-128, AES-192, and AES-256.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1295,
+      "slug": "gossip-protocol-epidemic-broadcast-rounds",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Epidemic Gossip Protocols: How 1,000,000 Servers Sync in 15 Rounds Without a Leader",
+      "question": "If every server in a 1,000,000-node cloud cluster just forwards updates to 3 random peers every 100 ms, how fast does the entire cluster converge — without any central coordinator?",
+      "hook": "Under Pittel's exact epidemic push-gossip law R = log_{1+f}(N) + ln(N)/f, scaling a cluster",
+      "key_stat": "Under Pittel's exact epidemic push-gossip law R = log_{1+f}(N) + ln(N)/f, scaling a cluster 1,000x (from 1,000 to 1,000,000 nodes at fanout f = 3) only nudges convergence from 7.3 rounds to 14.6 rounds (1.46 seconds at 100 ms ticks!) while each node sends just 44 tiny messages instead of 999,999!",
+      "blurb": "Exact Pittel push-gossip and Karp push-pull epidemic broadcast calculator computing convergence rounds, wall-clock sync time, and per-node message overhead.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1296,
+      "slug": "tcp-mathis-packet-loss-throughput-wall",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "The TCP Mathis Packet-Loss Wall: How 0.1% Packet Loss Crushes a 1 Gbps Pipe to 4.5 Mbps",
+      "question": "Why does a tiny 0.1% Wi-Fi or undersea packet-loss rate destroy a 100 ms long-distance TCP download even when you pay for 1 Gbps fiber?",
+      "hook": "Under the exact Mathis AIMD sawtooth law BW = (MSS / RTT)·√(1.5 / p), a single TCP flow",
+      "key_stat": "Under the exact Mathis AIMD sawtooth law BW = (MSS / RTT)·√(1.5 / p), a single TCP flow over a 100 ms transoceanic link (1,460 B MSS) with just 0.1% packet loss collapses to 4.52 Mbps — leaving 99.55% of a 1 Gbps fiber pipe completely empty! Filling 1 Gbps at 100 ms demands loss below 0.000002% (1 drop per 50 million packets)!",
+      "blurb": "Exact Mathis-Semke-Mahdavi-Ott TCP congestion-avoidance throughput calculator mapping RTT, packet loss, and MSS into maximum single-flow Mbps.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1297,
+      "slug": "tail-latency-fanout-p99-amplification",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "The Tail at Scale: Why 99%-Fast Microservices Make 63% of User Pages Slow",
+      "question": "If every single backend server responds quickly 99% of the time, why do 63% of user page loads feel sluggish when a search query fans out across 100 servers — and how do hedged requests fix it?",
+      "hook": "Because a fan-out request must wait for its SLOWEST straggler, user slow-page probability",
+      "key_stat": "Because a fan-out request must wait for its SLOWEST straggler, user slow-page probability explodes as 1 − (1 − q)^N: at 1% single-server tail risk and N = 100 shards, 63.4% of EVERY user request hits the tail! Sending a hedged backup copy slashes independent tail risk from q to q², dropping N = 100 slow pages from 63.4% straight down to 1.0%!",
+      "blurb": "Exact Jeff Dean 'Tail at Scale' order-statistic fan-out calculator comparing unhedged vs. hedged parallel RPC tail probability across microservice fan-out N.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1298,
+      "slug": "differential-privacy-epsilon-laplace-noise",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Differential Privacy (ε): How Much Noise It Takes to Hide One Person in a Census Table",
+      "question": "If a census releases a count with ε = 0.1 differential privacy, how accurately can you measure a city of 100,000 people vs. a tiny village of 25 people?",
+      "hook": "Under Dwork's Laplace Mechanism for counting queries (Δf = 1), noise scale b = 1/ε depends",
+      "key_stat": "Under Dwork's Laplace Mechanism for counting queries (Δf = 1), noise scale b = 1/ε depends ONLY on privacy budget ε — NEVER on population size! At ε = 0.1 (max attacker odds shift e^0.1 = 1.11x), 95% noise is ±30 people: a razor-sharp 0.03% error on a 100,000-person city, yet a blinding 120% error on a 25-person village!",
+      "blurb": "Exact Dwork Laplace-mechanism differential privacy calculator mapping privacy budget ε and query count k into noise scale, 95% error margin, and attacker odds bound.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1299,
+      "slug": "power-of-two-choices-load-balance-cliff",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "The Power of Two Random Choices: How Peeking at Just One Extra Server Cuts Overload 7x",
+      "question": "If you dispatch 500,000 requests across 10,000 servers without global state, how much does inspecting TWO random servers instead of ONE shrink the hottest server's overload — and why isn't checking 3 or 4 much better?",
+      "hook": "In heavily loaded balls-into-bins (avg 50 jobs/server across 10,000 servers), pure random",
+      "key_stat": "In heavily loaded balls-into-bins (avg 50 jobs/server across 10,000 servers), pure random routing (d = 1) spikes the hottest server by +30.3 jobs (+60.7% overload!). Inspecting just d = 2 random servers collapses peak overload to +4.2 jobs (+8.4%) — a 7.2x reduction independent of traffic load — while d = 3 only trims it to +3.0!",
+      "blurb": "Exact Azar-Broder-Karlin-Upfal & Berenbrink heavily-loaded Power-of-d-Choices calculator comparing hottest-server spike across random choices d = 1..5.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "SG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1300,
+      "slug": "nakamoto-double-spend-6-confirmations-math",
+      "chunk": 120,
+      "section": "DF",
+      "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+      "title": "Why Bitcoin Waits 6 Confirmations: Exact Nakamoto Double-Spend Gambler's Ruin Math",
+      "question": "If an attacker controls 10%, 30%, or 45% of Proof-of-Work hashrate, what is the exact probability they secretly rewrite the blockchain after 1, 3, or 6 block confirmations?",
+      "hook": "Satoshi Nakamoto's 2008 Section 11 Poisson–Gambler's Ruin equation shows a 10% attacker has",
+      "key_stat": "Satoshi Nakamoto's 2008 Section 11 Poisson–Gambler's Ruin equation shows a 10% attacker has a 20.5% chance to reverse a 1-confirmation payment — wait 6 confirmations (~60 min) and attack odds plunge 840x to 0.024%! Yet against a 30% attacker, 6 confirmations STILL leaves a dangerous 13.2% double-spend risk (requiring 24 blocks for <0.1%)!",
+      "blurb": "Exact Nakamoto (2008) Section 11 Poisson & Gambler's Ruin double-spend probability calculator across attacker hashrate q and block confirmations z.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "SG"
       ],
       "tone": "plum",
       "status": "published",

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Grover&#x27;s Quantum Search Limit: Why Quantum Computers Halve AES-256 Yet Still Need 10^21 Years</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1294</div>
+  <h1>How Grover&#x27;s Quantum Search Limit: Why Quantum Computers Halve AES-256 Yet Still Need 10^21 Years is computed</h1>
+  <p class="thesis">Exact Grover (1996) optimal oracle iteration count (π/4)·√(2^b) combined with Zalka&#x27;s (1999) tight √P parallel-depth lower bound.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Q_Grover = (π/4)·2^(b/2)  |  Depth(P) = Q_Grover / √P  |  Classical(P) = 2^(b−1) / P</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Grover, L. K. (1996), STOC; Zalka, C. (1999), Phys. Rev. A:</strong> A fast quantum mechanical algorithm for database search; Grover&#x27;s algorithm is optimal.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>A 1 GHz logical fault-tolerant AES-oracle clock is wildly optimistic; surface-code error correction currently runs orders of magnitude slower (~kHz–MHz).</li><li>Assumes ideal zero-decoherence circuits sustained continuously across billions of sequential gate layers.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Grover \u221aN", "brandSub": "Quantum Limit", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

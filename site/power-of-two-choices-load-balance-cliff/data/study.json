@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1299,
+    "slug": "power-of-two-choices-load-balance-cliff",
+    "title": "The Power of Two Random Choices: How Peeking at Just One Extra Server Cuts Overload 7x",
+    "question": "If you dispatch 500,000 requests across 10,000 servers without global state, how much does inspecting TWO random servers instead of ONE shrink the hottest server's overload — and why isn't checking 3 or 4 much better?",
+    "parent": "KnowledgeAtlas",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "SG"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pure Random (d=1 · 10k srv)",
+      "serversN": 10000,
+      "avgLoad": 50,
+      "choicesD": 1
+    },
+    {
+      "name": "Power of 2 (d=2 · 10k srv)",
+      "serversN": 10000,
+      "avgLoad": 50,
+      "choicesD": 2
+    },
+    {
+      "name": "Power of 3 (d=3 · 10k srv)",
+      "serversN": 10000,
+      "avgLoad": 50,
+      "choicesD": 3
+    },
+    {
+      "name": "Power of 5 (d=5 · 10k srv)",
+      "serversN": 10000,
+      "avgLoad": 50,
+      "choicesD": 5
+    },
+    {
+      "name": "Heavy Burst (d=1 · α=200)",
+      "serversN": 10000,
+      "avgLoad": 200,
+      "choicesD": 1
+    },
+    {
+      "name": "Heavy Burst (d=2 · α=200)",
+      "serversN": 10000,
+      "avgLoad": 200,
+      "choicesD": 2
+    }
+  ]
+}

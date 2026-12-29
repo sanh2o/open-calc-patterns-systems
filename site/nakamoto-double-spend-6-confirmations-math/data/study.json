@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1300,
+    "slug": "nakamoto-double-spend-6-confirmations-math",
+    "title": "Why Bitcoin Waits 6 Confirmations: Exact Nakamoto Double-Spend Gambler's Ruin Math",
+    "question": "If an attacker controls 10%, 30%, or 45% of Proof-of-Work hashrate, what is the exact probability they secretly rewrite the blockchain after 1, 3, or 6 block confirmations?",
+    "parent": "ANS",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "SG"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10% Attacker · 1 confirm",
+      "attackerPct": 10,
+      "confirmsZ": 1
+    },
+    {
+      "name": "10% Attacker · 3 confirms",
+      "attackerPct": 10,
+      "confirmsZ": 3
+    },
+    {
+      "name": "10% Attacker · 6 confirms",
+      "attackerPct": 10,
+      "confirmsZ": 6
+    },
+    {
+      "name": "20% Attacker · 6 confirms",
+      "attackerPct": 20,
+      "confirmsZ": 6
+    },
+    {
+      "name": "30% Attacker · 6 confirms",
+      "attackerPct": 30,
+      "confirmsZ": 6
+    },
+    {
+      "name": "40% Attacker · 6 confirms",
+      "attackerPct": 40,
+      "confirmsZ": 6
+    }
+  ]
+}

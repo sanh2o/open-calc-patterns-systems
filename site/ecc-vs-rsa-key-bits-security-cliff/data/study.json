@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1293,
+    "slug": "ecc-vs-rsa-key-bits-security-cliff",
+    "title": "Elliptic Curves vs. RSA: Why 256-Bit Security Needs 512-Bit ECC or 15,360-Bit RSA",
+    "question": "Why did the entire web, TLS 1.3, Signal, and Bitcoin abandon RSA for 256-bit Elliptic Curve Cryptography — and how fast does RSA key bloat explode as security targets rise?",
+    "parent": "Meta",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Legacy 80-bit (SHA-1 era)",
+      "secBits": 80,
+      "handshakesM": 100
+    },
+    {
+      "name": "2010s 112-bit (RSA-2048)",
+      "secBits": 112,
+      "handshakesM": 100
+    },
+    {
+      "name": "Modern 128-bit (P-256)",
+      "secBits": 128,
+      "handshakesM": 100
+    },
+    {
+      "name": "High-Sec 160-bit",
+      "secBits": 160,
+      "handshakesM": 100
+    },
+    {
+      "name": "Top-Secret 192-bit (P-384)",
+      "secBits": 192,
+      "handshakesM": 100
+    },
+    {
+      "name": "Suite-B 256-bit (P-521)",
+      "secBits": 256,
+      "handshakesM": 100
+    }
+  ]
+}

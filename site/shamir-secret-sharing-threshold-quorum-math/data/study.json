@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1291,
+    "slug": "shamir-secret-sharing-threshold-quorum-math",
+    "title": "Shamir's (k, n) Secret Sharing: How Splitting a Key Cuts Both Theft and Loss Risk 43x",
+    "question": "If every custodian has a 5% annual chance of losing or leaking a vault key, how dramatically does a 3-of-5 Shamir threshold polynomial beat a single key or a brittle 5-of-5 split?",
+    "parent": "Meta",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "SG"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single Key (1-of-1 · 5%)",
+      "totalN": 1,
+      "threshK": 1,
+      "riskPct": 5
+    },
+    {
+      "name": "2-of-2 Split (brittle)",
+      "totalN": 2,
+      "threshK": 2,
+      "riskPct": 5
+    },
+    {
+      "name": "2-of-3 Quorum (basic)",
+      "totalN": 3,
+      "threshK": 2,
+      "riskPct": 5
+    },
+    {
+      "name": "3-of-5 Quorum (classic)",
+      "totalN": 5,
+      "threshK": 3,
+      "riskPct": 5
+    },
+    {
+      "name": "5-of-5 Split (no fault tol)",
+      "totalN": 5,
+      "threshK": 5,
+      "riskPct": 5
+    },
+    {
+      "name": "4-of-7 Institutional",
+      "totalN": 7,
+      "threshK": 4,
+      "riskPct": 5
+    }
+  ]
+}

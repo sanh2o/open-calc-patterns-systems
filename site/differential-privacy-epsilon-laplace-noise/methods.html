@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Differential Privacy (ε): How Much Noise It Takes to Hide One Person in a Census Table</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1298</div>
+  <h1>How Differential Privacy (ε): How Much Noise It Takes to Hide One Person in a Census Table is computed</h1>
+  <p class="thesis">Exact Dwork et al. (2006) Laplace Mechanism Lap(Δf / ε_q) for unit-sensitivity counting queries under basic sequential composition ε_q = ε / k.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">b = k / ε  |  σ = √2 · b  |  Err_95% = b · ln(20)  |  Pr[M(D)∈S] ≤ e^ε · Pr[M(D′)∈S]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Dwork, C., McSherry, F., Nissim, K. &amp; Smith, A. (2006), TCC:</strong> Calibrating Noise to Sensitivity in Private Data Analysis.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Advanced composition / Rényi DP improves multi-query scaling from k down toward √k at the cost of a small failure probability δ &gt; 0.</li><li>Sum or average queries over unbounded incomes require clamping each user&#x27;s value, introducing bias-variance trade-offs beyond unit counting.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03b5-Privacy", "brandSub": "Laplace Noise", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

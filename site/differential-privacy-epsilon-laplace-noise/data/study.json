@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1298,
+    "slug": "differential-privacy-epsilon-laplace-noise",
+    "title": "Differential Privacy (ε): How Much Noise It Takes to Hide One Person in a Census Table",
+    "question": "If a census releases a count with ε = 0.1 differential privacy, how accurately can you measure a city of 100,000 people vs. a tiny village of 25 people?",
+    "parent": "Meta",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Strict City (ε=0.1 · 100k)",
+      "epsilon": 0.1,
+      "queriesK": 1,
+      "trueCount": 100000
+    },
+    {
+      "name": "Strict Town (ε=0.1 · 1,000)",
+      "epsilon": 0.1,
+      "queriesK": 1,
+      "trueCount": 1000
+    },
+    {
+      "name": "Strict Village (ε=0.1 · 25)",
+      "epsilon": 0.1,
+      "queriesK": 1,
+      "trueCount": 25
+    },
+    {
+      "name": "Balanced (ε=1.0 · 1,000)",
+      "epsilon": 1.0,
+      "queriesK": 1,
+      "trueCount": 1000
+    },
+    {
+      "name": "10-Query Budget (ε=1.0, k=10)",
+      "epsilon": 1.0,
+      "queriesK": 10,
+      "trueCount": 1000
+    },
+    {
+      "name": "Loose Telemetry (ε=4.0 · 1k)",
+      "epsilon": 4.0,
+      "queriesK": 1,
+      "trueCount": 1000
+    }
+  ]
+}

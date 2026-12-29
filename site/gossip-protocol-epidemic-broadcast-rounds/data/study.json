@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1295,
+    "slug": "gossip-protocol-epidemic-broadcast-rounds",
+    "title": "Epidemic Gossip Protocols: How 1,000,000 Servers Sync in 15 Rounds Without a Leader",
+    "question": "If every server in a 1,000,000-node cloud cluster just forwards updates to 3 random peers every 100 ms, how fast does the entire cluster converge — without any central coordinator?",
+    "parent": "OperationsStudio",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small Cluster (100 · f=2)",
+      "nodesN": 100,
+      "fanout": 2,
+      "roundMs": 100
+    },
+    {
+      "name": "Medium Cloud (1,000 · f=3)",
+      "nodesN": 1000,
+      "fanout": 3,
+      "roundMs": 100
+    },
+    {
+      "name": "Large Mesh (10,000 · f=3)",
+      "nodesN": 10000,
+      "fanout": 3,
+      "roundMs": 100
+    },
+    {
+      "name": "Hyperscale (100,000 · f=3)",
+      "nodesN": 100000,
+      "fanout": 3,
+      "roundMs": 100
+    },
+    {
+      "name": "Global 1M (f=1 · slow)",
+      "nodesN": 1000000,
+      "fanout": 1,
+      "roundMs": 100
+    },
+    {
+      "name": "Global 1M (f=3 · crisp)",
+      "nodesN": 1000000,
+      "fanout": 3,
+      "roundMs": 100
+    }
+  ]
+}

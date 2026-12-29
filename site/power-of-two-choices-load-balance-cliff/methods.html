@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The Power of Two Random Choices: How Peeking at Just One Extra Server Cuts Overload 7x</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1299</div>
+  <h1>How The Power of Two Random Choices: How Peeking at Just One Extra Server Cuts Overload 7x is computed</h1>
+  <p class="thesis">Asymptotic heavily-loaded balls-into-bins bounds comparing Raab-Steger d=1 gap √(2α·ln n) against Berenbrink et al. (2006) d≥2 load-invariant gap ln(ln n)/ln(d) + O(1).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Gap(d=1) ≈ √(2·α·ln n)  |  Gap(d≥2) ≈ ln(ln n)/ln(d) + 1</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Azar, Broder, Karlin &amp; Upfal (1994), STOC; Berenbrink et al. (2006), SIAM J. Comput.:</strong> Balanced Allocations; Balanced Allocations: The Heavily Loaded Case.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Stale load measurements (herd behavior when multiple load balancers read delayed server metrics simultaneously) can erode P2C gains unless jittered.</li><li>Assumes roughly homogeneous job sizes; heavy-tailed elephant queries still require per-server concurrency caps.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "2 Choices", "brandSub": "Load Balance Magic", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

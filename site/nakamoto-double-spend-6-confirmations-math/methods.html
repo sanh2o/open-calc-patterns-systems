@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Why Bitcoin Waits 6 Confirmations: Exact Nakamoto Double-Spend Gambler&#x27;s Ruin Math</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1300</div>
+  <h1>How Why Bitcoin Waits 6 Confirmations: Exact Nakamoto Double-Spend Gambler&#x27;s Ruin Math is computed</h1>
+  <p class="thesis">Exact Nakamoto (2008) Section 11 Poisson progress distribution convolved with the asymmetric Gambler&#x27;s Ruin catch-up probability (q/p)^(z−k).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">λ = z·q/p  |  P(q, z) = 1 − Σ_{k=0}^{z} (λ^k · e^(−λ) / k!) · [1 − (q/p)^(z−k)]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Nakamoto, S. (2008); Grunspan &amp; Pérez-Marco (2017):</strong> Bitcoin: A Peer-to-Peer Electronic Cash System (Section 11); Double Spend Races.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Grunspan &amp; Pérez-Marco (2017) refined Nakamoto&#x27;s Poisson approximation to an exact regularized incomplete beta distribution (negative binomial), giving slightly higher odds at very small z (1–2).</li><li>Ignores economic miner incentives, selfish-mining strategies, and exchange-level chain-reorg alerts.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "6 Confirms", "brandSub": "Nakamoto Proof", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1292,
+    "slug": "watts-strogatz-small-world-rewiring-collapse",
+    "title": "Watts-Strogatz Small-World Networks: Why Rewiring 1% of Links Collapses Distance 6.6x",
+    "question": "If 1,000 people only know their 10 nearest neighbors in a ring, how few random long-range shortcuts does it take to collapse '50 degrees of separation' into a small world?",
+    "parent": "KnowledgeAtlas",
+    "section": "DF",
+    "section_name": "Patterns, Networks, Cryptography & Algorithms IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Regular Lattice (0.05%)",
+      "nodesN": 1000,
+      "degreeK": 10,
+      "rewirePct": 0.05
+    },
+    {
+      "name": "First Shortcuts (0.2%)",
+      "nodesN": 1000,
+      "degreeK": 10,
+      "rewirePct": 0.2
+    },
+    {
+      "name": "Small-World Peak (1.0%)",
+      "nodesN": 1000,
+      "degreeK": 10,
+      "rewirePct": 1.0
+    },
+    {
+      "name": "Active Shortcuts (5.0%)",
+      "nodesN": 1000,
+      "degreeK": 10,
+      "rewirePct": 5.0
+    },
+    {
+      "name": "High Rewiring (25%)",
+      "nodesN": 1000,
+      "degreeK": 10,
+      "rewirePct": 25.0
+    },
+    {
+      "name": "Random Graph (95%)",
+      "nodesN": 1000,
+      "degreeK": 10,
+      "rewirePct": 95.0
+    }
+  ]
+}
