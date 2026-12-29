@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Traveling Salesman Complexity Cliff: Brute-Force (n−1)!/2 vs. Held–Karp DP (n²·2ⁿ) RAM Wall</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1399</div>
+  <h1>How Traveling Salesman Complexity Cliff: Brute-Force (n−1)!/2 vs. Held–Karp DP (n²·2ⁿ) RAM Wall is computed</h1>
+  <p class="thesis">Exact log-space enumeration of undirected Hamiltonian tours (n−1)!/2 contrasted against Held–Karp subset-DP operations n²·2ⁿ, 8-byte state memory n·2ⁿ·8, and Christofides O(n³) approximation.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Brute = (n−1)!/2  |  Held–Karp Ops = n²·2ⁿ  |  DP RAM = 8·n·2ⁿ bytes  |  Christofides = O(n³)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Held, M. &amp; Karp, R. M. (1962), J. SIAM 10(1), 196–210; Applegate, D. et al. (2006), Princeton:</strong> A Dynamic Programming Approach to Sequencing Problems, and The Traveling Salesman Problem.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Held–Karp only needs the previous subset-size layer in memory at any step, trimming peak RAM to ~C(n, n/2)·n·8 bytes (roughly √(2/πn) smaller — still ~200 GB at n=32).</li><li>Euclidean 2D TSP admits branch-and-cut exact solutions for tens of thousands of cities despite worst-case NP-hardness.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "TSP Complexity", "brandSub": "n! vs. n\u00b2\u00b72\u207f", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

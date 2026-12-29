@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1398,
+    "slug": "sjf-vs-fifo-head-of-line-pollaczek-cliff",
+    "title": "Shortest-Job-First vs. FIFO Head-of-Line Blocking: Why 5% Slow Queries Multiply Everyone's Wait 5×",
+    "question": "If 95% of database requests take 10 ms and just 5% are heavy 500 ms analytics queries at 80% server utilization, how much wait time do you erase simply by putting fast jobs first?",
+    "parent": "ANS",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Uniform Mix (2× slow)",
+      "fastMs": 10,
+      "slowMs": 20,
+      "slowPct": 10,
+      "utilPct": 80
+    },
+    {
+      "name": "5% Heavy (10× slow)",
+      "fastMs": 10,
+      "slowMs": 100,
+      "slowPct": 5,
+      "utilPct": 80
+    },
+    {
+      "name": "5% Elephant (50× slow)",
+      "fastMs": 10,
+      "slowMs": 500,
+      "slowPct": 5,
+      "utilPct": 80
+    },
+    {
+      "name": "10% Elephant (50× slow)",
+      "fastMs": 10,
+      "slowMs": 500,
+      "slowPct": 10,
+      "utilPct": 80
+    },
+    {
+      "name": "2% Monster (100× slow)",
+      "fastMs": 10,
+      "slowMs": 1000,
+      "slowPct": 2,
+      "utilPct": 80
+    },
+    {
+      "name": "5% Elephant @ 90% Load",
+      "fastMs": 10,
+      "slowMs": 500,
+      "slowPct": 5,
+      "utilPct": 90
+    }
+  ]
+}

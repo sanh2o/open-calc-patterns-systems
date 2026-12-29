@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Microservice Retry-Storm Cascades: How 3 Retries Across 4 Layers Multiply Traffic 256×</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1397</div>
+  <h1>How Microservice Retry-Storm Cascades: How 3 Retries Across 4 Layers Multiply Traffic 256× is computed</h1>
+  <p class="thesis">Exact truncated geometric series for single-hop retry amplification raised to call-graph depth d, scaled against baseline cluster utilization to identify the ρ_eff &gt; 100% metastable threshold.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">M₁ = (1 − p^{R+1}) / (1 − p)  |  M_exp = M₁^d  |  M_max = (R + 1)^d  |  ρ_eff = ρ₀ · M_exp</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Bronson, N. et al. (2021), ACM HotOS; Brooker, M. (2019), AWS Builders&#x27; Library:</strong> Metastable Failures in Distributed Systems, and Timeouts, Retries, and Backoff with Jitter.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>In real overloaded queues, failure probability p rises endogenously as ρ_eff climbs — causing an even sharper runaway feedback loop than fixed-p curves show.</li><li>Token-bucket retry budgets and adaptive concurrency limits (AIMD) break the positive-feedback loop when implemented consistently.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Retry Storm", "brandSub": "(R+1)^d Meltdown", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

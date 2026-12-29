@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1395,
+    "slug": "chord-dht-finger-table-logn-hops",
+    "title": "Chord & Kademlia DHT Routing: Reaching Any Node Among 1 Billion Peers in Just 15 Hops",
+    "question": "How does a peer-to-peer network like BitTorrent or IPFS locate a single file across 100 million strangers without any central directory — and without storing 100 million addresses?",
+    "parent": "KnowledgeAtlas",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "100-Node Cluster (10²)",
+      "log10Nodes": 2,
+      "hopRttMs": 40
+    },
+    {
+      "name": "10k Enterprise (10⁴)",
+      "log10Nodes": 4,
+      "hopRttMs": 40
+    },
+    {
+      "name": "1M BitTorrent (10⁶)",
+      "log10Nodes": 6,
+      "hopRttMs": 40
+    },
+    {
+      "name": "10M IPFS Swarm (10⁷)",
+      "log10Nodes": 7,
+      "hopRttMs": 40
+    },
+    {
+      "name": "100M Global P2P (10⁸)",
+      "log10Nodes": 8,
+      "hopRttMs": 40
+    },
+    {
+      "name": "1B Planet Scale (10⁹)",
+      "log10Nodes": 9,
+      "hopRttMs": 40
+    }
+  ]
+}

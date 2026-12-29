@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Shor&#x27;s Algorithm Surface-Code Tax: Why Breaking RSA-2048 Needs Millions of Physical Qubits</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1392</div>
+  <h1>How Shor&#x27;s Algorithm Surface-Code Tax: Why Breaking RSA-2048 Needs Millions of Physical Qubits is computed</h1>
+  <p class="thesis">Rotated planar surface-code scaling p_L ≈ 0.1·(p/p_th)^((d+1)/2) with p_th = 1% and 2d² physical qubits per logical qubit, applied to O(n³) modular-exponentiation Toffoli volume.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Q_L = 3n  |  0.1·(p/0.01)^{(d+1)/2} ≤ ε_target  |  Q_phys = Q_L · 2d²</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Gidney, C. &amp; Ekerå, M. (2021), Quantum 5, 433; Fowler, A. G. et al. (2012), PRA:</strong> How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits (and surface-code overhead scaling).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Magic-state distillation factories add routing footprint and time-space trade-offs (e.g. Gidney 2021 achieved 20M qubits at 8 hours, later improved via yoked surface codes to &lt;1M over ~1 week).</li><li>Higher-rate qLDPC codes could shrink the 2d² physical-per-logical multiplier if long-range qubit connectivity is achieved in hardware.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Shor Qubit Wall", "brandSub": "Surface Code Tax", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

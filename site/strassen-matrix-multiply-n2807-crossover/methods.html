@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Strassen&#x27;s Matrix Multiplication Crossover: Why O(n²·⁸⁰⁷) Loses on Small Matrices Yet Wins Huge at 4096×4096</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1396</div>
+  <h1>How Strassen&#x27;s Matrix Multiplication Crossover: Why O(n²·⁸⁰⁷) Loses on Small Matrices Yet Wins Huge at 4096×4096 is computed</h1>
+  <p class="thesis">Exact Strassen arithmetic operation recurrence T(n) = 7·T(n/2) + 18·(n/2)² terminated at configurable schoolbook base size n₀ = 2^p, compared against exact schoolbook 2n³ − n² ops.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">T_naive(n) = 2n³ − n²  |  T_S(n) = 7·T_S(n/2) + 18(n/2)²  (n &gt; n₀)  |  log₂(7) ≈ 2.8074</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Strassen, V. (1969), Numerische Mathematik 13, 354–356; Higham, N. J. (2002), SIAM:</strong> Gaussian Elimination is Not Optimal, and Accuracy and Stability of Numerical Algorithms (Ch. 23).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>On modern GPUs with Tensor Cores and cache-blocked GEMM, extra memory traffic from Strassen&#x27;s 18 temporary sub-matrix additions raises practical wall-clock crossover to n ≈ 1,000–4,000.</li><li>Strassen has slightly weaker componentwise numerical stability than schoolbook matmul for ill-conditioned matrices.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Strassen O(n\u00b2\u00b7\u2078\u00b9)", "brandSub": "Matmul Crossover", "repo": "https://github.com/sanh2o/open-calc-patterns-systems", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

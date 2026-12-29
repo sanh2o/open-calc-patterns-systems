@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1393,
+    "slug": "zkp-fiat-shamir-soundness-rounds-bits",
+    "title": "Zero-Knowledge Proof Soundness Rounds: Why Graph 3-Coloring Needs 8,828 Rounds While Schnorr Takes 1",
+    "question": "If a cheating prover has probability ε of fooling a zero-knowledge verifier in a single challenge round, how many repetitions — and kilobytes of proof — does 128-bit cryptographic soundness demand?",
+    "parent": "Meta",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "SG"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "100-Edge 3-Color (ε=0.99)",
+      "cheatProb": 0.99,
+      "targetBits": 128,
+      "bytesPerRound": 128
+    },
+    {
+      "name": "20-Edge 3-Color (ε=0.95)",
+      "cheatProb": 0.95,
+      "targetBits": 128,
+      "bytesPerRound": 128
+    },
+    {
+      "name": "10-Edge 3-Color (ε=0.90)",
+      "cheatProb": 0.9,
+      "targetBits": 128,
+      "bytesPerRound": 128
+    },
+    {
+      "name": "Binary Coin ZKP (ε=0.50)",
+      "cheatProb": 0.5,
+      "targetBits": 128,
+      "bytesPerRound": 128
+    },
+    {
+      "name": "4-Way Challenge (ε=0.25)",
+      "cheatProb": 0.25,
+      "targetBits": 128,
+      "bytesPerRound": 128
+    },
+    {
+      "name": "Byte Challenge (ε=0.01)",
+      "cheatProb": 0.01,
+      "targetBits": 128,
+      "bytesPerRound": 128
+    }
+  ]
+}

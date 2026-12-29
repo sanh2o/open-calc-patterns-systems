@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1396,
+    "slug": "strassen-matrix-multiply-n2807-crossover",
+    "title": "Strassen's Matrix Multiplication Crossover: Why O(n²·⁸⁰⁷) Loses on Small Matrices Yet Wins Huge at 4096×4096",
+    "question": "If Strassen's algorithm cuts 8 recursive sub-multiplies down to 7, why do BLAS libraries refuse to recurse below 32×32 — and where does Strassen finally beat schoolbook O(n³)?",
+    "parent": "KnowledgeAtlas",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "32×32 Pure (n₀=1)",
+      "pow2": 5,
+      "leafPow": 0
+    },
+    {
+      "name": "256×256 Pure (n₀=1)",
+      "pow2": 8,
+      "leafPow": 0
+    },
+    {
+      "name": "1024×1024 Pure (n₀=1)",
+      "pow2": 10,
+      "leafPow": 0
+    },
+    {
+      "name": "1024×1024 Hybrid (n₀=32)",
+      "pow2": 10,
+      "leafPow": 5
+    },
+    {
+      "name": "4096×4096 Hybrid (n₀=32)",
+      "pow2": 12,
+      "leafPow": 5
+    },
+    {
+      "name": "16384×16384 Hybrid (n₀=32)",
+      "pow2": 14,
+      "leafPow": 5
+    }
+  ]
+}

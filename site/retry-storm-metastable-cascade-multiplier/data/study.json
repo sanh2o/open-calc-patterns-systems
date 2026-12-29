@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1397,
+    "slug": "retry-storm-metastable-cascade-multiplier",
+    "title": "Microservice Retry-Storm Cascades: How 3 Retries Across 4 Layers Multiply Traffic 256×",
+    "question": "If every microservice layer retries failed downstream requests up to 3 times, how fast does a minor 35% slowdown snowballs into a self-sustaining metastable outage?",
+    "parent": "OperationsStudio",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single Hop · 2 Retries",
+      "depth": 1,
+      "retries": 2,
+      "failPct": 40,
+      "baseUtilPct": 40
+    },
+    {
+      "name": "2 Layers · 2 Retries",
+      "depth": 2,
+      "retries": 2,
+      "failPct": 40,
+      "baseUtilPct": 40
+    },
+    {
+      "name": "3 Layers · 3 Retries",
+      "depth": 3,
+      "retries": 3,
+      "failPct": 40,
+      "baseUtilPct": 40
+    },
+    {
+      "name": "4 Layers · 3 Retries",
+      "depth": 4,
+      "retries": 3,
+      "failPct": 40,
+      "baseUtilPct": 40
+    },
+    {
+      "name": "4 Layers · 70% Failing",
+      "depth": 4,
+      "retries": 3,
+      "failPct": 70,
+      "baseUtilPct": 40
+    },
+    {
+      "name": "Edge-Only Retry (Best)",
+      "depth": 1,
+      "retries": 3,
+      "failPct": 40,
+      "baseUtilPct": 40
+    }
+  ]
+}

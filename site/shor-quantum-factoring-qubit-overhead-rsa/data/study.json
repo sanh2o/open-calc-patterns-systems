@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1392,
+    "slug": "shor-quantum-factoring-qubit-overhead-rsa",
+    "title": "Shor's Algorithm Surface-Code Tax: Why Breaking RSA-2048 Needs Millions of Physical Qubits",
+    "question": "If factoring an RSA-2048 key requires only ~6,144 logical qubits, why do error-correction blueprints demand 10 to 25 million physical qubits — and what happens if gate noise is 5× worse?",
+    "parent": "ScienceLedger",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "RSA-1024 (p=0.1%)",
+      "rsaBits": 1024,
+      "physErrPct": 0.1
+    },
+    {
+      "name": "RSA-2048 (p=0.03% Ideal)",
+      "rsaBits": 2048,
+      "physErrPct": 0.03
+    },
+    {
+      "name": "RSA-2048 (p=0.1% Target)",
+      "rsaBits": 2048,
+      "physErrPct": 0.1
+    },
+    {
+      "name": "RSA-2048 (p=0.3% Noisy)",
+      "rsaBits": 2048,
+      "physErrPct": 0.3
+    },
+    {
+      "name": "RSA-2048 (p=0.5% Cliff)",
+      "rsaBits": 2048,
+      "physErrPct": 0.5
+    },
+    {
+      "name": "RSA-4096 (p=0.1%)",
+      "rsaBits": 4096,
+      "physErrPct": 0.1
+    }
+  ]
+}

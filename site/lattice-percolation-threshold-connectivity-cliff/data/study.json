@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1400,
+    "slug": "lattice-percolation-threshold-connectivity-cliff",
+    "title": "Lattice Percolation Phase Transition: Why Adding Just 2% More Trees Turns a Spark Into a Megafire",
+    "question": "If you occupy random cells on a 2D square grid, why does global connectivity stay strictly 0% up to p = 59.27% — and then surge to 67% spanning probability just 3 points higher?",
+    "parent": "ScienceLedger",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "FR"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2D Square · Subcritical (55%)",
+      "occPct": 55,
+      "pcPct": 59.27,
+      "dim": 2
+    },
+    {
+      "name": "2D Square · Just Above (62%)",
+      "occPct": 62,
+      "pcPct": 59.27,
+      "dim": 2
+    },
+    {
+      "name": "2D Square · Dense (75%)",
+      "occPct": 75,
+      "pcPct": 59.27,
+      "dim": 2
+    },
+    {
+      "name": "2D Triangular (p_c=50%)",
+      "occPct": 55,
+      "pcPct": 50.0,
+      "dim": 2
+    },
+    {
+      "name": "3D Cubic (p_c=31.2%)",
+      "occPct": 40,
+      "pcPct": 31.16,
+      "dim": 3
+    },
+    {
+      "name": "3D FCC (p_c=19.9%)",
+      "occPct": 30,
+      "pcPct": 19.92,
+      "dim": 3
+    }
+  ]
+}

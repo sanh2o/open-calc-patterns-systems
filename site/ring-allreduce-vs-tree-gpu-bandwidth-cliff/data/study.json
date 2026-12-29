@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1394,
+    "slug": "ring-allreduce-vs-tree-gpu-bandwidth-cliff",
+    "title": "Ring-AllReduce vs. Tree & Parameter Server: Why Distributed LLM Training Scales Without Bottlenecks",
+    "question": "When 64 GPUs synchronize a 1,000 MB gradient tensor over a 50 GB/s interconnect, why does a Parameter Server choke 64× slower while Ring-AllReduce stays flat as cluster size grows?",
+    "parent": "OperationsStudio",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "8 GPUs · 1 GB Tensor",
+      "nGpus": 8,
+      "tensorMb": 1000,
+      "bwGbps": 50,
+      "hopUs": 15
+    },
+    {
+      "name": "32 GPUs · 1 GB Tensor",
+      "nGpus": 32,
+      "tensorMb": 1000,
+      "bwGbps": 50,
+      "hopUs": 15
+    },
+    {
+      "name": "64 GPUs · 1 GB Tensor",
+      "nGpus": 64,
+      "tensorMb": 1000,
+      "bwGbps": 50,
+      "hopUs": 15
+    },
+    {
+      "name": "256 GPUs · 1 GB Tensor",
+      "nGpus": 256,
+      "tensorMb": 1000,
+      "bwGbps": 50,
+      "hopUs": 15
+    },
+    {
+      "name": "256 GPUs · 1 MB Small",
+      "nGpus": 256,
+      "tensorMb": 1,
+      "bwGbps": 50,
+      "hopUs": 15
+    },
+    {
+      "name": "64 GPUs · 400 GB/s NVL",
+      "nGpus": 64,
+      "tensorMb": 1000,
+      "bwGbps": 400,
+      "hopUs": 5
+    }
+  ]
+}

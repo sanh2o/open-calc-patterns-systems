@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1399,
+    "slug": "tsp-held-karp-dp-vs-brute-force-cliff",
+    "title": "Traveling Salesman Complexity Cliff: Brute-Force (n−1)!/2 vs. Held–Karp DP (n²·2ⁿ) RAM Wall",
+    "question": "At 22 cities, brute-force TSP takes 81 million years — how does Held–Karp dynamic programming solve it in 0.2 seconds, and why does its own RAM wall explode just 10 cities later?",
+    "parent": "ANS",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10 Cities (Delivery Van)",
+      "cities": 10,
+      "gops": 10
+    },
+    {
+      "name": "15 Cities (Brute Edge)",
+      "cities": 15,
+      "gops": 10
+    },
+    {
+      "name": "20 Cities (DP Sweet Spot)",
+      "cities": 20,
+      "gops": 10
+    },
+    {
+      "name": "22 Cities (81M yr Brute)",
+      "cities": 22,
+      "gops": 10
+    },
+    {
+      "name": "26 Cities (14 GB DP RAM)",
+      "cities": 26,
+      "gops": 10
+    },
+    {
+      "name": "32 Cities (1.1 TB Wall)",
+      "cities": 32,
+      "gops": 10
+    }
+  ]
+}

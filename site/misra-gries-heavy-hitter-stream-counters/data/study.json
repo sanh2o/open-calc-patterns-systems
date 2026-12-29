@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1391,
+    "slug": "misra-gries-heavy-hitter-stream-counters",
+    "title": "Misra–Gries Streaming Heavy Hitters: Finding Every Top Talker in 10 Billion Packets With 16 KB of RAM",
+    "question": "If a backbone router inspects 10 billion network packets from 50 million unique IP addresses, how few counters do you need to deterministically catch EVERY IP exceeding 0.1% of traffic?",
+    "parent": "Meta",
+    "section": "DP",
+    "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Majority Vote (φ=50%)",
+      "threshPct": 50.0,
+      "streamM": 1000,
+      "uniqueM": 10
+    },
+    {
+      "name": "Top-10% Talkers (φ=10%)",
+      "threshPct": 10.0,
+      "streamM": 1000,
+      "uniqueM": 10
+    },
+    {
+      "name": "1% Elephants (φ=1%)",
+      "threshPct": 1.0,
+      "streamM": 1000,
+      "uniqueM": 50
+    },
+    {
+      "name": "0.1% DDoS Flood (φ=0.1%)",
+      "threshPct": 0.1,
+      "streamM": 10000,
+      "uniqueM": 50
+    },
+    {
+      "name": "0.02% Ad Clicks (φ=0.02%)",
+      "threshPct": 0.02,
+      "streamM": 10000,
+      "uniqueM": 100
+    },
+    {
+      "name": "0.01% Fine Scan (φ=0.01%)",
+      "threshPct": 0.01,
+      "streamM": 10000,
+      "uniqueM": 100
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (140)",
-  "count": 140,
+  "title": "Patterns & Digital Systems Studies (150)",
+  "count": 150,
   "studies": [
     {
       "num": 291,
@@ -3477,6 +3477,276 @@
         "SG"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1391,
+      "slug": "misra-gries-heavy-hitter-stream-counters",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Misra–Gries Streaming Heavy Hitters: Finding Every Top Talker in 10 Billion Packets With 16 KB of RAM",
+      "question": "If a backbone router inspects 10 billion network packets from 50 million unique IP addresses, how few counters do you need to deterministically catch EVERY IP exceeding 0.1% of traffic?",
+      "hook": "An exact hash table for 50 million unique IPs burns 1.2 GB of SRAM — yet the deterministic",
+      "key_stat": "An exact hash table for 50 million unique IPs burns 1.2 GB of SRAM — yet the deterministic Misra–Gries algorithm guarantees ZERO false negatives for any item above threshold φ using just k = ⌈1/φ⌉ − 1 counters: only 999 counters (15.6 KB, a 75,000× memory compression) for φ = 0.1%!",
+      "blurb": "Exact Misra–Gries streaming heavy-hitter calculator computing required counter slots, deterministic underestimation error ceiling N/(k+1), SRAM footprint, and memory compression vs. full hash tables.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1392,
+      "slug": "shor-quantum-factoring-qubit-overhead-rsa",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Shor's Algorithm Surface-Code Tax: Why Breaking RSA-2048 Needs Millions of Physical Qubits",
+      "question": "If factoring an RSA-2048 key requires only ~6,144 logical qubits, why do error-correction blueprints demand 10 to 25 million physical qubits — and what happens if gate noise is 5× worse?",
+      "hook": "Under the surface code (threshold p_th = 1%), suppressing logical error across RSA-2048's",
+      "key_stat": "Under the surface code (threshold p_th = 1%), suppressing logical error across RSA-2048's ~3 billion Toffoli gates at physical gate noise p = 0.1% demands code distance d = 23 (1,058 physical qubits per logical qubit) — inflating 6,144 logical qubits into ~6.5 million physical qubits (and 72.9 million if p rises to 0.5%)!",
+      "blurb": "First-principles surface-code quantum error-correction calculator estimating Shor's algorithm logical qubits, required code distance d, physical-to-logical overhead (2d²), and total physical qubits for RSA-1024 to RSA-4096.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1393,
+      "slug": "zkp-fiat-shamir-soundness-rounds-bits",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Zero-Knowledge Proof Soundness Rounds: Why Graph 3-Coloring Needs 8,828 Rounds While Schnorr Takes 1",
+      "question": "If a cheating prover has probability ε of fooling a zero-knowledge verifier in a single challenge round, how many repetitions — and kilobytes of proof — does 128-bit cryptographic soundness demand?",
+      "hook": "Soundness error decays as εʳ, requiring r = ⌈λ / (−log₂ ε)⌉ rounds: checking one edge of a",
+      "key_stat": "Soundness error decays as εʳ, requiring r = ⌈λ / (−log₂ ε)⌉ rounds: checking one edge of a 100-edge graph (ε = 0.99) demands 8,828 rounds (1.1 MB proof!) for 128-bit security, classic binary Fiat–Shamir (ε = 0.50) takes 128 rounds (16 KB), and a 256-way byte challenge (ε = 1/256) cuts it to just 16 rounds (2 KB)!",
+      "blurb": "Exact zero-knowledge interactive & Fiat–Shamir soundness calculator computing per-round soundness bits, required repetitions for λ-bit security, transcript proof size, and 10-round cheating odds.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "SG"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1394,
+      "slug": "ring-allreduce-vs-tree-gpu-bandwidth-cliff",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Ring-AllReduce vs. Tree & Parameter Server: Why Distributed LLM Training Scales Without Bottlenecks",
+      "question": "When 64 GPUs synchronize a 1,000 MB gradient tensor over a 50 GB/s interconnect, why does a Parameter Server choke 64× slower while Ring-AllReduce stays flat as cluster size grows?",
+      "hook": "On 64 GPUs syncing 1,000 MB at 50 GB/s (15 μs hop latency), a central Parameter Server",
+      "key_stat": "On 64 GPUs syncing 1,000 MB at 50 GB/s (15 μs hop latency), a central Parameter Server stalls for 2,520 ms (linear O(N) bottleneck!), Binary-Tree AllReduce takes 240 ms (O(log N)), while bandwidth-optimal Ring-AllReduce finishes in just 41.3 ms — a 61× speedup that barely changes from 8 to 256 GPUs!",
+      "blurb": "Exact Hockney α-β collective-communication calculator comparing Parameter Server, Ring-AllReduce, and Binary-Tree AllReduce latency, bandwidth scaling, and Ring-vs-Tree crossover tensor size.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1395,
+      "slug": "chord-dht-finger-table-logn-hops",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Chord & Kademlia DHT Routing: Reaching Any Node Among 1 Billion Peers in Just 15 Hops",
+      "question": "How does a peer-to-peer network like BitTorrent or IPFS locate a single file across 100 million strangers without any central directory — and without storing 100 million addresses?",
+      "hook": "By storing exponentially spaced 'finger' pointers at distances 2⁰, 2¹, …, 2^(m−1), a Chord",
+      "key_stat": "By storing exponentially spaced 'finger' pointers at distances 2⁰, 2¹, …, 2^(m−1), a Chord DHT halves remaining ring distance on every hop: across 1,000,000,000 peers, each node keeps just 30 finger entries (a 33-million-fold routing-table shrink!) and completes any lookup in ~15 hops!",
+      "blurb": "Exact Chord Distributed Hash Table scaling calculator comparing average routing hops (½ log₂ N), finger-table size (⌈log₂ N⌉), lookup latency, and memory compression vs. full mesh and naive ring.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1396,
+      "slug": "strassen-matrix-multiply-n2807-crossover",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Strassen's Matrix Multiplication Crossover: Why O(n²·⁸⁰⁷) Loses on Small Matrices Yet Wins Huge at 4096×4096",
+      "question": "If Strassen's algorithm cuts 8 recursive sub-multiplies down to 7, why do BLAS libraries refuse to recurse below 32×32 — and where does Strassen finally beat schoolbook O(n³)?",
+      "hook": "Strassen trades 1 sub-multiplication for 18 matrix additions per level: recursing all the",
+      "key_stat": "Strassen trades 1 sub-multiplication for 18 matrix additions per level: recursing all the way to 1×1 is actually SLOWER than schoolbook O(n³) up to n = 512! Switching to schoolbook at leaf n₀ = 32 beats naive matmul immediately at n = 64 and slices 68% off total FLOPs (3.09× speedup) at n = 16,384!",
+      "blurb": "Exact Strassen vs. schoolbook matrix-multiplication recurrence calculator tracking FLOP counts, additive constant overhead, optimal hybrid leaf cutoff n₀, and speedup across 16×16 to 16,384×16,384.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1397,
+      "slug": "retry-storm-metastable-cascade-multiplier",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Microservice Retry-Storm Cascades: How 3 Retries Across 4 Layers Multiply Traffic 256×",
+      "question": "If every microservice layer retries failed downstream requests up to 3 times, how fast does a minor 35% slowdown snowballs into a self-sustaining metastable outage?",
+      "hook": "Retries compound multiplicatively across service call depth d: a 3-retry policy across 4",
+      "key_stat": "Retries compound multiplicatively across service call depth d: a 3-retry policy across 4 stacked services creates a 4⁴ = 256× worst-case call explosion! Even at a modest 40% per-hop timeout rate, expected backend load leaps 7.0× — slamming a healthy 40%-utilized database to 278% overload and locking the outage permanently!",
+      "blurb": "Exact nested-retry amplification calculator deriving single-hop geometric multiplier, multi-hop expected load cascade, worst-case (R+1)^d storm factor, and metastable cluster utilization.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1398,
+      "slug": "sjf-vs-fifo-head-of-line-pollaczek-cliff",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Shortest-Job-First vs. FIFO Head-of-Line Blocking: Why 5% Slow Queries Multiply Everyone's Wait 5×",
+      "question": "If 95% of database requests take 10 ms and just 5% are heavy 500 ms analytics queries at 80% server utilization, how much wait time do you erase simply by putting fast jobs first?",
+      "hook": "Under the exact M/G/1 Pollaczek–Khinchine theorem, FIFO forces tiny 10 ms requests to wait",
+      "key_stat": "Under the exact M/G/1 Pollaczek–Khinchine theorem, FIFO forces tiny 10 ms requests to wait 728 ms behind elephant queries! Switching to non-preemptive Shortest-Job-First (SJF) slashes fast-job wait 3.9× down to 186 ms (and overall mean wait by 61%) without buying a single extra CPU core!",
+      "blurb": "Exact M/G/1 Pollaczek–Khinchine two-class queuing calculator comparing FIFO head-of-line blocking vs. non-preemptive Shortest-Job-First priority wait times and overall mean latency savings.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1399,
+      "slug": "tsp-held-karp-dp-vs-brute-force-cliff",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Traveling Salesman Complexity Cliff: Brute-Force (n−1)!/2 vs. Held–Karp DP (n²·2ⁿ) RAM Wall",
+      "question": "At 22 cities, brute-force TSP takes 81 million years — how does Held–Karp dynamic programming solve it in 0.2 seconds, and why does its own RAM wall explode just 10 cities later?",
+      "hook": "For n = 22 cities on a 10 Gops/s machine, brute-force checks 2.55×10¹⁹ tours (81 million",
+      "key_stat": "For n = 22 cities on a 10 Gops/s machine, brute-force checks 2.55×10¹⁹ tours (81 million years!), while Held–Karp DP solves the exact optimum in 2.0×10⁹ ops (0.20 sec, 738 MB RAM) — yet push to n = 32 cities and Held–Karp's DP table explodes past 1.1 TERABYTES of RAM!",
+      "blurb": "Exact Traveling Salesman complexity calculator comparing brute-force factorial tours, Held–Karp dynamic programming runtime and memory wall, and Christofides O(n³) 1.5-approximation.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1400,
+      "slug": "lattice-percolation-threshold-connectivity-cliff",
+      "chunk": 130,
+      "section": "DP",
+      "section_name": "Patterns, Cryptography, Distributed Systems & Algorithms V",
+      "title": "Lattice Percolation Phase Transition: Why Adding Just 2% More Trees Turns a Spark Into a Megafire",
+      "question": "If you occupy random cells on a 2D square grid, why does global connectivity stay strictly 0% up to p = 59.27% — and then surge to 67% spanning probability just 3 points higher?",
+      "hook": "Site percolation obeys a universal power law P_∞ ~ ((p − p_c)/(1 − p_c))^β with 2D critical",
+      "key_stat": "Site percolation obeys a universal power law P_∞ ~ ((p − p_c)/(1 − p_c))^β with 2D critical exponent β = 5/36 ≈ 0.139: on a 2D square lattice (p_c = 59.27%), crossing from 59% to 62% occupancy snaps spanning probability from 0.0% straight to 69.4% — an explosive phase-transition cliff!",
+      "blurb": "Exact statistical-physics site-percolation scaling calculator mapping spanning-cluster probability P_∞, correlation length ξ, and critical threshold p_c across 2D and 3D lattice geometries.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "FR"
+      ],
+      "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [
