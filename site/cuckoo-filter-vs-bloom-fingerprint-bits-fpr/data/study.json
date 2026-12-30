@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1795,
+    "slug": "cuckoo-filter-vs-bloom-fingerprint-bits-fpr",
+    "title": "Cuckoo vs. Bloom Filter: Fewer Bits per Key + Free Deletion!",
+    "question": "If a standard Bloom filter needs 14.4 bits per key for a 0.1% false-positive rate, how compact is a deletable Cuckoo filter?",
+    "parent": "OperationsStudio",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Loose (ε=10%)",
+      "logEps": 1
+    },
+    {
+      "name": "Standard (ε=1%)",
+      "logEps": 2
+    },
+    {
+      "name": "Tight (ε=0.1%)",
+      "logEps": 3
+    },
+    {
+      "name": "Strict (ε=0.01%)",
+      "logEps": 4
+    },
+    {
+      "name": "Ultra (1e−6)",
+      "logEps": 6
+    },
+    {
+      "name": "Extreme (1e−9)",
+      "logEps": 9
+    }
+  ]
+}

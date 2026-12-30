@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1794,
+    "slug": "floyd-warshall-n3-vs-dijkstra-sparse-graph",
+    "title": "Floyd–Warshall vs. Dijkstra: Exact Sparse-Graph Tipping Point",
+    "question": "To compute shortest paths between ALL pairs of 1,000 cities, when does running Dijkstra 1,000 times crush Floyd–Warshall's simple triple loop?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sparse Road (d=4)",
+      "nodes": 1000,
+      "avgDeg": 4
+    },
+    {
+      "name": "Social Graph (d=20)",
+      "nodes": 1000,
+      "avgDeg": 20
+    },
+    {
+      "name": "Mid Dense (d=50)",
+      "nodes": 1000,
+      "avgDeg": 50
+    },
+    {
+      "name": "Crossover (d≈95)",
+      "nodes": 1000,
+      "avgDeg": 95
+    },
+    {
+      "name": "Dense Net (d=300)",
+      "nodes": 1000,
+      "avgDeg": 300
+    },
+    {
+      "name": "Big Sparse (10k, d=4)",
+      "nodes": 10000,
+      "avgDeg": 4
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1800,
+    "slug": "pac-learning-vc-dimension-sample-complexity",
+    "title": "PAC Learning & VC Bound: Exact Training Data Needed to Generalize (#1800)",
+    "question": "If a classifier has VC dimension d = 10 and you demand ≤5% error with 95% confidence, how many labeled examples does PAC theory guarantee?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Simple (d=2, 5%)",
+      "vcDim": 2,
+      "errPct": 5,
+      "failPct": 5
+    },
+    {
+      "name": "Classic (d=10, 5%)",
+      "vcDim": 10,
+      "errPct": 5,
+      "failPct": 5
+    },
+    {
+      "name": "Strict 1% (d=10)",
+      "vcDim": 10,
+      "errPct": 1,
+      "failPct": 5
+    },
+    {
+      "name": "Complex (d=100, 5%)",
+      "vcDim": 100,
+      "errPct": 5,
+      "failPct": 5
+    },
+    {
+      "name": "99.9% Conf (δ=0.1%)",
+      "vcDim": 10,
+      "errPct": 5,
+      "failPct": 0.1
+    },
+    {
+      "name": "Deep Net (d=1000, 5%)",
+      "vcDim": 1000,
+      "errPct": 5,
+      "failPct": 5
+    }
+  ]
+}

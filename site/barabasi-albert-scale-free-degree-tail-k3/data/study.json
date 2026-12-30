@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1797,
+    "slug": "barabasi-albert-scale-free-degree-tail-k3",
+    "title": "Barabási–Albert Scale-Free Law: Exact k⁻³ Hub Tail of the Web",
+    "question": "If new web pages link preferentially to popular hubs, what exact power-law exponent governs giant airports and websites?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Entry Node (k=2)",
+      "degreeK": 2,
+      "linksM": 2
+    },
+    {
+      "name": "Small (k=4)",
+      "degreeK": 4,
+      "linksM": 2
+    },
+    {
+      "name": "Local Hub (k=10)",
+      "degreeK": 10,
+      "linksM": 2
+    },
+    {
+      "name": "Big Hub (k=20)",
+      "degreeK": 20,
+      "linksM": 2
+    },
+    {
+      "name": "Super Hub (k=50)",
+      "degreeK": 50,
+      "linksM": 2
+    },
+    {
+      "name": "Dense (k=10, m=5)",
+      "degreeK": 10,
+      "linksM": 5
+    }
+  ]
+}

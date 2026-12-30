@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (180)",
-  "count": 180,
+  "title": "Patterns & Digital Systems Studies (190)",
+  "count": 190,
   "studies": [
     {
       "num": 291,
@@ -4554,6 +4554,276 @@
         "IN"
       ],
       "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1791,
+      "slug": "hamming-code-74-sec-overhead-parity-bits",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Hamming Error-Correction Code: Fixing Single Bit Flips With Tiny Parity Tax",
+      "question": "If Hamming(7,4) burns 43% overhead to protect 4 bits, what tiny overhead protects a 64-bit server ECC RAM word?",
+      "hook": "Only r parity bits protect 2^r − r − 1 data bits —",
+      "key_stat": "Under exact Hamming single-error-correction bound: 3 parity bits guard 4 data bits (42.9% tax), 6 guard 57 data bits (9.5%), and just 7 parity bits guard 120 data bits (5.5% overhead!)",
+      "blurb": "Exact Hamming (1950) single-error-correction (SEC) parity-bit overhead and code-efficiency calculator.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1792,
+      "slug": "master-theorem-divide-conquer-recurrence",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Master Theorem: Exact Growth Exponent of Divide-and-Conquer Algorithms",
+      "question": "If an algorithm splits work into a = 7 subproblems of size n/2 (like Strassen!), what exact polynomial exponent replaces n³?",
+      "hook": "Critical exponent c* = log_b(a) rules recursion —",
+      "key_stat": "Splitting into a subproblems of size n/b sets critical exponent log_b(a): Merge Sort (a=2, b=2) sits at n¹·log n, Karatsuba (a=3, b=2) hits n^1.585, and Strassen matrix multiply (a=7, b=2) beats naive n³ down to n^2.807!",
+      "blurb": "Exact Master Theorem critical-exponent calculator comparing Merge Sort, Binary Search, Karatsuba, and Strassen recursion.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1793,
+      "slug": "fft-cooley-tukey-nlogn-vs-dft-n2-speedup",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "FFT Speedup (Cooley–Tukey): Turning a 1-Year Audio Job Into 3 Seconds",
+      "question": "If a naive 1-million-point Fourier Transform runs 1 trillion operations, how fast does Cooley–Tukey FFT finish it?",
+      "hook": "N² vs. N · log₂(N) explodes past 50,000× —",
+      "key_stat": "At N = 1,048,576 samples (2²⁰, ~24 sec of CD audio!), naive DFT burns 1.1 trillion ops — Cooley–Tukey FFT finishes in just 21.0 million ops (52,429× faster!)",
+      "blurb": "Exact Cooley–Tukey (1965) FFT vs. naive N² DFT operation-count and speedup calculator across power-of-2 sizes.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1794,
+      "slug": "floyd-warshall-n3-vs-dijkstra-sparse-graph",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Floyd–Warshall vs. Dijkstra: Exact Sparse-Graph Tipping Point",
+      "question": "To compute shortest paths between ALL pairs of 1,000 cities, when does running Dijkstra 1,000 times crush Floyd–Warshall's simple triple loop?",
+      "hook": "Compare N³ against N · (E + N) · log₂(N) —",
+      "key_stat": "On a 1,000-node sparse road network (average degree d = 4, E = 4,000 edges), Floyd–Warshall burns 1.0 billion ops — while N× repeated Dijkstra finishes in just 50 million ops (20× faster!)",
+      "blurb": "Exact all-pairs shortest-path complexity calculator comparing Floyd–Warshall O(N³) vs. repeated binary-heap Dijkstra.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1795,
+      "slug": "cuckoo-filter-vs-bloom-fingerprint-bits-fpr",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Cuckoo vs. Bloom Filter: Fewer Bits per Key + Free Deletion!",
+      "question": "If a standard Bloom filter needs 14.4 bits per key for a 0.1% false-positive rate, how compact is a deletable Cuckoo filter?",
+      "hook": "1.44·log₂(1/ε) vs. (log₂(1/ε) + 3) / 0.95 —",
+      "key_stat": "Targeting ε = 0.1% false positives, a classic Bloom filter uses 14.38 bits/key — yet a Cuckoo filter (supporting delete!) uses just 13.65 bits/key, beating Bloom past ε < 0.3%!",
+      "blurb": "Exact bits-per-item crossover calculator comparing Bloom vs. Cuckoo probabilistic set-membership filters.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1796,
+      "slug": "minhash-jaccard-similarity-std-error-k",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "MinHash Sketch Accuracy: How Many Hashes Catch Duplicate Web Pages?",
+      "question": "If Google compresses every webpage down to just k = 128 tiny integer hashes, how accurately can it estimate true Jaccard overlap?",
+      "hook": "σ_max = 1 / (2 · √k) shrinks with √hashes —",
+      "key_stat": "At worst-case overlap J = 0.50, using just k = 100 MinHash signatures bounds standard error at exact ±5.0 pp — raising k to 400 hashes halves error straight down to ±2.5 pp!",
+      "blurb": "Exact Broder (1997) MinHash Jaccard similarity standard-error calculator sizing compact web-deduplication sketches.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1797,
+      "slug": "barabasi-albert-scale-free-degree-tail-k3",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Barabási–Albert Scale-Free Law: Exact k⁻³ Hub Tail of the Web",
+      "question": "If new web pages link preferentially to popular hubs, what exact power-law exponent governs giant airports and websites?",
+      "hook": "P(k) = 2m(m + 1) / [k(k + 1)(k + 2)] ~ k⁻³ —",
+      "key_stat": "Under exact Barabási–Albert (1999) preferential attachment (m = 2 links/node), degree k = 2 captures 50.0% of all nodes — while k = 20 hits 0.13% and hub k = 100 drops to 0.0012% (~k⁻³ tail!)",
+      "blurb": "Exact Barabási–Albert (1999) scale-free network degree-distribution calculator computing exact node shares and power-law hubs.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1798,
+      "slug": "stirling-factorial-approximation-error-pct",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Stirling's Approximation: Error Drops Under 0.8% by Just 10!",
+      "question": "How fast does √(2πn)·(n/e)^n lock onto exact giant factorials like 52! and 100!?",
+      "hook": "Relative error shrinks cleanly as 1 / (12 · n) —",
+      "key_stat": "Stirling's (1730) formula already hits 1! within 7.8% — by 10! error plunges straight to 0.83%, and for a shuffled deck of cards (52!) it misses by barely 0.16%!",
+      "blurb": "Exact Stirling's factorial approximation error calculator comparing n! against √(2πn)(n/e)^n and the 1/(12n) bound.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1799,
+      "slug": "gamblers-ruin-unfair-casino-bankroll-bust",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "Gambler's Ruin: Why a Tiny 1% House Edge Busts Almost Everyone!",
+      "question": "If you walk into a roulette table with $50 trying to double to $100 on a 49% win-rate bet, how brutal is the ruin probability?",
+      "hook": "r = (q / p) compounds exponentially with stack —",
+      "key_stat": "Trying to double $50 → $100 ($1 bets) on a fair 50% coin succeeds 50.0% — tilt odds just −1 pp to 49%/51% and ruin shoots straight from 50% up to 88.1%! At American roulette (47.4%), ruin hits 99.5%!",
+      "blurb": "Exact Gambler's Ruin probability calculator exposing how tiny house edges crush long-run bankroll survival.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1800,
+      "slug": "pac-learning-vc-dimension-sample-complexity",
+      "chunk": 170,
+      "section": "FD",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+      "title": "PAC Learning & VC Bound: Exact Training Data Needed to Generalize (#1800)",
+      "question": "If a classifier has VC dimension d = 10 and you demand ≤5% error with 95% confidence, how many labeled examples does PAC theory guarantee?",
+      "hook": "m ≈ [d + ln(1 / δ)] / ε —",
+      "key_stat": "Under the fundamental PAC / VC-dimension bound (m = [d + ln(1/δ)] / ε), learning d = 10 features at ε = 5% error and δ = 5% risk needs 260 samples — demand ε = 1% error and data jumps 5× to 1,300!",
+      "blurb": "Exact Probably Approximately Correct (PAC) VC-dimension sample-complexity calculator linking error ε, confidence δ, and model capacity d (#1800!).",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

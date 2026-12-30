@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1793,
+    "slug": "fft-cooley-tukey-nlogn-vs-dft-n2-speedup",
+    "title": "FFT Speedup (Cooley–Tukey): Turning a 1-Year Audio Job Into 3 Seconds",
+    "question": "If a naive 1-million-point Fourier Transform runs 1 trillion operations, how fast does Cooley–Tukey FFT finish it?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (N=64)",
+      "exp2": 6
+    },
+    {
+      "name": "Audio Frame (1,024)",
+      "exp2": 10
+    },
+    {
+      "name": "Big Window (16,384)",
+      "exp2": 14
+    },
+    {
+      "name": "CD Clip (1,048,576)",
+      "exp2": 20
+    },
+    {
+      "name": "Huge (16.7M, 2²⁴)",
+      "exp2": 24
+    },
+    {
+      "name": "Massive (2²⁸)",
+      "exp2": 28
+    }
+  ]
+}

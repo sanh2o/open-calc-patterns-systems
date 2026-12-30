@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1791,
+    "slug": "hamming-code-74-sec-overhead-parity-bits",
+    "title": "Hamming Error-Correction Code: Fixing Single Bit Flips With Tiny Parity Tax",
+    "question": "If Hamming(7,4) burns 43% overhead to protect 4 bits, what tiny overhead protects a 64-bit server ECC RAM word?",
+    "parent": "Meta",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hamming (7,4)",
+      "parityR": 3
+    },
+    {
+      "name": "Hamming (15,11)",
+      "parityR": 4
+    },
+    {
+      "name": "Hamming (31,26)",
+      "parityR": 5
+    },
+    {
+      "name": "Hamming (63,57)",
+      "parityR": 6
+    },
+    {
+      "name": "ECC-Like (127,120)",
+      "parityR": 7
+    },
+    {
+      "name": "Giant (511,502)",
+      "parityR": 9
+    }
+  ]
+}

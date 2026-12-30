@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1796,
+    "slug": "minhash-jaccard-similarity-std-error-k",
+    "title": "MinHash Sketch Accuracy: How Many Hashes Catch Duplicate Web Pages?",
+    "question": "If Google compresses every webpage down to just k = 128 tiny integer hashes, how accurately can it estimate true Jaccard overlap?",
+    "parent": "OperationsStudio",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (k=25, J=0.5)",
+      "hashes": 25,
+      "jaccard": 0.5
+    },
+    {
+      "name": "Fast (k=100, J=0.5)",
+      "hashes": 100,
+      "jaccard": 0.5
+    },
+    {
+      "name": "Std (k=128, J=0.5)",
+      "hashes": 128,
+      "jaccard": 0.5
+    },
+    {
+      "name": "Tight (k=400, J=0.5)",
+      "hashes": 400,
+      "jaccard": 0.5
+    },
+    {
+      "name": "Ultra (k=1,024)",
+      "hashes": 1024,
+      "jaccard": 0.5
+    },
+    {
+      "name": "Near-Dup (k=128, 0.9)",
+      "hashes": 128,
+      "jaccard": 0.9
+    }
+  ]
+}

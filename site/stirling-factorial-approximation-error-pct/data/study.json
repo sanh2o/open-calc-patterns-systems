@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1798,
+    "slug": "stirling-factorial-approximation-error-pct",
+    "title": "Stirling's Approximation: Error Drops Under 0.8% by Just 10!",
+    "question": "How fast does √(2πn)·(n/e)^n lock onto exact giant factorials like 52! and 100!?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1! (Tiny)",
+      "n": 1
+    },
+    {
+      "name": "3!",
+      "n": 3
+    },
+    {
+      "name": "5!",
+      "n": 5
+    },
+    {
+      "name": "10!",
+      "n": 10
+    },
+    {
+      "name": "20!",
+      "n": 20
+    },
+    {
+      "name": "52! (Deck)",
+      "n": 52
+    }
+  ]
+}

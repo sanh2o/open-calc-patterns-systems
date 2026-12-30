@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1792,
+    "slug": "master-theorem-divide-conquer-recurrence",
+    "title": "Master Theorem: Exact Growth Exponent of Divide-and-Conquer Algorithms",
+    "question": "If an algorithm splits work into a = 7 subproblems of size n/2 (like Strassen!), what exact polynomial exponent replaces n³?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Binary Search (1, 2)",
+      "subA": 1,
+      "divB": 2,
+      "workD": 0
+    },
+    {
+      "name": "Merge Sort (2, 2)",
+      "subA": 2,
+      "divB": 2,
+      "workD": 1
+    },
+    {
+      "name": "Karatsuba (3, 2)",
+      "subA": 3,
+      "divB": 2,
+      "workD": 1
+    },
+    {
+      "name": "Naive MatMul (8, 2)",
+      "subA": 8,
+      "divB": 2,
+      "workD": 2
+    },
+    {
+      "name": "Strassen (7, 2)",
+      "subA": 7,
+      "divB": 2,
+      "workD": 2
+    },
+    {
+      "name": "3-Way Split (4, 3)",
+      "subA": 4,
+      "divB": 3,
+      "workD": 1
+    }
+  ]
+}

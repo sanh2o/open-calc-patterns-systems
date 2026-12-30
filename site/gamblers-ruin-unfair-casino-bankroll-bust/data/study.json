@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1799,
+    "slug": "gamblers-ruin-unfair-casino-bankroll-bust",
+    "title": "Gambler's Ruin: Why a Tiny 1% House Edge Busts Almost Everyone!",
+    "question": "If you walk into a roulette table with $50 trying to double to $100 on a 49% win-rate bet, how brutal is the ruin probability?",
+    "parent": "ANS",
+    "section": "FD",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fair Coin (50.0%)",
+      "winPct": 50.0,
+      "startChips": 50,
+      "targetChips": 100
+    },
+    {
+      "name": "Tiny Edge (49.5%)",
+      "winPct": 49.5,
+      "startChips": 50,
+      "targetChips": 100
+    },
+    {
+      "name": "1 pp Tilt (49.0%)",
+      "winPct": 49.0,
+      "startChips": 50,
+      "targetChips": 100
+    },
+    {
+      "name": "Euro Roulette (48.65%)",
+      "winPct": 48.65,
+      "startChips": 50,
+      "targetChips": 100
+    },
+    {
+      "name": "US Roulette (47.37%)",
+      "winPct": 47.37,
+      "startChips": 50,
+      "targetChips": 100
+    },
+    {
+      "name": "Big Stack (200→400, 49%)",
+      "winPct": 49.0,
+      "startChips": 200,
+      "targetChips": 400
+    }
+  ]
+}
