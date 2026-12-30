@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1596,
+    "slug": "exponential-backoff-full-jitter-retry-wait",
+    "title": "Exponential Backoff & Full Jitter: Why Synchronized Retries Stampede Downed Databases",
+    "question": "If 1,000 failed requests all retry after exact 1 s, 2 s, 4 s, 8 s waits, how badly does Full Jitter slash peak retry spike load?",
+    "parent": "OperationsStudio",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "3 Retries (100ms)",
+      "retries": 3,
+      "baseMs": 100,
+      "capMs": 30000
+    },
+    {
+      "name": "5 Retries (100ms)",
+      "retries": 5,
+      "baseMs": 100,
+      "capMs": 30000
+    },
+    {
+      "name": "8 Retries (100ms)",
+      "retries": 8,
+      "baseMs": 100,
+      "capMs": 30000
+    },
+    {
+      "name": "10 Retries (Cap 30s)",
+      "retries": 10,
+      "baseMs": 100,
+      "capMs": 30000
+    },
+    {
+      "name": "Low Cap (5 s)",
+      "retries": 10,
+      "baseMs": 100,
+      "capMs": 5000
+    },
+    {
+      "name": "Slow Base (500ms)",
+      "retries": 6,
+      "baseMs": 500,
+      "capMs": 30000
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1600,
+    "slug": "two-phase-commit-n-shard-abort-blocking-p",
+    "title": "Two-Phase Commit (2PC) Fragility: Why 100 Microservices Abort 63% of Transactions",
+    "question": "If every single database shard has 99% reliability per transaction, why does coordinating 100 shards with Two-Phase Commit blow up constantly?",
+    "parent": "OperationsStudio",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2 Shards (p=1%)",
+      "shards": 2,
+      "failPct": 1.0
+    },
+    {
+      "name": "5 Shards (p=1%)",
+      "shards": 5,
+      "failPct": 1.0
+    },
+    {
+      "name": "20 Shards (p=1%)",
+      "shards": 20,
+      "failPct": 1.0
+    },
+    {
+      "name": "100 Shards (p=1%)",
+      "shards": 100,
+      "failPct": 1.0
+    },
+    {
+      "name": "100 Shards (p=0.1%)",
+      "shards": 100,
+      "failPct": 0.1
+    },
+    {
+      "name": "500 Shards (p=0.5%)",
+      "shards": 500,
+      "failPct": 0.5
+    }
+  ]
+}

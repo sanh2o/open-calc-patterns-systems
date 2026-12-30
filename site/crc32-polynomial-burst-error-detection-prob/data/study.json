@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1597,
+    "slug": "crc32-polynomial-burst-error-detection-prob",
+    "title": "CRC Checksum Escape Odds: Exact 1-in-4.3-Billion Math Behind CRC-32 Frame Guards",
+    "question": "If lightning scrambles 50 random bits inside an Ethernet packet, what exact chance does a 32-bit CRC checksum let the corrupted frame sneak through?",
+    "parent": "Meta",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "CRC-4 (4-bit)",
+      "crcBits": 4,
+      "burstBits": 8
+    },
+    {
+      "name": "CRC-8 (SMBus)",
+      "crcBits": 8,
+      "burstBits": 16
+    },
+    {
+      "name": "CRC-16 (USB/Modbus)",
+      "crcBits": 16,
+      "burstBits": 32
+    },
+    {
+      "name": "CRC-32 (Short Burst)",
+      "crcBits": 32,
+      "burstBits": 24
+    },
+    {
+      "name": "CRC-32 (Long Burst)",
+      "crcBits": 32,
+      "burstBits": 64
+    },
+    {
+      "name": "CRC-64 (Storage)",
+      "crcBits": 64,
+      "burstBits": 128
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1593,
+    "slug": "morris-approximate-counter-8bit-billion-err",
+    "title": "Morris Approximate Counter: Counting to 100 Million Inside a Single 8-Bit Byte",
+    "question": "How can one tiny 8-bit integer (max value 255) accurately count events past a million without ever overflowing?",
+    "parent": "Meta",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Base 2, c=10",
+      "baseA": 2.0,
+      "expC": 10
+    },
+    {
+      "name": "Base 2, c=20",
+      "baseA": 2.0,
+      "expC": 20
+    },
+    {
+      "name": "Base 2, c=27",
+      "baseA": 2.0,
+      "expC": 27
+    },
+    {
+      "name": "Base 1.1, c=100",
+      "baseA": 1.1,
+      "expC": 100
+    },
+    {
+      "name": "Base 1.1, c=180",
+      "baseA": 1.1,
+      "expC": 180
+    },
+    {
+      "name": "Base 1.08, c=255",
+      "baseA": 1.08,
+      "expC": 255
+    }
+  ]
+}

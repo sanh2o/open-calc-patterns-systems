@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (160)",
-  "count": 160,
+  "title": "Patterns & Digital Systems Studies (170)",
+  "count": 170,
   "studies": [
     {
       "num": 291,
@@ -4014,6 +4014,276 @@
         "IN"
       ],
       "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1591,
+      "slug": "count-min-sketch-heavy-hitter-error-kb",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Count–Min Sketch Memory: Counting Billions of Stream Events in Kilobytes With Bounded Error",
+      "question": "How much RAM does a network router need to track the top IP addresses across 10 billion packets with guaranteed ≤0.1% overcount?",
+      "hook": "Exact width w = ⌈e/ε⌉, depth d = ⌈ln(1/δ)⌉ — ZERO dependence on stream size N —",
+      "key_stat": "For ε = 0.001 error and 99% confidence (δ = 0.01), a 32-bit Count–Min Sketch needs w = 2,719 × d = 5 = 13,595 counters — just 53.1 KiB (54.4 kB decimal) of RAM whether 1 million OR 10 TRILLION packets fly past!",
+      "blurb": "Exact Cormode–Muthukrishnan (2005) Count–Min Sketch memory-sizing calculator independent of total stream cardinality.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1592,
+      "slug": "reservoir-sampling-vitter-stream-uniform-k",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Reservoir Sampling (Algorithm L): Skipping 99.9% of a Billion-Row Stream Uniformly",
+      "question": "If you want 1,000 uniformly random items from an endless log stream whose length you DON'T KNOW, how do you avoid calling RNG a billion times?",
+      "hook": "Vitter's Algorithm L skips exponentially using ln(N/k) —",
+      "key_stat": "Drawing k = 1,000 uniform samples from N = 100 million events inspects every item naively (10⁸ RNG calls!) — Vitter's Algorithm L achieves the EXACT same uniformity in just ~12,513 RNG jumps, a 7,992× speedup!",
+      "blurb": "Exact comparison of naive Algorithm R vs. Vitter's (1985) Algorithm L expected random-number draws for reservoir sampling.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1593,
+      "slug": "morris-approximate-counter-8bit-billion-err",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Morris Approximate Counter: Counting to 100 Million Inside a Single 8-Bit Byte",
+      "question": "How can one tiny 8-bit integer (max value 255) accurately count events past a million without ever overflowing?",
+      "hook": "Increment exponent c only with probability 2^(−c) —",
+      "key_stat": "Robert Morris's 1978 trick stores log₂(N) in one byte: with base a = 1.08, 8 bits (c = 255) stretches all the way past 4.2 billion events! At classic base 2 (a = 2), just c = 27 reaches 134 million — with ±71% standard error unless averaged!",
+      "blurb": "Exact Morris (1978) / Morris+ probabilistic log-counter calculator showing max representable count and relative standard error.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1594,
+      "slug": "treap-randomized-bst-expected-depth-logn",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Randomized Treap Depth: How Random Priorities Beat Sorted Worst-Case Linked Lists",
+      "question": "If inserting sorted keys into a naive binary search tree turns depth from 20 straight into 1,000,000, how shallow does a random priority treap stay?",
+      "hook": "Exact expected BST depth ≈ 2·ln(n) ≈ 1.39·log₂(n) —",
+      "key_stat": "For 1,000,000 sorted keys, a plain BST crashes into a 1,000,000-step linked list — while a randomized treap averages just 26.8 comparisons (2·(ln N + γ) − 2), a 37,300× speedup with zero rebalancing code!",
+      "blurb": "Exact harmonic-number expected depth calculator comparing randomized treap / BST vs. sorted worst-case chain and ideal balanced tree.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1595,
+      "slug": "phi-accrual-failure-detector-heartbeat-phi",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Phi Accrual Failure Detector: Turning Silent Heartbeat Delays Into Exact Crash Odds",
+      "question": "Instead of declaring a server dead after a dumb '5-second timeout', how does Cassandra turn heartbeat latency into a continuous suspicion score φ?",
+      "hook": "Exact definition φ = −log₁₀(P(delay ≥ t)) —",
+      "key_stat": "Under Gaussian heartbeat spacing (mean 1,000 ms, σ = 200 ms), a 1.6 s silence reaches φ = 2.87 (0.13% false-alarm odds), while 2.0 s silence shoots past φ = 6.5 (less than 1 in 3 million chance the node is still alive!)",
+      "blurb": "Exact Hayashibara (2004) Phi Accrual Failure Detector calculator converting silent heartbeat gaps into continuous suspicion φ.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1596,
+      "slug": "exponential-backoff-full-jitter-retry-wait",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Exponential Backoff & Full Jitter: Why Synchronized Retries Stampede Downed Databases",
+      "question": "If 1,000 failed requests all retry after exact 1 s, 2 s, 4 s, 8 s waits, how badly does Full Jitter slash peak retry spike load?",
+      "hook": "Exact cap formula W_k = min(cap, base · 2^k) —",
+      "key_stat": "Over 8 retry attempts (base 100 ms, cap 30 s), deterministic backoff slams the server in 8 identical thundering-herd spikes totaling 25.5 s — Full Jitter spreads every retry uniformly across [0, W_k], cutting mean wait 50% and flattening peak spikes!",
+      "blurb": "Exponential backoff calculator comparing cumulative wait time, cap saturation, and average wait with Full Jitter.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1597,
+      "slug": "crc32-polynomial-burst-error-detection-prob",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "CRC Checksum Escape Odds: Exact 1-in-4.3-Billion Math Behind CRC-32 Frame Guards",
+      "question": "If lightning scrambles 50 random bits inside an Ethernet packet, what exact chance does a 32-bit CRC checksum let the corrupted frame sneak through?",
+      "hook": "Any burst ≤ r bits is 100% caught — random long bursts escape at 2^(−r) —",
+      "key_stat": "CRC-8 misses 1 in 256 bad packets (0.39%), CRC-16 misses 1 in 65,536 — while CRC-32 misses just 1 in 4,294,967,296 (0.000000023%), explaining why 100 Gbps Ethernet trusts it blindly!",
+      "blurb": "Exact cyclic-redundancy-check (CRC) burst-error escape probability and expected corrupted packets per billion frames.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1598,
+      "slug": "b-tree-vs-bplus-tree-fanout-disk-io-depth",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "B+ Tree Database Depth: Why 100 Million Rows Fit in Just 4 Disk Reads",
+      "question": "If a binary tree takes 27 hops to search 100 million database rows, how does Postgres or SQLite find any row in 3 or 4 page reads?",
+      "hook": "High fanout M collapses height to ⌈log_M(N)⌉ —",
+      "key_stat": "Packing 200 keys per 4 KB page turns a 100-million-row index into a pancake just 4 levels tall (200⁴ = 1.6 billion keys!) — beating a binary tree's 27 random disk seeks by 6.8×!",
+      "blurb": "Exact B+ tree height and page-read calculator comparing high-fanout disk/SSD pages against binary search trees.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1599,
+      "slug": "union-find-inverse-ackermann-disjoint-ops",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Union–Find & Inverse Ackermann α(n): Why One Billion Nodes Take Practically 4 Steps",
+      "question": "How fast is the slowest-growing function in all of computer science — Tarjan's inverse Ackermann α(n) — on every atom in the observable universe?",
+      "hook": "Path compression + union-by-rank keeps amortized cost O(α(n)) ≤ 4 —",
+      "key_stat": "Even on 10⁸⁰ atoms in the entire observable universe, inverse Ackermann α(n) never exceeds 4! Plain linear search crawls 10¹⁸× slower while Union–Find finishes billion-node graph unions in practically O(1) time!",
+      "blurb": "Exact piecewise inverse Ackermann α(n) comparison illustrating amortized Union–Find speed against O(log n) and O(n) structures.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1600,
+      "slug": "two-phase-commit-n-shard-abort-blocking-p",
+      "chunk": 150,
+      "section": "EJ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+      "title": "Two-Phase Commit (2PC) Fragility: Why 100 Microservices Abort 63% of Transactions",
+      "question": "If every single database shard has 99% reliability per transaction, why does coordinating 100 shards with Two-Phase Commit blow up constantly?",
+      "hook": "Exact all-or-nothing success P = (1 − p)^N —",
+      "key_stat": "At 1% per-shard failure probability (p = 0.01), a 5-shard 2PC transaction succeeds 95.1% of the time — yet scaling to 100 shards collapses commit success all the way down to 36.6% (63.4% aborted!)",
+      "blurb": "Exact Two-Phase Commit (2PC) all-or-nothing distributed transaction reliability calculator across shard count N and per-shard fault rate.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

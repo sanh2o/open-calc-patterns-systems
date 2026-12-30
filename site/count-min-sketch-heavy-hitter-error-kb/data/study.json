@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1591,
+    "slug": "count-min-sketch-heavy-hitter-error-kb",
+    "title": "Count–Min Sketch Memory: Counting Billions of Stream Events in Kilobytes With Bounded Error",
+    "question": "How much RAM does a network router need to track the top IP addresses across 10 billion packets with guaranteed ≤0.1% overcount?",
+    "parent": "Meta",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Coarse (ε=1%, 95%)",
+      "epsPct": 1.0,
+      "confPct": 95
+    },
+    {
+      "name": "Router (ε=0.5%, 99%)",
+      "epsPct": 0.5,
+      "confPct": 99
+    },
+    {
+      "name": "Standard (ε=0.1%, 99%)",
+      "epsPct": 0.1,
+      "confPct": 99
+    },
+    {
+      "name": "Strict (ε=0.1%, 99.9%)",
+      "epsPct": 0.1,
+      "confPct": 99.9
+    },
+    {
+      "name": "Ultra (ε=0.05%, 99%)",
+      "epsPct": 0.05,
+      "confPct": 99
+    },
+    {
+      "name": "Tiny (ε=0.01%, 99%)",
+      "epsPct": 0.01,
+      "confPct": 99
+    }
+  ]
+}

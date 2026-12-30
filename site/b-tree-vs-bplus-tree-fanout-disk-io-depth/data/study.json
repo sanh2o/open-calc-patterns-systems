@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1598,
+    "slug": "b-tree-vs-bplus-tree-fanout-disk-io-depth",
+    "title": "B+ Tree Database Depth: Why 100 Million Rows Fit in Just 4 Disk Reads",
+    "question": "If a binary tree takes 27 hops to search 100 million database rows, how does Postgres or SQLite find any row in 3 or 4 page reads?",
+    "parent": "Meta",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10k Rows (M=200)",
+      "logRows": 4,
+      "fanout": 200
+    },
+    {
+      "name": "1M Rows (M=200)",
+      "logRows": 6,
+      "fanout": 200
+    },
+    {
+      "name": "100M Rows (M=200)",
+      "logRows": 8,
+      "fanout": 200
+    },
+    {
+      "name": "10B Rows (M=200)",
+      "logRows": 10,
+      "fanout": 200
+    },
+    {
+      "name": "Wide 16KB (M=800, 10B)",
+      "logRows": 10,
+      "fanout": 800
+    },
+    {
+      "name": "Tiny Page (M=32, 100M)",
+      "logRows": 8,
+      "fanout": 32
+    }
+  ]
+}

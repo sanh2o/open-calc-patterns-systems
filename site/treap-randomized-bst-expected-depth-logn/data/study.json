@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1594,
+    "slug": "treap-randomized-bst-expected-depth-logn",
+    "title": "Randomized Treap Depth: How Random Priorities Beat Sorted Worst-Case Linked Lists",
+    "question": "If inserting sorted keys into a naive binary search tree turns depth from 20 straight into 1,000,000, how shallow does a random priority treap stay?",
+    "parent": "ANS",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (100)",
+      "logN": 2
+    },
+    {
+      "name": "Small (1,000)",
+      "logN": 3
+    },
+    {
+      "name": "Medium (10k)",
+      "logN": 4
+    },
+    {
+      "name": "Large (1M)",
+      "logN": 6
+    },
+    {
+      "name": "Huge (100M)",
+      "logN": 8
+    },
+    {
+      "name": "Web (1B)",
+      "logN": 9
+    }
+  ]
+}

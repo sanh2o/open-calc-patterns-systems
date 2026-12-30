@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1592,
+    "slug": "reservoir-sampling-vitter-stream-uniform-k",
+    "title": "Reservoir Sampling (Algorithm L): Skipping 99.9% of a Billion-Row Stream Uniformly",
+    "question": "If you want 1,000 uniformly random items from an endless log stream whose length you DON'T KNOW, how do you avoid calling RNG a billion times?",
+    "parent": "Meta",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small (10k, k=100)",
+      "logN": 4,
+      "sampleK": 100
+    },
+    {
+      "name": "Medium (1M, k=1,000)",
+      "logN": 6,
+      "sampleK": 1000
+    },
+    {
+      "name": "Large (100M, k=1,000)",
+      "logN": 8,
+      "sampleK": 1000
+    },
+    {
+      "name": "Giant (10B, k=1,000)",
+      "logN": 10,
+      "sampleK": 1000
+    },
+    {
+      "name": "Wide Sample (100M, 10k)",
+      "logN": 8,
+      "sampleK": 10000
+    },
+    {
+      "name": "Tiny k=10 (1B)",
+      "logN": 9,
+      "sampleK": 10
+    }
+  ]
+}

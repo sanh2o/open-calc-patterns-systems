@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1595,
+    "slug": "phi-accrual-failure-detector-heartbeat-phi",
+    "title": "Phi Accrual Failure Detector: Turning Silent Heartbeat Delays Into Exact Crash Odds",
+    "question": "Instead of declaring a server dead after a dumb '5-second timeout', how does Cassandra turn heartbeat latency into a continuous suspicion score φ?",
+    "parent": "OperationsStudio",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal (1,000 ms)",
+      "gapMs": 1000,
+      "meanMs": 1000,
+      "sigmaMs": 200
+    },
+    {
+      "name": "Tiny Jitter (1,200)",
+      "gapMs": 1200,
+      "meanMs": 1000,
+      "sigmaMs": 200
+    },
+    {
+      "name": "Late (1,500 ms)",
+      "gapMs": 1500,
+      "meanMs": 1000,
+      "sigmaMs": 200
+    },
+    {
+      "name": "Alert (1,700 ms)",
+      "gapMs": 1700,
+      "meanMs": 1000,
+      "sigmaMs": 200
+    },
+    {
+      "name": "Cassandra φ=8 (2.1s)",
+      "gapMs": 2120,
+      "meanMs": 1000,
+      "sigmaMs": 200
+    },
+    {
+      "name": "Noisy WAN (σ=500)",
+      "gapMs": 1700,
+      "meanMs": 1000,
+      "sigmaMs": 500
+    }
+  ]
+}

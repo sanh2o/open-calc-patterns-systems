@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1599,
+    "slug": "union-find-inverse-ackermann-disjoint-ops",
+    "title": "Union–Find & Inverse Ackermann α(n): Why One Billion Nodes Take Practically 4 Steps",
+    "question": "How fast is the slowest-growing function in all of computer science — Tarjan's inverse Ackermann α(n) — on every atom in the observable universe?",
+    "parent": "ANS",
+    "section": "EJ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (n=10)",
+      "logN": 1
+    },
+    {
+      "name": "Thousand (10³)",
+      "logN": 3
+    },
+    {
+      "name": "Million (10⁶)",
+      "logN": 6
+    },
+    {
+      "name": "Billion (10⁹)",
+      "logN": 9
+    },
+    {
+      "name": "Earth Bytes (10²¹)",
+      "logN": 21
+    },
+    {
+      "name": "Universe Atoms (10⁸⁰)",
+      "logN": 80
+    }
+  ]
+}
