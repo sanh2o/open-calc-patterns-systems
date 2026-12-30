@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1698,
+    "slug": "markov-chebyshev-vs-gaussian-tail-looseness",
+    "title": "Chebyshev vs. Gaussian Tails: Exact Price of Knowing Zero Distribution Shape",
+    "question": "If you only know a variable's mean and standard deviation σ, how wildly conservative is Chebyshev's bound compared to a normal bell curve?",
+    "parent": "ANS",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1.5σ",
+      "kSigma": 1.5
+    },
+    {
+      "name": "2.0σ",
+      "kSigma": 2.0
+    },
+    {
+      "name": "3.0σ (3-Sigma)",
+      "kSigma": 3.0
+    },
+    {
+      "name": "4.0σ",
+      "kSigma": 4.0
+    },
+    {
+      "name": "5.0σ (CERN)",
+      "kSigma": 5.0
+    },
+    {
+      "name": "6.0σ (Six Sigma)",
+      "kSigma": 6.0
+    }
+  ]
+}

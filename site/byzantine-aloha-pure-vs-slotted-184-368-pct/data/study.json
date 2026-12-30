@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1696,
+    "slug": "byzantine-aloha-pure-vs-slotted-184-368-pct",
+    "title": "ALOHA Radio Throughput: Why Slotted Clocks EXACTLY Double Capacity (18.4% → 36.8%)",
+    "question": "If devices shout packets randomly over shared Wi-Fi or satellite spectrum, what exact fraction of bandwidth survives collisions?",
+    "parent": "Meta",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light (G=0.2)",
+      "loadG": 0.2
+    },
+    {
+      "name": "Pure Peak (G=0.5)",
+      "loadG": 0.5
+    },
+    {
+      "name": "Slotted Peak (G=1.0)",
+      "loadG": 1.0
+    },
+    {
+      "name": "Congested (G=2.0)",
+      "loadG": 2.0
+    },
+    {
+      "name": "Storm (G=3.0)",
+      "loadG": 3.0
+    },
+    {
+      "name": "Collapse (G=5.0)",
+      "loadG": 5.0
+    }
+  ]
+}

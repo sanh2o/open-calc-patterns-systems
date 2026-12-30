@@ -1,0 +1,7 @@
+name,burstMs,normalMs,gapMs,firstWaitMs,totalWaitMs,impactedJobs,ampRatio
+"Small (20 ms burst)",20,8,10,10,30,5,3
+"GC Pause (25 ms)",25,8,10,15,64,8,4.266666666666667
+"Big Spike (40 ms)",40,8,10,30,240,15,8
+"Tight Load (9 ms)",25,9,10,15,120,15,8
+"Loose Load (5 ms)",25,5,10,15,30,3,2
+"Huge Freeze (80 ms)",80,8,10,70,1260,35,18

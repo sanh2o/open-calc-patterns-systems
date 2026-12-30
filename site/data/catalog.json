@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (170)",
-  "count": 170,
+  "title": "Patterns & Digital Systems Studies (180)",
+  "count": 180,
   "studies": [
     {
       "num": 291,
@@ -4284,6 +4284,276 @@
         "IN"
       ],
       "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1691,
+      "slug": "raft-log-replication-quorum-latency-tail-p99",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Quorum Order-Statistic Latency: Why Raft Waits for the Median, Not the Slowest Node",
+      "question": "If 5 Raft nodes respond with exponential tail jitter (mean 10 ms), how much faster is waiting for a quorum (3 of 5) than waiting for all 5?",
+      "hook": "Exact harmonic order-statistic sums reveal the speedup —",
+      "key_stat": "For 5 i.i.d. Exp(mean 10 ms) replicas, waiting for ALL 5 takes 22.8 ms (H₅ = 2.28×) — whereas a Raft quorum of 3 finishes in just 7.8 ms (nearly 3× faster!), erasing tail-latency spikes automatically!",
+      "blurb": "Exact exponential order-statistic expected-latency calculator comparing Raft majority quorum against full-replica all-ack writes.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1692,
+      "slug": "pollaczek-khinchine-mg1-variance-wait-blowup",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Pollaczek–Khinchine M/G/1 Law: Why Unpredictable Tasks Multiply Queue Wait 5×",
+      "question": "A coffee shop runs at 80% busy either way — why does erratic job duration explode wait time 5× compared to clockwork service?",
+      "hook": "W_q scales strictly with (1 + C_v²) / 2 —",
+      "key_stat": "Under exact Pollaczek–Khinchine at 80% load (mean 10 s), clockwork robots (C_v = 0) wait 20 s, exponential jobs (C_v = 1) wait 40 s — and heavy-tailed bursts (C_v = 3) explode wait straight to 200 s (10× worse!)",
+      "blurb": "Exact Pollaczek–Khinchine M/G/1 mean waiting-time calculator demonstrating the dramatic cost of service-time variance.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1693,
+      "slug": "rabin-karp-rolling-hash-false-match-mod-p",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Rabin–Karp Rolling Hash: Picking a Prime Modulus So Spurious Collisions Vanish",
+      "question": "If you scan a 10-million-character DNA strand with a rolling hash mod q, how often do fake hash hits force slow exact checks?",
+      "hook": "Expected false positives = N / q —",
+      "key_stat": "Scanning N = 10 million characters with a tiny 16-bit prime (q = 65,521) triggers ~153 spurious collisions! Switch to a 31-bit prime (q = 2,147,483,647) and expected false hits crash straight to 0.0047!",
+      "blurb": "Exact Rabin–Karp (1987) rolling-hash false-positive calculator across text size N and prime modulus bit-width.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1694,
+      "slug": "radix-sort-vs-comparison-nlogn-key-width-cut",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Radix Sort vs. Quicksort: Exact Point Where O(d·N) Beats N·log₂(N)",
+      "question": "Every textbook says sorting takes Ω(N·log N) — how huge must an array of 32-bit integers grow before 4-pass Radix Sort crushes comparison sorting?",
+      "hook": "Compare passes d against log₂(N) —",
+      "key_stat": "Sorting 1 million 32-bit integers in 4 byte-wide passes takes ~4× work units vs. ~20 comparisons per key for mergesort — a theoretical 5.0× pass advantage (and 1.8× faster wall-clock after memory overhead)!",
+      "blurb": "Interactive Radix-Sort vs. comparison-sort operations calculator comparing key bit-width, bucket width, and array size N.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1695,
+      "slug": "reed-group-forming-2n-vs-metcalfe-network",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Reed's Law (2^N) vs. Metcalfe (N²): Why Group Chats Explode Network Value",
+      "question": "If N users double, Sarnoff broadcast value grows 2×, Metcalfe peer pairs grow 4× — what happens when users can form arbitrary private groups?",
+      "hook": "Total non-trivial subsets equal 2^N − N − 1 —",
+      "key_stat": "Among just N = 20 people, Sarnoff counts 20 broadcast links, Metcalfe counts 190 pairs — while David Reed's group-forming subsets explode straight to 1,048,555 distinct communities!",
+      "blurb": "Exact Sarnoff (N) vs. Metcalfe (N(N−1)/2) vs. Reed (2^N − N − 1) combinatorial network-value calculator.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1696,
+      "slug": "byzantine-aloha-pure-vs-slotted-184-368-pct",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "ALOHA Radio Throughput: Why Slotted Clocks EXACTLY Double Capacity (18.4% → 36.8%)",
+      "question": "If devices shout packets randomly over shared Wi-Fi or satellite spectrum, what exact fraction of bandwidth survives collisions?",
+      "hook": "Pure = G·e^(−2G) (1/2e) vs. Slotted = G·e^(−G) (1/e) —",
+      "key_stat": "Under Abramson's (1970) exact ALOHA math, unsynchronized Pure ALOHA peaks at G = 0.5 delivering just 18.39% (1/2e) — simply synchronizing packets to time slots DOUBLES throughput straight to 36.79% (1/e)!",
+      "blurb": "Exact Pure vs. Slotted ALOHA random-access throughput calculator illustrating the famous 1/(2e) vs. 1/e collision ceilings.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1697,
+      "slug": "lindley-recursion-gi1-queue-burst-sojourn",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Lindley Queue Recursion: Tracing One 3-Job Burst Across 10 Calm Arrivals",
+      "question": "If jobs arrive evenly every 10 ms and take 8 ms each, one sudden 25 ms hiccup stalls how many innocent future jobs?",
+      "hook": "W_{n+1} = max(0, W_n + S_n − A_n) carries debt forward —",
+      "key_stat": "After a single +25 ms burst (vs. 10 ms spacing and 8 ms normal work), Lindley's exact recursion ripples delay forward across 8 consecutive future jobs — multiplying a single 15 ms spike into 64 ms of total innocent waiting!",
+      "blurb": "Exact Lindley (1952) single-server queue recursion calculator measuring total burst ripple duration and recovery job count.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1698,
+      "slug": "markov-chebyshev-vs-gaussian-tail-looseness",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Chebyshev vs. Gaussian Tails: Exact Price of Knowing Zero Distribution Shape",
+      "question": "If you only know a variable's mean and standard deviation σ, how wildly conservative is Chebyshev's bound compared to a normal bell curve?",
+      "hook": "1 / k² shrinks glacially vs. erfc(k / √2) —",
+      "key_stat": "At k = 3σ, Chebyshev guarantees ≤11.11% tail mass — a massive 41× looser than Gaussian's true 0.27%! At k = 5σ, Chebyshev stays stuck at 4.00% vs. Gaussian's tiny 0.000057% (70,000× looser!)",
+      "blurb": "Exact Chebyshev inequality (1/k²) vs. two-sided Gaussian tail probability calculator measuring the cost of distribution-free bounds.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1699,
+      "slug": "reed-muller-hadamard-code-distance-rate-drop",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "Hadamard / Reed–Muller Code: How Mariner 9 Sent Crisp Mars Photos Over Whispers",
+      "question": "How did NASA squeeze clean 1971 Mars images through cosmic static using 32 bits just to encode 6 bits of grayscale?",
+      "hook": "Minimum distance d = 2^(m−1) corrects 2^(m−2) − 1 flips! —",
+      "key_stat": "NASA's Mariner 9 used the first-order Reed–Muller RM(1, 5) code: packing 6 data bits into 32 transmitted bits (18.8% rate) yields distance 16 — surviving up to 7 simultaneous flipped bits inside EVERY single pixel!",
+      "blurb": "Exact first-order Reed–Muller RM(1, m) / Hadamard error-correcting code rate, distance, and bit-flip survival calculator.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1700,
+      "slug": "hotstuff-linear-vs-pbft-quadratic-bft-msgs",
+      "chunk": 160,
+      "section": "ET",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+      "title": "HotStuff vs. PBFT Consensus: Cutting Validator Messages From N² to Linear O(N) (#1700)",
+      "question": "If a Byzantine-fault-tolerant network scales from 10 to 1,000 validators, why does classic PBFT melt down with 2 million messages per block?",
+      "hook": "PBFT broadcasts 2·N² vs. HotStuff star routing 8·N —",
+      "key_stat": "Classic PBFT sends 2·N² messages per consensus round: at N = 100 validators that hits 20,000 messages, and at N = 1,000 explodes to 2,000,000! Linear HotStuff routes signatures through one leader for just 8,000 messages — a 250× bandwidth slash!",
+      "blurb": "Exact per-round message-complexity calculator comparing quadratic PBFT (2N²) against linear star-routed HotStuff (8N) BFT consensus (#1700).",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

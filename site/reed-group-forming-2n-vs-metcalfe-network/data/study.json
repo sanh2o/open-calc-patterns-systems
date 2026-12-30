@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1695,
+    "slug": "reed-group-forming-2n-vs-metcalfe-network",
+    "title": "Reed's Law (2^N) vs. Metcalfe (N²): Why Group Chats Explode Network Value",
+    "question": "If N users double, Sarnoff broadcast value grows 2×, Metcalfe peer pairs grow 4× — what happens when users can form arbitrary private groups?",
+    "parent": "PowerLawAtlas",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "5 Friends",
+      "nUsers": 5
+    },
+    {
+      "name": "10 Team",
+      "nUsers": 10
+    },
+    {
+      "name": "15 Club",
+      "nUsers": 15
+    },
+    {
+      "name": "20 Class",
+      "nUsers": 20
+    },
+    {
+      "name": "30 Cohort",
+      "nUsers": 30
+    },
+    {
+      "name": "50 Town",
+      "nUsers": 50
+    }
+  ]
+}

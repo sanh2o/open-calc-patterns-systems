@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1697,
+    "slug": "lindley-recursion-gi1-queue-burst-sojourn",
+    "title": "Lindley Queue Recursion: Tracing One 3-Job Burst Across 10 Calm Arrivals",
+    "question": "If jobs arrive evenly every 10 ms and take 8 ms each, one sudden 25 ms hiccup stalls how many innocent future jobs?",
+    "parent": "OperationsStudio",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small (20 ms burst)",
+      "burstMs": 20,
+      "normalMs": 8,
+      "gapMs": 10
+    },
+    {
+      "name": "GC Pause (25 ms)",
+      "burstMs": 25,
+      "normalMs": 8,
+      "gapMs": 10
+    },
+    {
+      "name": "Big Spike (40 ms)",
+      "burstMs": 40,
+      "normalMs": 8,
+      "gapMs": 10
+    },
+    {
+      "name": "Tight Load (9 ms)",
+      "burstMs": 25,
+      "normalMs": 9,
+      "gapMs": 10
+    },
+    {
+      "name": "Loose Load (5 ms)",
+      "burstMs": 25,
+      "normalMs": 5,
+      "gapMs": 10
+    },
+    {
+      "name": "Huge Freeze (80 ms)",
+      "burstMs": 80,
+      "normalMs": 8,
+      "gapMs": 10
+    }
+  ]
+}

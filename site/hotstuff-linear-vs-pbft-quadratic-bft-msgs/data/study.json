@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1700,
+    "slug": "hotstuff-linear-vs-pbft-quadratic-bft-msgs",
+    "title": "HotStuff vs. PBFT Consensus: Cutting Validator Messages From N² to Linear O(N) (#1700)",
+    "question": "If a Byzantine-fault-tolerant network scales from 10 to 1,000 validators, why does classic PBFT melt down with 2 million messages per block?",
+    "parent": "OperationsStudio",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small (N=4)",
+      "nodes": 4
+    },
+    {
+      "name": "Consortium (N=10)",
+      "nodes": 10
+    },
+    {
+      "name": "Mid Net (N=50)",
+      "nodes": 50
+    },
+    {
+      "name": "Large (N=100)",
+      "nodes": 100
+    },
+    {
+      "name": "Global (N=500)",
+      "nodes": 500
+    },
+    {
+      "name": "Mega (N=1,000)",
+      "nodes": 1000
+    }
+  ]
+}

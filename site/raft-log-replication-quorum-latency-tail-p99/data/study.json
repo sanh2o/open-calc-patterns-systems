@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1691,
+    "slug": "raft-log-replication-quorum-latency-tail-p99",
+    "title": "Quorum Order-Statistic Latency: Why Raft Waits for the Median, Not the Slowest Node",
+    "question": "If 5 Raft nodes respond with exponential tail jitter (mean 10 ms), how much faster is waiting for a quorum (3 of 5) than waiting for all 5?",
+    "parent": "OperationsStudio",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "3 Nodes (Q=2)",
+      "nodes": 3,
+      "meanMs": 10
+    },
+    {
+      "name": "5 Nodes (Q=3)",
+      "nodes": 5,
+      "meanMs": 10
+    },
+    {
+      "name": "7 Nodes (Q=4)",
+      "nodes": 7,
+      "meanMs": 10
+    },
+    {
+      "name": "9 Nodes (Q=5)",
+      "nodes": 9,
+      "meanMs": 10
+    },
+    {
+      "name": "15 Nodes (Q=8)",
+      "nodes": 15,
+      "meanMs": 10
+    },
+    {
+      "name": "WAN 5 Nodes (40 ms)",
+      "nodes": 5,
+      "meanMs": 40
+    }
+  ]
+}

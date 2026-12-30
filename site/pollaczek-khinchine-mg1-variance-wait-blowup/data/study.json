@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1692,
+    "slug": "pollaczek-khinchine-mg1-variance-wait-blowup",
+    "title": "Pollaczek–Khinchine M/G/1 Law: Why Unpredictable Tasks Multiply Queue Wait 5×",
+    "question": "A coffee shop runs at 80% busy either way — why does erratic job duration explode wait time 5× compared to clockwork service?",
+    "parent": "OperationsStudio",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Clockwork (C_v=0)",
+      "utilPct": 80,
+      "meanSec": 10,
+      "cv": 0
+    },
+    {
+      "name": "Uniform (C_v=0.58)",
+      "utilPct": 80,
+      "meanSec": 10,
+      "cv": 0.58
+    },
+    {
+      "name": "Memoryless (C_v=1)",
+      "utilPct": 80,
+      "meanSec": 10,
+      "cv": 1.0
+    },
+    {
+      "name": "Bursty (C_v=2)",
+      "utilPct": 80,
+      "meanSec": 10,
+      "cv": 2.0
+    },
+    {
+      "name": "Heavy Tail (C_v=3)",
+      "utilPct": 80,
+      "meanSec": 10,
+      "cv": 3.0
+    },
+    {
+      "name": "Calm 50% (C_v=3)",
+      "utilPct": 50,
+      "meanSec": 10,
+      "cv": 3.0
+    }
+  ]
+}

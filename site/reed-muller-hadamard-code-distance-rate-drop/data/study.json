@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1699,
+    "slug": "reed-muller-hadamard-code-distance-rate-drop",
+    "title": "Hadamard / Reed–Muller Code: How Mariner 9 Sent Crisp Mars Photos Over Whispers",
+    "question": "How did NASA squeeze clean 1971 Mars images through cosmic static using 32 bits just to encode 6 bits of grayscale?",
+    "parent": "Meta",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "RM(1,3) (4→8)",
+      "orderM": 3
+    },
+    {
+      "name": "RM(1,4) (5→16)",
+      "orderM": 4
+    },
+    {
+      "name": "Mariner 9 RM(1,5)",
+      "orderM": 5
+    },
+    {
+      "name": "RM(1,6) (7→64)",
+      "orderM": 6
+    },
+    {
+      "name": "RM(1,7) (8→128)",
+      "orderM": 7
+    },
+    {
+      "name": "RM(1,8) (9→256)",
+      "orderM": 8
+    }
+  ]
+}

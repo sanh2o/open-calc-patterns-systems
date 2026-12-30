@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1694,
+    "slug": "radix-sort-vs-comparison-nlogn-key-width-cut",
+    "title": "Radix Sort vs. Quicksort: Exact Point Where O(d·N) Beats N·log₂(N)",
+    "question": "Every textbook says sorting takes Ω(N·log N) — how huge must an array of 32-bit integers grow before 4-pass Radix Sort crushes comparison sorting?",
+    "parent": "Meta",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (1k, 32-bit)",
+      "logN": 3,
+      "keyBits": 32,
+      "radixBits": 8
+    },
+    {
+      "name": "Medium (1M, 32-bit)",
+      "logN": 6,
+      "keyBits": 32,
+      "radixBits": 8
+    },
+    {
+      "name": "Huge (1B, 32-bit)",
+      "logN": 9,
+      "keyBits": 32,
+      "radixBits": 8
+    },
+    {
+      "name": "64-bit (1M, 8-bit)",
+      "logN": 6,
+      "keyBits": 64,
+      "radixBits": 8
+    },
+    {
+      "name": "16-bit Rad (1M, 64b)",
+      "logN": 6,
+      "keyBits": 64,
+      "radixBits": 16
+    },
+    {
+      "name": "IPv6 128-bit (1M)",
+      "logN": 6,
+      "keyBits": 128,
+      "radixBits": 8
+    }
+  ]
+}

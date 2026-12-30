@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1693,
+    "slug": "rabin-karp-rolling-hash-false-match-mod-p",
+    "title": "Rabin–Karp Rolling Hash: Picking a Prime Modulus So Spurious Collisions Vanish",
+    "question": "If you scan a 10-million-character DNA strand with a rolling hash mod q, how often do fake hash hits force slow exact checks?",
+    "parent": "Meta",
+    "section": "ET",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny 8-bit (q=251)",
+      "logN": 7,
+      "modBits": 8
+    },
+    {
+      "name": "16-bit (q≈65k)",
+      "logN": 7,
+      "modBits": 16
+    },
+    {
+      "name": "24-bit (q≈16M)",
+      "logN": 7,
+      "modBits": 24
+    },
+    {
+      "name": "31-bit (q≈2.1B)",
+      "logN": 7,
+      "modBits": 31
+    },
+    {
+      "name": "48-bit (2.8e14)",
+      "logN": 7,
+      "modBits": 48
+    },
+    {
+      "name": "1B Text (31-bit)",
+      "logN": 9,
+      "modBits": 31
+    }
+  ]
+}
