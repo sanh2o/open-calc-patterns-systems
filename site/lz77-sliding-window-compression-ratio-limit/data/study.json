@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1498,
+    "slug": "lz77-sliding-window-compression-ratio-limit",
+    "title": "LZ77 Back-Reference Break-Even: Why Replacing 2-Byte Matches Actually Inflates Files",
+    "question": "If DEFLATE / gzip replaces repeated strings with a `(distance, length)` pointer, what is the shortest match length that actually saves space instead of bloating the file?",
+    "parent": "Meta",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2-Byte Match (Bloat!)",
+      "matchBytes": 2,
+      "pointerBits": 24,
+      "matchSharePct": 80
+    },
+    {
+      "name": "3-Byte Break-Even",
+      "matchBytes": 3,
+      "pointerBits": 24,
+      "matchSharePct": 80
+    },
+    {
+      "name": "4-Byte Typical",
+      "matchBytes": 4,
+      "pointerBits": 24,
+      "matchSharePct": 80
+    },
+    {
+      "name": "12-Byte JSON Key",
+      "matchBytes": 12,
+      "pointerBits": 24,
+      "matchSharePct": 80
+    },
+    {
+      "name": "32-Byte Log Line",
+      "matchBytes": 32,
+      "pointerBits": 24,
+      "matchSharePct": 80
+    },
+    {
+      "name": "Tiny 16-bit Window",
+      "matchBytes": 8,
+      "pointerBits": 16,
+      "matchSharePct": 80
+    }
+  ]
+}

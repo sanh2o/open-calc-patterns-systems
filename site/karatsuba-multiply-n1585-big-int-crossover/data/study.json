@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1495,
+    "slug": "karatsuba-multiply-n1585-big-int-crossover",
+    "title": "Karatsuba Multiplication: Beating Grade-School O(n²) Math With 3 Multiplies Instead of 4",
+    "question": "To multiply two 4,096-bit RSA numbers, how many operations does Karatsuba's 1960 trick save over grade-school long multiplication?",
+    "parent": "KnowledgeAtlas",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "16 Limbs (Tiny)",
+      "limbsN": 16,
+      "overheadC": 1.8
+    },
+    {
+      "name": "64 Limbs (4096b)",
+      "limbsN": 64,
+      "overheadC": 1.8
+    },
+    {
+      "name": "256 Limbs",
+      "limbsN": 256,
+      "overheadC": 1.8
+    },
+    {
+      "name": "1,024 Limbs",
+      "limbsN": 1024,
+      "overheadC": 1.8
+    },
+    {
+      "name": "4,096 Limbs",
+      "limbsN": 4096,
+      "overheadC": 1.8
+    },
+    {
+      "name": "16,384 Limbs",
+      "limbsN": 16384,
+      "overheadC": 1.8
+    }
+  ]
+}

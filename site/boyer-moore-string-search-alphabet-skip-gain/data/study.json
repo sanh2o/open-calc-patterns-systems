@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1499,
+    "slug": "boyer-moore-string-search-alphabet-skip-gain",
+    "title": "Boyer–Moore Sublinear Search: Reading Only 5% of a File to Find a 20-Char Word",
+    "question": "How can a text searcher find a 20-character pattern inside a 100 MB log by inspecting fewer than 1 in every 15 bytes?",
+    "parent": "Meta",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "DNA 4-char (M=20)",
+      "patternLenM": 20,
+      "alphabetSigma": 4
+    },
+    {
+      "name": "Hex 16-char (M=20)",
+      "patternLenM": 20,
+      "alphabetSigma": 16
+    },
+    {
+      "name": "English 26 (M=20)",
+      "patternLenM": 20,
+      "alphabetSigma": 26
+    },
+    {
+      "name": "ASCII 95 (M=20)",
+      "patternLenM": 20,
+      "alphabetSigma": 95
+    },
+    {
+      "name": "Bytes 256 (M=20)",
+      "patternLenM": 20,
+      "alphabetSigma": 256
+    },
+    {
+      "name": "Short Word (M=4)",
+      "patternLenM": 4,
+      "alphabetSigma": 95
+    }
+  ]
+}

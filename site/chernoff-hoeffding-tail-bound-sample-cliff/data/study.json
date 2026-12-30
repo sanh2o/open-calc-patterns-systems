@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1500,
+    "slug": "chernoff-hoeffding-tail-bound-sample-cliff",
+    "title": "Chernoff vs. Hoeffding Sample Bounds: Cutting Rare-Event Audits by 10× (#1500)",
+    "question": "If you want 95% certainty that a 2%-error system stays within ±1% of its true mean, why does naive Hoeffding demand 18,445 samples while Chernoff cuts it dramatically?",
+    "parent": "ScienceLedger",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Coin Flip (p=0.50, ±5%)",
+      "meanP": 0.5,
+      "absTol": 0.05,
+      "confPct": 95
+    },
+    {
+      "name": "Poll (p=0.50, ±2%)",
+      "meanP": 0.5,
+      "absTol": 0.02,
+      "confPct": 95
+    },
+    {
+      "name": "Rare Defect (p=0.02, ±1%)",
+      "meanP": 0.02,
+      "absTol": 0.01,
+      "confPct": 95
+    },
+    {
+      "name": "Ultra-Rare (p=0.01, ±.5%)",
+      "meanP": 0.01,
+      "absTol": 0.005,
+      "confPct": 95
+    },
+    {
+      "name": "Strict 99% (p=0.02, ±1%)",
+      "meanP": 0.02,
+      "absTol": 0.01,
+      "confPct": 99
+    },
+    {
+      "name": "Tiny Rate (p=0.005, ±.2%)",
+      "meanP": 0.005,
+      "absTol": 0.002,
+      "confPct": 95
+    }
+  ]
+}

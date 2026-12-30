@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1497,
+    "slug": "lamport-vector-clock-metadata-n-node-growth",
+    "title": "Vector-Clock Metadata Tax: Why 1,000 Microservices Burn 8 KB per Tiny RPC",
+    "question": "If every node in a distributed system attaches a causal vector clock to track exact event ordering, how fast does header overhead swamp actual payloads?",
+    "parent": "Meta",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "5-Node Raft",
+      "nodesN": 5,
+      "payloadB": 500,
+      "bytesPerEntry": 8
+    },
+    {
+      "name": "20-Node Shards",
+      "nodesN": 20,
+      "payloadB": 500,
+      "bytesPerEntry": 8
+    },
+    {
+      "name": "100-Node Cluster",
+      "nodesN": 100,
+      "payloadB": 500,
+      "bytesPerEntry": 8
+    },
+    {
+      "name": "500-Node Mesh",
+      "nodesN": 500,
+      "payloadB": 500,
+      "bytesPerEntry": 8
+    },
+    {
+      "name": "1,000-Node Fleet",
+      "nodesN": 1000,
+      "payloadB": 500,
+      "bytesPerEntry": 8
+    },
+    {
+      "name": "1,000-Node (4B compact)",
+      "nodesN": 1000,
+      "payloadB": 500,
+      "bytesPerEntry": 4
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1492,
+    "slug": "flajolet-martin-hash-trailing-zeros-count",
+    "title": "Flajolet–Martin Bit Counting: Estimating 1 Billion Unique Visitors From Trailing Zeros",
+    "question": "If the longest streak of trailing zero bits across hashed visitor IDs is R = 30, how many distinct users visited — and how many independent hashes shrink error below 5%?",
+    "parent": "Meta",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1k Users (R=10)",
+      "maxZerosR": 10,
+      "hashRegsM": 64
+    },
+    {
+      "name": "1M Users (R=20)",
+      "maxZerosR": 20,
+      "hashRegsM": 64
+    },
+    {
+      "name": "1B Users (R=30)",
+      "maxZerosR": 30,
+      "hashRegsM": 64
+    },
+    {
+      "name": "Single Hash (M=1)",
+      "maxZerosR": 20,
+      "hashRegsM": 1
+    },
+    {
+      "name": "256 Registers",
+      "maxZerosR": 20,
+      "hashRegsM": 256
+    },
+    {
+      "name": "4096 Registers",
+      "maxZerosR": 20,
+      "hashRegsM": 4096
+    }
+  ]
+}

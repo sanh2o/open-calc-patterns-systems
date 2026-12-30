@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1494,
+    "slug": "viterbi-hmm-decoding-trellis-vs-brute-force",
+    "title": "Viterbi Algorithm Magic: Why Decoding 30 Speech Frames Drops 10³⁰ Paths to 3,000 Ops",
+    "question": "If a Hidden Markov Model tracks 10 hidden states over 30 time steps, how brutally does Viterbi dynamic programming crush brute-force search?",
+    "parent": "Meta",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (S=4, T=10)",
+      "statesS": 4,
+      "stepsT": 10
+    },
+    {
+      "name": "DNA (S=4, T=30)",
+      "statesS": 4,
+      "stepsT": 30
+    },
+    {
+      "name": "Speech (S=10, T=30)",
+      "statesS": 10,
+      "stepsT": 30
+    },
+    {
+      "name": "POS Tag (S=12, T=25)",
+      "statesS": 12,
+      "stepsT": 25
+    },
+    {
+      "name": "Deep-Space (S=16, T=50)",
+      "statesS": 16,
+      "stepsT": 50
+    },
+    {
+      "name": "Long Seq (S=8, T=100)",
+      "statesS": 8,
+      "stepsT": 100
+    }
+  ]
+}

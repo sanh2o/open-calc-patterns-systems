@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-patterns-systems",
   "theme": "Patterns & digital systems",
-  "title": "Patterns & Digital Systems Studies (150)",
-  "count": 150,
+  "title": "Patterns & Digital Systems Studies (160)",
+  "count": 160,
   "studies": [
     {
       "num": 291,
@@ -3749,6 +3749,273 @@
       "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1491,
+      "slug": "galton-watson-branching-extinction-prob",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Galton–Watson Extinction Paradox: Why Even R₀ = 1.5 Viruses Die Out 42% of the Time",
+      "question": "If every infected person (or viral meme) spawns an average of R₀ = 1.5 copies, why does nearly HALF of all single-case outbreaks fizzle out naturally?",
+      "hook": "Poisson branching extinction solves the fixed point q = exp(R₀·(q−1))",
+      "key_stat": "Solving the exact Poisson Galton–Watson fixed-point equation q = exp[R₀·(q − 1)] reveals that even at R₀ = 1.5, a single introduction goes extinct 41.7% of the time (probability of a major outbreak = only 58.3%!). Push R₀ = 2.0 and it still dies out 20.3% of the time!",
+      "blurb": "Exact Poisson Galton–Watson branching-process calculator solving extinction probability q, outbreak survival 1−q, and multi-seed invasion odds.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1492,
+      "slug": "flajolet-martin-hash-trailing-zeros-count",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Flajolet–Martin Bit Counting: Estimating 1 Billion Unique Visitors From Trailing Zeros",
+      "question": "If the longest streak of trailing zero bits across hashed visitor IDs is R = 30, how many distinct users visited — and how many independent hashes shrink error below 5%?",
+      "hook": "The max trailing-zero run R predicts cardinality N ≈ 2^R / φ",
+      "key_stat": "Under Flajolet–Martin (1985) streaming math, seeing a max hash run of R = 30 trailing zeros implies N ≈ 2³⁰ / 0.7735 = 1.39 billion distinct visitors using just 5 bits of RAM! Averaging across M = 256 independent hash groups shrinks standard error to 0.78 / √256 = 4.9%!",
+      "blurb": "Exact Flajolet–Martin probabilistic cardinality estimator computing implied unique count N ≈ 2^R / 0.7735 and relative standard error across M hash registers.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1493,
+      "slug": "ramsey-party-problem-clique-combinatorial",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Ramsey Party Problem: Why R(5,5) Is Still Unknown While R(4,4) Is Just 18 Guests",
+      "question": "What is the minimum party size guaranteeing k mutual friends OR k mutual strangers — and why does the gap between known bounds explode exponentially past k = 4?",
+      "hook": "Erdős's lower bound 2^(k/2) vs binomial upper bound C(2k−2, k−1)",
+      "key_stat": "Every 6-person party guarantees a triangle of friends or strangers (R(3,3) = 6) and 18 guarantees a 4-clique (R(4,4) = 18). Yet at k = 5, Erdős's probabilistic bound allows 6 guests while the binomial bound caps at 70 — leaving R(5,5) ∈ [43, 46] famously unsolved!",
+      "blurb": "Ramsey number R(k,k) combinatorial bound calculator comparing Erdős probabilistic lower bounds, binomial upper bounds, and graph search-space blowup.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1494,
+      "slug": "viterbi-hmm-decoding-trellis-vs-brute-force",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Viterbi Algorithm Magic: Why Decoding 30 Speech Frames Drops 10³⁰ Paths to 3,000 Ops",
+      "question": "If a Hidden Markov Model tracks 10 hidden states over 30 time steps, how brutally does Viterbi dynamic programming crush brute-force search?",
+      "hook": "Viterbi replaces exponential S^T enumeration with linear T · S²",
+      "key_stat": "Decoding a 10-state Hidden Markov sequence over just T = 30 steps requires 10³⁰ brute-force paths (longer than the age of the universe!) — while Andrew Viterbi's dynamic-programming trellis nails the EXACT global optimum in just 30 × 10² = 3,000 ops (under 1 millisecond)!",
+      "blurb": "Exact complexity comparison calculator pitting Viterbi O(T·S²) HMM trellis decoding against brute-force O(S^T) path enumeration.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1495,
+      "slug": "karatsuba-multiply-n1585-big-int-crossover",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Karatsuba Multiplication: Beating Grade-School O(n²) Math With 3 Multiplies Instead of 4",
+      "question": "To multiply two 4,096-bit RSA numbers, how many operations does Karatsuba's 1960 trick save over grade-school long multiplication?",
+      "hook": "Splitting each half cuts 4 multiplies to 3 — shrinking work to",
+      "key_stat": "When Anatoly Karatsuba replaced 4 half-size multiplies with 3 plus a few additions, runtime fell from O(n²) straight to O(n^1.585)! On 1,024-limb big-integers, Karatsuba runs 17.6× fewer multiplies than grade-school — hitting 40× faster at 4,096 limbs!",
+      "blurb": "Big-integer multiplication complexity calculator comparing grade-school O(n²) limb operations against Karatsuba O(n^log₂3) across digit/limb count n.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1496,
+      "slug": "pollard-rho-discrete-log-sqrt-p-steps-wall",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Pollard's Rho ECC Security Wall: Why a 256-Bit Curve Still Gives 128-Bit Strength",
+      "question": "If a hacker wants to crack an elliptic-curve private key inside a group of size 2^b, why does Pollard's rho take only 2^(b/2) steps — cutting 256-bit curves exactly in half?",
+      "hook": "Birthday-paradox cycle finding drops discrete-log attack from 2^b to",
+      "key_stat": "Under exact Pollard's rho expected steps √(π·n/2), cracking a 128-bit elliptic curve takes only 2^64.3 operations (breakable by a massive cluster!). Double the curve to 256 bits (Bitcoin/TLS P-256) and attack cost leaps straight to 2^128.3 steps — utterly unbreakable for the age of the solar system!",
+      "blurb": "Exact Pollard's rho elliptic-curve discrete-log complexity calculator converting curve bit-width into effective security bits and years at 10^18 ops/s.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "SG"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1497,
+      "slug": "lamport-vector-clock-metadata-n-node-growth",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Vector-Clock Metadata Tax: Why 1,000 Microservices Burn 8 KB per Tiny RPC",
+      "question": "If every node in a distributed system attaches a causal vector clock to track exact event ordering, how fast does header overhead swamp actual payloads?",
+      "hook": "Charron–Bost theorem proves causal clocks strictly require Θ(N)",
+      "key_stat": "Under the exact Charron–Bost theorem, NO causal vector-clock scheme can beat N integer slots per message! At 8 bytes/entry, a 10-node cluster adds just 80 B — yet at 1,000 nodes every tiny 500 B heartbeat bloats to 8,500 B (94.1% pure metadata overhead!), forcing Dynamo/Cassandra to cap versions!",
+      "blurb": "Distributed-systems vector-clock bandwidth calculator quantifying per-message header bytes, overhead %, and aggregate cluster Gbps across node count N.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1498,
+      "slug": "lz77-sliding-window-compression-ratio-limit",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "LZ77 Back-Reference Break-Even: Why Replacing 2-Byte Matches Actually Inflates Files",
+      "question": "If DEFLATE / gzip replaces repeated strings with a `(distance, length)` pointer, what is the shortest match length that actually saves space instead of bloating the file?",
+      "hook": "At 15-bit distance + 8-bit length (3 bytes), replacing any",
+      "key_stat": "When an LZ77 token spends 3 bytes (15-bit back-distance + 8-bit length + flag), replacing a 2-byte match loses −50% (bloat!), 3 bytes merely breaks even (1.0×), while repeating 12-byte JSON keys compresses 4.0× and 64-byte logs crush straight down by 21.3×!",
+      "blurb": "Exact LZ77 / DEFLATE pointer-overhead calculator comparing compression ratio and net bit savings across average match length and pointer bit budget.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1499,
+      "slug": "boyer-moore-string-search-alphabet-skip-gain",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Boyer–Moore Sublinear Search: Reading Only 5% of a File to Find a 20-Char Word",
+      "question": "How can a text searcher find a 20-character pattern inside a 100 MB log by inspecting fewer than 1 in every 15 bytes?",
+      "hook": "Matching right-to-left lets the bad-character rule jump up to M",
+      "key_stat": "Under Boyer–Moore's classic average-case skip E[skip] ≈ M / (1 + M/Σ), searching a 20-char word in English ASCII text (Σ = 95) leaps ~16.5 characters per mismatch — inspecting just 6.1% of the file! On 4-letter DNA (Σ = 4), skips choke down to 3.3 characters!",
+      "blurb": "Exact Boyer–Moore bad-character expected-skip calculator comparing sublinear speedup and % of text inspected across pattern length M and alphabet size Σ.",
+      "parent": "Meta",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1500,
+      "slug": "chernoff-hoeffding-tail-bound-sample-cliff",
+      "chunk": 140,
+      "section": "DZ",
+      "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+      "title": "Chernoff vs. Hoeffding Sample Bounds: Cutting Rare-Event Audits by 10× (#1500)",
+      "question": "If you want 95% certainty that a 2%-error system stays within ±1% of its true mean, why does naive Hoeffding demand 18,445 samples while Chernoff cuts it dramatically?",
+      "hook": "Multiplicative Chernoff bounds exploit tiny variance p(1−p) instead",
+      "key_stat": "To pin a rare 2% error rate within ±1 percentage point at 95% confidence (δ = 0.05), variance-blind Hoeffding N = ln(2/δ)/(2ε²) demands a massive 18,445 trials — whereas multiplicative Chernoff N = 3·ln(2/δ)/(μ·rel²) exploits the tiny mean to slash sample size by 8.3× to 2,214 trials!",
+      "blurb": "Exact probability-theory sample-size calculator comparing additive Hoeffding bounds against variance-aware multiplicative Chernoff bounds across mean p and tolerance ε.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

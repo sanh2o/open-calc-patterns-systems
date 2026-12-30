@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1491,
+    "slug": "galton-watson-branching-extinction-prob",
+    "title": "Galton–Watson Extinction Paradox: Why Even R₀ = 1.5 Viruses Die Out 42% of the Time",
+    "question": "If every infected person (or viral meme) spawns an average of R₀ = 1.5 copies, why does nearly HALF of all single-case outbreaks fizzle out naturally?",
+    "parent": "ScienceLedger",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Subcritical (R₀=0.8)",
+      "r0": 0.8,
+      "initialSeeds": 1
+    },
+    {
+      "name": "Exact Edge (R₀=1.0)",
+      "r0": 1.0,
+      "initialSeeds": 1
+    },
+    {
+      "name": "Mild Growth (R₀=1.5)",
+      "r0": 1.5,
+      "initialSeeds": 1
+    },
+    {
+      "name": "Classic (R₀=2.0)",
+      "r0": 2.0,
+      "initialSeeds": 1
+    },
+    {
+      "name": "3 Seeds (R₀=1.5)",
+      "r0": 1.5,
+      "initialSeeds": 3
+    },
+    {
+      "name": "Fast Viral (R₀=3.0)",
+      "r0": 3.0,
+      "initialSeeds": 1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 1493,
+    "slug": "ramsey-party-problem-clique-combinatorial",
+    "title": "Ramsey Party Problem: Why R(5,5) Is Still Unknown While R(4,4) Is Just 18 Guests",
+    "question": "What is the minimum party size guaranteeing k mutual friends OR k mutual strangers — and why does the gap between known bounds explode exponentially past k = 4?",
+    "parent": "KnowledgeAtlas",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "k=2 (Exact: 2)",
+      "cliqueK": 2
+    },
+    {
+      "name": "k=3 (Exact: 6)",
+      "cliqueK": 3
+    },
+    {
+      "name": "k=4 (Exact: 18)",
+      "cliqueK": 4
+    },
+    {
+      "name": "k=5 (43–46!)",
+      "cliqueK": 5
+    },
+    {
+      "name": "k=6 (102–165)",
+      "cliqueK": 6
+    },
+    {
+      "name": "k=7 (205–540)",
+      "cliqueK": 7
+    }
+  ]
+}

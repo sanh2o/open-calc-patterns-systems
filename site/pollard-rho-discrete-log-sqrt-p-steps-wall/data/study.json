@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1496,
+    "slug": "pollard-rho-discrete-log-sqrt-p-steps-wall",
+    "title": "Pollard's Rho ECC Security Wall: Why a 256-Bit Curve Still Gives 128-Bit Strength",
+    "question": "If a hacker wants to crack an elliptic-curve private key inside a group of size 2^b, why does Pollard's rho take only 2^(b/2) steps — cutting 256-bit curves exactly in half?",
+    "parent": "Meta",
+    "section": "DZ",
+    "section_name": "Patterns, Algorithms, Cryptography & Distributed Systems VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "SG"
+    ],
+    "hub": "open-calc-patterns-systems",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "64-bit Toy",
+      "curveBits": 64
+    },
+    {
+      "name": "112-bit Weak",
+      "curveBits": 112
+    },
+    {
+      "name": "128-bit Legacy",
+      "curveBits": 128
+    },
+    {
+      "name": "160-bit SHA1-era",
+      "curveBits": 160
+    },
+    {
+      "name": "256-bit (P-256)",
+      "curveBits": 256
+    },
+    {
+      "name": "384-bit Top Secret",
+      "curveBits": 384
+    }
+  ]
+}
